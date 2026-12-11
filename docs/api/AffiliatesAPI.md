@@ -73,7 +73,7 @@ Other parameters are passed through a pointer to a apiAffiliatesListRequest stru
 
 ## AffiliatesMarkPaid
 
-> map[string]interface{} AffiliatesMarkPaid(ctx, affiliateId).Execute()
+> map[string]interface{} AffiliatesMarkPaid(ctx, affiliateId).IdempotencyKey(idempotencyKey).Execute()
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
@@ -91,10 +91,11 @@ import (
 
 func main() {
 	affiliateId := "affiliateId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AffiliatesAPI.AffiliatesMarkPaid(context.Background(), affiliateId).Execute()
+	resp, r, err := apiClient.AffiliatesAPI.AffiliatesMarkPaid(context.Background(), affiliateId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AffiliatesAPI.AffiliatesMarkPaid``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -120,6 +121,7 @@ Other parameters are passed through a pointer to a apiAffiliatesMarkPaidRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -200,7 +202,7 @@ Other parameters are passed through a pointer to a apiAffiliatesProgramGetReques
 
 ## AffiliatesProgramSet
 
-> map[string]interface{} AffiliatesProgramSet(ctx).AffiliatesProgramSetRequest(affiliatesProgramSetRequest).Execute()
+> map[string]interface{} AffiliatesProgramSet(ctx).AffiliatesProgramSetRequest(affiliatesProgramSetRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
@@ -218,10 +220,11 @@ import (
 
 func main() {
 	affiliatesProgramSetRequest := *openapiclient.NewAffiliatesProgramSetRequest(int32(123), int32(123), false, false) // AffiliatesProgramSetRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AffiliatesAPI.AffiliatesProgramSet(context.Background()).AffiliatesProgramSetRequest(affiliatesProgramSetRequest).Execute()
+	resp, r, err := apiClient.AffiliatesAPI.AffiliatesProgramSet(context.Background()).AffiliatesProgramSetRequest(affiliatesProgramSetRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AffiliatesAPI.AffiliatesProgramSet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -243,6 +246,7 @@ Other parameters are passed through a pointer to a apiAffiliatesProgramSetReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliatesProgramSetRequest** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -264,7 +268,7 @@ Name | Type | Description  | Notes
 
 ## AffiliatesUpdate
 
-> map[string]interface{} AffiliatesUpdate(ctx, affiliateId).AffiliatesUpdateRequest(affiliatesUpdateRequest).Execute()
+> map[string]interface{} AffiliatesUpdate(ctx, affiliateId).AffiliatesUpdateRequest(affiliatesUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Approve, reject or suspend an affiliate.
 
@@ -283,10 +287,11 @@ import (
 func main() {
 	affiliateId := "affiliateId_example" // string | 
 	affiliatesUpdateRequest := *openapiclient.NewAffiliatesUpdateRequest("Status_example") // AffiliatesUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AffiliatesAPI.AffiliatesUpdate(context.Background(), affiliateId).AffiliatesUpdateRequest(affiliatesUpdateRequest).Execute()
+	resp, r, err := apiClient.AffiliatesAPI.AffiliatesUpdate(context.Background(), affiliateId).AffiliatesUpdateRequest(affiliatesUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AffiliatesAPI.AffiliatesUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -313,6 +318,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **affiliatesUpdateRequest** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

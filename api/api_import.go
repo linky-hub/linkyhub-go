@@ -26,10 +26,17 @@ type ApiImportApplyRequest struct {
 	ctx context.Context
 	ApiService *ImportAPIService
 	importApplyRequest *ImportApplyRequest
+	idempotencyKey *string
 }
 
 func (r ApiImportApplyRequest) ImportApplyRequest(importApplyRequest ImportApplyRequest) ApiImportApplyRequest {
 	r.importApplyRequest = &importApplyRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiImportApplyRequest) IdempotencyKey(idempotencyKey string) ApiImportApplyRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -91,6 +98,9 @@ func (a *ImportAPIService) ImportApplyExecute(r ApiImportApplyRequest) (map[stri
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.importApplyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -142,10 +152,17 @@ type ApiImportPreviewRequest struct {
 	ctx context.Context
 	ApiService *ImportAPIService
 	importPreviewRequest *ImportPreviewRequest
+	idempotencyKey *string
 }
 
 func (r ApiImportPreviewRequest) ImportPreviewRequest(importPreviewRequest ImportPreviewRequest) ApiImportPreviewRequest {
 	r.importPreviewRequest = &importPreviewRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiImportPreviewRequest) IdempotencyKey(idempotencyKey string) ApiImportPreviewRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -206,6 +223,9 @@ func (a *ImportAPIService) ImportPreviewExecute(r ApiImportPreviewRequest) (map[
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.importPreviewRequest

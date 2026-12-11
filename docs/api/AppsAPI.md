@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 ## AppsCreate
 
-> map[string]interface{} AppsCreate(ctx).AppsCreateRequest(appsCreateRequest).Execute()
+> map[string]interface{} AppsCreate(ctx).AppsCreateRequest(appsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
@@ -39,10 +39,11 @@ import (
 
 func main() {
 	appsCreateRequest := *openapiclient.NewAppsCreateRequest("Slug_example", "Name_example", "HomepageUrl_example", []string{"RedirectUris_example"}, []string{"Scopes_example"}, interface{}(123)) // AppsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsCreate(context.Background()).AppsCreateRequest(appsCreateRequest).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsCreate(context.Background()).AppsCreateRequest(appsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -64,6 +65,7 @@ Other parameters are passed through a pointer to a apiAppsCreateRequest struct v
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appsCreateRequest** | [**AppsCreateRequest**](AppsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -85,7 +87,7 @@ Name | Type | Description  | Notes
 
 ## AppsDelete
 
-> map[string]interface{} AppsDelete(ctx, appId).Execute()
+> map[string]interface{} AppsDelete(ctx, appId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
@@ -103,10 +105,11 @@ import (
 
 func main() {
 	appId := "appId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsDelete(context.Background(), appId).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsDelete(context.Background(), appId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -132,6 +135,7 @@ Other parameters are passed through a pointer to a apiAppsDeleteRequest struct v
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -280,7 +284,7 @@ Other parameters are passed through a pointer to a apiAppsListRequest struct via
 
 ## AppsRotateSecret
 
-> map[string]interface{} AppsRotateSecret(ctx, appId).Execute()
+> map[string]interface{} AppsRotateSecret(ctx, appId).IdempotencyKey(idempotencyKey).Execute()
 
 A new client secret, returned once. The old one keeps working for 24 hours.
 
@@ -298,10 +302,11 @@ import (
 
 func main() {
 	appId := "appId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsRotateSecret(context.Background(), appId).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsRotateSecret(context.Background(), appId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsRotateSecret``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -327,6 +332,7 @@ Other parameters are passed through a pointer to a apiAppsRotateSecretRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -348,7 +354,7 @@ Name | Type | Description  | Notes
 
 ## AppsSubmit
 
-> map[string]interface{} AppsSubmit(ctx, appId).Execute()
+> map[string]interface{} AppsSubmit(ctx, appId).IdempotencyKey(idempotencyKey).Execute()
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
@@ -366,10 +372,11 @@ import (
 
 func main() {
 	appId := "appId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsSubmit(context.Background(), appId).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsSubmit(context.Background(), appId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsSubmit``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -395,6 +402,7 @@ Other parameters are passed through a pointer to a apiAppsSubmitRequest struct v
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -416,7 +424,7 @@ Name | Type | Description  | Notes
 
 ## AppsUpdate
 
-> map[string]interface{} AppsUpdate(ctx, appId).AppsUpdateRequest(appsUpdateRequest).Execute()
+> map[string]interface{} AppsUpdate(ctx, appId).AppsUpdateRequest(appsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
@@ -435,10 +443,11 @@ import (
 func main() {
 	appId := "appId_example" // string | 
 	appsUpdateRequest := *openapiclient.NewAppsUpdateRequest() // AppsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsUpdate(context.Background(), appId).AppsUpdateRequest(appsUpdateRequest).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsUpdate(context.Background(), appId).AppsUpdateRequest(appsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -465,6 +474,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **appsUpdateRequest** | [**AppsUpdateRequest**](AppsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -486,7 +496,7 @@ Name | Type | Description  | Notes
 
 ## AppsWebhookDelete
 
-> map[string]interface{} AppsWebhookDelete(ctx, appId).Execute()
+> map[string]interface{} AppsWebhookDelete(ctx, appId).IdempotencyKey(idempotencyKey).Execute()
 
 Remove the app’s webhook. Deliveries stop.
 
@@ -504,10 +514,11 @@ import (
 
 func main() {
 	appId := "appId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsWebhookDelete(context.Background(), appId).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsWebhookDelete(context.Background(), appId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsWebhookDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -533,6 +544,7 @@ Other parameters are passed through a pointer to a apiAppsWebhookDeleteRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -622,7 +634,7 @@ Name | Type | Description  | Notes
 
 ## AppsWebhookRotateSecret
 
-> map[string]interface{} AppsWebhookRotateSecret(ctx, appId).Execute()
+> map[string]interface{} AppsWebhookRotateSecret(ctx, appId).IdempotencyKey(idempotencyKey).Execute()
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
@@ -640,10 +652,11 @@ import (
 
 func main() {
 	appId := "appId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsWebhookRotateSecret(context.Background(), appId).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsWebhookRotateSecret(context.Background(), appId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsWebhookRotateSecret``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -669,6 +682,7 @@ Other parameters are passed through a pointer to a apiAppsWebhookRotateSecretReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -690,7 +704,7 @@ Name | Type | Description  | Notes
 
 ## AppsWebhookSet
 
-> map[string]interface{} AppsWebhookSet(ctx, appId).AppsWebhookSetRequest(appsWebhookSetRequest).Execute()
+> map[string]interface{} AppsWebhookSet(ctx, appId).AppsWebhookSetRequest(appsWebhookSetRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
@@ -709,10 +723,11 @@ import (
 func main() {
 	appId := "appId_example" // string | 
 	appsWebhookSetRequest := *openapiclient.NewAppsWebhookSetRequest("Url_example", []string{"Events_example"}) // AppsWebhookSetRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsWebhookSet(context.Background(), appId).AppsWebhookSetRequest(appsWebhookSetRequest).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsWebhookSet(context.Background(), appId).AppsWebhookSetRequest(appsWebhookSetRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsWebhookSet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -739,6 +754,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **appsWebhookSetRequest** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -760,7 +776,7 @@ Name | Type | Description  | Notes
 
 ## AppsWebhookTest
 
-> map[string]interface{} AppsWebhookTest(ctx, appId).Execute()
+> map[string]interface{} AppsWebhookTest(ctx, appId).IdempotencyKey(idempotencyKey).Execute()
 
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
@@ -778,10 +794,11 @@ import (
 
 func main() {
 	appId := "appId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AppsAPI.AppsWebhookTest(context.Background(), appId).Execute()
+	resp, r, err := apiClient.AppsAPI.AppsWebhookTest(context.Background(), appId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AppsAPI.AppsWebhookTest``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -807,6 +824,7 @@ Other parameters are passed through a pointer to a apiAppsWebhookTestRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

@@ -22,14 +22,156 @@ import (
 // MediaAPIService MediaAPI service
 type MediaAPIService service
 
+type ApiMediaFontsRequest struct {
+	ctx context.Context
+	ApiService *MediaAPIService
+	file *string
+	idempotencyKey *string
+	family *string
+}
+
+func (r ApiMediaFontsRequest) File(file string) ApiMediaFontsRequest {
+	r.file = &file
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiMediaFontsRequest) IdempotencyKey(idempotencyKey string) ApiMediaFontsRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Echoed back, for customFonts.
+func (r ApiMediaFontsRequest) Family(family string) ApiMediaFontsRequest {
+	r.family = &family
+	return r
+}
+
+func (r ApiMediaFontsRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.MediaFontsExecute(r)
+}
+
+/*
+MediaFonts Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiMediaFontsRequest
+*/
+func (a *MediaAPIService) MediaFonts(ctx context.Context) ApiMediaFontsRequest {
+	return ApiMediaFontsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *MediaAPIService) MediaFontsExecute(r ApiMediaFontsRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.MediaFonts")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/media/fonts"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	parameterAddToHeaderOrQuery(localVarFormParams, "file", r.file, "", "")
+	if r.family != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "family", r.family, "", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiMediaUploadRequest struct {
 	ctx context.Context
 	ApiService *MediaAPIService
 	file *string
+	idempotencyKey *string
 }
 
 func (r ApiMediaUploadRequest) File(file string) ApiMediaUploadRequest {
 	r.file = &file
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiMediaUploadRequest) IdempotencyKey(idempotencyKey string) ApiMediaUploadRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -91,7 +233,175 @@ func (a *MediaAPIService) MediaUploadExecute(r ApiMediaUploadRequest) (map[strin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	parameterAddToHeaderOrQuery(localVarFormParams, "file", r.file, "", "")
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiMediaVideosRequest struct {
+	ctx context.Context
+	ApiService *MediaAPIService
+	file *string
+	idempotencyKey *string
+	width *int32
+	start *float32
+	duration *float32
+	mute *bool
+}
+
+func (r ApiMediaVideosRequest) File(file string) ApiMediaVideosRequest {
+	r.file = &file
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiMediaVideosRequest) IdempotencyKey(idempotencyKey string) ApiMediaVideosRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Longest side of the output in px (default 720).
+func (r ApiMediaVideosRequest) Width(width int32) ApiMediaVideosRequest {
+	r.width = &width
+	return r
+}
+
+// Seconds to skip from the start.
+func (r ApiMediaVideosRequest) Start(start float32) ApiMediaVideosRequest {
+	r.start = &start
+	return r
+}
+
+// Seconds to keep (max 120).
+func (r ApiMediaVideosRequest) Duration(duration float32) ApiMediaVideosRequest {
+	r.duration = &duration
+	return r
+}
+
+// Drop the audio track.
+func (r ApiMediaVideosRequest) Mute(mute bool) ApiMediaVideosRequest {
+	r.mute = &mute
+	return r
+}
+
+func (r ApiMediaVideosRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.MediaVideosExecute(r)
+}
+
+/*
+MediaVideos Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiMediaVideosRequest
+*/
+func (a *MediaAPIService) MediaVideos(ctx context.Context) ApiMediaVideosRequest {
+	return ApiMediaVideosRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *MediaAPIService) MediaVideosExecute(r ApiMediaVideosRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.MediaVideos")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/media/videos"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	parameterAddToHeaderOrQuery(localVarFormParams, "file", r.file, "", "")
+	if r.width != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "width", r.width, "", "")
+	}
+	if r.start != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "start", r.start, "", "")
+	}
+	if r.duration != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "duration", r.duration, "", "")
+	}
+	if r.mute != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "mute", r.mute, "", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

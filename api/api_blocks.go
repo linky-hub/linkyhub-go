@@ -28,10 +28,17 @@ type ApiBlocksAudienceRequest struct {
 	ApiService *BlocksAPIService
 	blockId string
 	blocksAudienceRequest *BlocksAudienceRequest
+	idempotencyKey *string
 }
 
 func (r ApiBlocksAudienceRequest) BlocksAudienceRequest(blocksAudienceRequest BlocksAudienceRequest) ApiBlocksAudienceRequest {
 	r.blocksAudienceRequest = &blocksAudienceRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksAudienceRequest) IdempotencyKey(idempotencyKey string) ApiBlocksAudienceRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -102,6 +109,9 @@ func (a *BlocksAPIService) BlocksAudienceExecute(r ApiBlocksAudienceRequest) (ma
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.blocksAudienceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -153,6 +163,13 @@ type ApiBlocksConnectChatRequest struct {
 	ctx context.Context
 	ApiService *BlocksAPIService
 	blockId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksConnectChatRequest) IdempotencyKey(idempotencyKey string) ApiBlocksConnectChatRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiBlocksConnectChatRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -219,6 +236,9 @@ func (a *BlocksAPIService) BlocksConnectChatExecute(r ApiBlocksConnectChatReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -269,10 +289,17 @@ type ApiBlocksCreateRequest struct {
 	ApiService *BlocksAPIService
 	pageId string
 	blocksCreateRequest *BlocksCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiBlocksCreateRequest) BlocksCreateRequest(blocksCreateRequest BlocksCreateRequest) ApiBlocksCreateRequest {
 	r.blocksCreateRequest = &blocksCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksCreateRequest) IdempotencyKey(idempotencyKey string) ApiBlocksCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -343,6 +370,9 @@ func (a *BlocksAPIService) BlocksCreateExecute(r ApiBlocksCreateRequest) (map[st
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.blocksCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -394,6 +424,13 @@ type ApiBlocksDeleteRequest struct {
 	ctx context.Context
 	ApiService *BlocksAPIService
 	blockId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksDeleteRequest) IdempotencyKey(idempotencyKey string) ApiBlocksDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiBlocksDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -460,6 +497,9 @@ func (a *BlocksAPIService) BlocksDeleteExecute(r ApiBlocksDeleteRequest) (map[st
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -509,6 +549,13 @@ type ApiBlocksDuplicateRequest struct {
 	ctx context.Context
 	ApiService *BlocksAPIService
 	blockId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksDuplicateRequest) IdempotencyKey(idempotencyKey string) ApiBlocksDuplicateRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiBlocksDuplicateRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -575,6 +622,9 @@ func (a *BlocksAPIService) BlocksDuplicateExecute(r ApiBlocksDuplicateRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -625,10 +675,17 @@ type ApiBlocksMoveRequest struct {
 	ApiService *BlocksAPIService
 	blockId string
 	blocksMoveRequest *BlocksMoveRequest
+	idempotencyKey *string
 }
 
 func (r ApiBlocksMoveRequest) BlocksMoveRequest(blocksMoveRequest BlocksMoveRequest) ApiBlocksMoveRequest {
 	r.blocksMoveRequest = &blocksMoveRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksMoveRequest) IdempotencyKey(idempotencyKey string) ApiBlocksMoveRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -699,6 +756,9 @@ func (a *BlocksAPIService) BlocksMoveExecute(r ApiBlocksMoveRequest) (map[string
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.blocksMoveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -751,10 +811,17 @@ type ApiBlocksPasswordRequest struct {
 	ApiService *BlocksAPIService
 	blockId string
 	blocksPasswordRequest *BlocksPasswordRequest
+	idempotencyKey *string
 }
 
 func (r ApiBlocksPasswordRequest) BlocksPasswordRequest(blocksPasswordRequest BlocksPasswordRequest) ApiBlocksPasswordRequest {
 	r.blocksPasswordRequest = &blocksPasswordRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksPasswordRequest) IdempotencyKey(idempotencyKey string) ApiBlocksPasswordRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -825,8 +892,252 @@ func (a *BlocksAPIService) BlocksPasswordExecute(r ApiBlocksPasswordRequest) (ma
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.blocksPasswordRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiBlocksStyleRequest struct {
+	ctx context.Context
+	ApiService *BlocksAPIService
+	blockId string
+	blocksStyleRequest *BlocksStyleRequest
+	idempotencyKey *string
+}
+
+func (r ApiBlocksStyleRequest) BlocksStyleRequest(blocksStyleRequest BlocksStyleRequest) ApiBlocksStyleRequest {
+	r.blocksStyleRequest = &blocksStyleRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksStyleRequest) IdempotencyKey(idempotencyKey string) ApiBlocksStyleRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiBlocksStyleRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.BlocksStyleExecute(r)
+}
+
+/*
+BlocksStyle Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \"grid2\" } }) checked against the block’s schema. null clears it.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param blockId
+ @return ApiBlocksStyleRequest
+*/
+func (a *BlocksAPIService) BlocksStyle(ctx context.Context, blockId string) ApiBlocksStyleRequest {
+	return ApiBlocksStyleRequest{
+		ApiService: a,
+		ctx: ctx,
+		blockId: blockId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *BlocksAPIService) BlocksStyleExecute(r ApiBlocksStyleRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BlocksAPIService.BlocksStyle")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/blocks/{blockId}/style"
+	localVarPath = strings.Replace(localVarPath, "{"+"blockId"+"}", url.PathEscape(parameterValueToString(r.blockId, "blockId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.blockId) < 1 {
+		return localVarReturnValue, nil, reportError("blockId must have at least 1 elements")
+	}
+	if strlen(r.blockId) > 64 {
+		return localVarReturnValue, nil, reportError("blockId must have less than 64 elements")
+	}
+	if r.blocksStyleRequest == nil {
+		return localVarReturnValue, nil, reportError("blocksStyleRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.blocksStyleRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiBlocksTypesRequest struct {
+	ctx context.Context
+	ApiService *BlocksAPIService
+}
+
+func (r ApiBlocksTypesRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.BlocksTypesExecute(r)
+}
+
+/*
+BlocksTypes Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiBlocksTypesRequest
+*/
+func (a *BlocksAPIService) BlocksTypes(ctx context.Context) ApiBlocksTypesRequest {
+	return ApiBlocksTypesRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *BlocksAPIService) BlocksTypesExecute(r ApiBlocksTypesRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BlocksAPIService.BlocksTypes")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/block-types"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -877,10 +1188,17 @@ type ApiBlocksUpdateRequest struct {
 	ApiService *BlocksAPIService
 	blockId string
 	blocksUpdateRequest *BlocksUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiBlocksUpdateRequest) BlocksUpdateRequest(blocksUpdateRequest BlocksUpdateRequest) ApiBlocksUpdateRequest {
 	r.blocksUpdateRequest = &blocksUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBlocksUpdateRequest) IdempotencyKey(idempotencyKey string) ApiBlocksUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -950,6 +1268,9 @@ func (a *BlocksAPIService) BlocksUpdateExecute(r ApiBlocksUpdateRequest) (map[st
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.blocksUpdateRequest

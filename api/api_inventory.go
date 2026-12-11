@@ -28,10 +28,17 @@ type ApiInventorySetRequest struct {
 	ApiService *InventoryAPIService
 	productId string
 	inventorySetRequest *InventorySetRequest
+	idempotencyKey *string
 }
 
 func (r ApiInventorySetRequest) InventorySetRequest(inventorySetRequest InventorySetRequest) ApiInventorySetRequest {
 	r.inventorySetRequest = &inventorySetRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiInventorySetRequest) IdempotencyKey(idempotencyKey string) ApiInventorySetRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -101,6 +108,9 @@ func (a *InventoryAPIService) InventorySetExecute(r ApiInventorySetRequest) (map
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.inventorySetRequest

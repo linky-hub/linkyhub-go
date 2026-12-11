@@ -27,6 +27,13 @@ type ApiBroadcastsCancelRequest struct {
 	ctx context.Context
 	ApiService *BroadcastsAPIService
 	broadcastId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBroadcastsCancelRequest) IdempotencyKey(idempotencyKey string) ApiBroadcastsCancelRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiBroadcastsCancelRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -93,6 +100,9 @@ func (a *BroadcastsAPIService) BroadcastsCancelExecute(r ApiBroadcastsCancelRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -142,10 +152,17 @@ type ApiBroadcastsCreateRequest struct {
 	ctx context.Context
 	ApiService *BroadcastsAPIService
 	broadcastsCreateRequest *BroadcastsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiBroadcastsCreateRequest) BroadcastsCreateRequest(broadcastsCreateRequest BroadcastsCreateRequest) ApiBroadcastsCreateRequest {
 	r.broadcastsCreateRequest = &broadcastsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBroadcastsCreateRequest) IdempotencyKey(idempotencyKey string) ApiBroadcastsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -206,6 +223,9 @@ func (a *BroadcastsAPIService) BroadcastsCreateExecute(r ApiBroadcastsCreateRequ
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.broadcastsCreateRequest
@@ -479,10 +499,17 @@ type ApiBroadcastsScheduleRequest struct {
 	ApiService *BroadcastsAPIService
 	broadcastId string
 	broadcastsScheduleRequest *BroadcastsScheduleRequest
+	idempotencyKey *string
 }
 
 func (r ApiBroadcastsScheduleRequest) BroadcastsScheduleRequest(broadcastsScheduleRequest BroadcastsScheduleRequest) ApiBroadcastsScheduleRequest {
 	r.broadcastsScheduleRequest = &broadcastsScheduleRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBroadcastsScheduleRequest) IdempotencyKey(idempotencyKey string) ApiBroadcastsScheduleRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -553,6 +580,9 @@ func (a *BroadcastsAPIService) BroadcastsScheduleExecute(r ApiBroadcastsSchedule
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.broadcastsScheduleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -604,6 +634,13 @@ type ApiBroadcastsTestRequest struct {
 	ctx context.Context
 	ApiService *BroadcastsAPIService
 	broadcastId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBroadcastsTestRequest) IdempotencyKey(idempotencyKey string) ApiBroadcastsTestRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiBroadcastsTestRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -670,6 +707,9 @@ func (a *BroadcastsAPIService) BroadcastsTestExecute(r ApiBroadcastsTestRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -720,10 +760,17 @@ type ApiBroadcastsUpdateRequest struct {
 	ApiService *BroadcastsAPIService
 	broadcastId string
 	broadcastsUpdateRequest *BroadcastsUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiBroadcastsUpdateRequest) BroadcastsUpdateRequest(broadcastsUpdateRequest BroadcastsUpdateRequest) ApiBroadcastsUpdateRequest {
 	r.broadcastsUpdateRequest = &broadcastsUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBroadcastsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiBroadcastsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -793,6 +840,9 @@ func (a *BroadcastsAPIService) BroadcastsUpdateExecute(r ApiBroadcastsUpdateRequ
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.broadcastsUpdateRequest

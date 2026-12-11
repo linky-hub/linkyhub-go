@@ -71,7 +71,7 @@ Other parameters are passed through a pointer to a apiMediaKitGetRequest struct 
 
 ## MediaKitRotateLink
 
-> map[string]interface{} MediaKitRotateLink(ctx).Execute()
+> map[string]interface{} MediaKitRotateLink(ctx).IdempotencyKey(idempotencyKey).Execute()
 
 Give the media kit a new private link. Links already sent stop working.
 
@@ -88,10 +88,11 @@ import (
 )
 
 func main() {
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MediaKitAPI.MediaKitRotateLink(context.Background()).Execute()
+	resp, r, err := apiClient.MediaKitAPI.MediaKitRotateLink(context.Background()).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MediaKitAPI.MediaKitRotateLink``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -103,12 +104,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiMediaKitRotateLinkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -130,7 +135,7 @@ Other parameters are passed through a pointer to a apiMediaKitRotateLinkRequest 
 
 ## MediaKitUpdate
 
-> map[string]interface{} MediaKitUpdate(ctx).MediaKitUpdateRequest(mediaKitUpdateRequest).Execute()
+> map[string]interface{} MediaKitUpdate(ctx).MediaKitUpdateRequest(mediaKitUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 
@@ -148,10 +153,11 @@ import (
 
 func main() {
 	mediaKitUpdateRequest := *openapiclient.NewMediaKitUpdateRequest(false, false, false, false, false, false, false) // MediaKitUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MediaKitAPI.MediaKitUpdate(context.Background()).MediaKitUpdateRequest(mediaKitUpdateRequest).Execute()
+	resp, r, err := apiClient.MediaKitAPI.MediaKitUpdate(context.Background()).MediaKitUpdateRequest(mediaKitUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MediaKitAPI.MediaKitUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -173,6 +179,7 @@ Other parameters are passed through a pointer to a apiMediaKitUpdateRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **mediaKitUpdateRequest** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

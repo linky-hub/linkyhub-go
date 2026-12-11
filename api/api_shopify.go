@@ -22,9 +22,142 @@ import (
 // ShopifyAPIService ShopifyAPI service
 type ShopifyAPIService service
 
+type ApiShopifyConnectRequest struct {
+	ctx context.Context
+	ApiService *ShopifyAPIService
+	shopifyConnectRequest *ShopifyConnectRequest
+	idempotencyKey *string
+}
+
+func (r ApiShopifyConnectRequest) ShopifyConnectRequest(shopifyConnectRequest ShopifyConnectRequest) ApiShopifyConnectRequest {
+	r.shopifyConnectRequest = &shopifyConnectRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiShopifyConnectRequest) IdempotencyKey(idempotencyKey string) ApiShopifyConnectRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiShopifyConnectRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.ShopifyConnectExecute(r)
+}
+
+/*
+ShopifyConnect Connect a Shopify store with a custom app’s Admin API token (paid plans), then call shopify.sync.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiShopifyConnectRequest
+*/
+func (a *ShopifyAPIService) ShopifyConnect(ctx context.Context) ApiShopifyConnectRequest {
+	return ApiShopifyConnectRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *ShopifyAPIService) ShopifyConnectExecute(r ApiShopifyConnectRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ShopifyAPIService.ShopifyConnect")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/shopify"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.shopifyConnectRequest == nil {
+		return localVarReturnValue, nil, reportError("shopifyConnectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.shopifyConnectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiShopifyDisconnectRequest struct {
 	ctx context.Context
 	ApiService *ShopifyAPIService
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiShopifyDisconnectRequest) IdempotencyKey(idempotencyKey string) ApiShopifyDisconnectRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiShopifyDisconnectRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -81,6 +214,9 @@ func (a *ShopifyAPIService) ShopifyDisconnectExecute(r ApiShopifyDisconnectReque
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -235,6 +371,13 @@ func (a *ShopifyAPIService) ShopifyGetExecute(r ApiShopifyGetRequest) (map[strin
 type ApiShopifySyncRequest struct {
 	ctx context.Context
 	ApiService *ShopifyAPIService
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiShopifySyncRequest) IdempotencyKey(idempotencyKey string) ApiShopifySyncRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiShopifySyncRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -291,6 +434,9 @@ func (a *ShopifyAPIService) ShopifySyncExecute(r ApiShopifySyncRequest) (map[str
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

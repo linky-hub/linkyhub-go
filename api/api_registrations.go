@@ -28,10 +28,17 @@ type ApiRegistrationsAttendanceRequest struct {
 	ApiService *RegistrationsAPIService
 	registrationId string
 	registrationsAttendanceRequest *RegistrationsAttendanceRequest
+	idempotencyKey *string
 }
 
 func (r ApiRegistrationsAttendanceRequest) RegistrationsAttendanceRequest(registrationsAttendanceRequest RegistrationsAttendanceRequest) ApiRegistrationsAttendanceRequest {
 	r.registrationsAttendanceRequest = &registrationsAttendanceRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiRegistrationsAttendanceRequest) IdempotencyKey(idempotencyKey string) ApiRegistrationsAttendanceRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -101,6 +108,9 @@ func (a *RegistrationsAPIService) RegistrationsAttendanceExecute(r ApiRegistrati
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.registrationsAttendanceRequest

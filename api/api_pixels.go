@@ -27,6 +27,13 @@ type ApiPixelsDeleteRequest struct {
 	ctx context.Context
 	ApiService *PixelsAPIService
 	provider string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPixelsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiPixelsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiPixelsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -86,6 +93,9 @@ func (a *PixelsAPIService) PixelsDeleteExecute(r ApiPixelsDeleteRequest) (map[st
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -242,10 +252,17 @@ type ApiPixelsSetRequest struct {
 	ApiService *PixelsAPIService
 	provider string
 	pixelsSetRequest *PixelsSetRequest
+	idempotencyKey *string
 }
 
 func (r ApiPixelsSetRequest) PixelsSetRequest(pixelsSetRequest PixelsSetRequest) ApiPixelsSetRequest {
 	r.pixelsSetRequest = &pixelsSetRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPixelsSetRequest) IdempotencyKey(idempotencyKey string) ApiPixelsSetRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -309,6 +326,9 @@ func (a *PixelsAPIService) PixelsSetExecute(r ApiPixelsSetRequest) (map[string]i
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.pixelsSetRequest

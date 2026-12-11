@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **SecondaryColor** | **string** |  | 
 **FontFamily** | **string** |  | 
 **FontSource** | **string** |  | 
+**Typography** | Pointer to [**PagesThemeRequestThemeTypography**](PagesThemeRequestThemeTypography.md) |  | [optional] 
 **Layout** | **string** |  | 
 **ButtonStyle** | **string** |  | 
 **ButtonRadius** | **int32** |  | 
@@ -18,6 +19,9 @@ Name | Type | Description | Notes
 **BackgroundImageUrl** | Pointer to **NullableString** |  | [optional] 
 **BackgroundVideoUrl** | Pointer to **NullableString** |  | [optional] 
 **BackgroundConfig** | Pointer to **map[string]interface{}** |  | [optional] 
+**Motion** | Pointer to [**PagesThemeRequestThemeMotion**](PagesThemeRequestThemeMotion.md) |  | [optional] 
+**Responsive** | Pointer to [**PagesThemeRequestThemeResponsive**](PagesThemeRequestThemeResponsive.md) |  | [optional] 
+**Components** | Pointer to [**PagesThemeRequestThemeComponents**](PagesThemeRequestThemeComponents.md) |  | [optional] 
 
 ## Methods
 
@@ -177,6 +181,31 @@ and a boolean to check if the value has been set.
 
 SetFontSource sets FontSource field to given value.
 
+
+### GetTypography
+
+`func (o *PagesThemeRequestTheme) GetTypography() PagesThemeRequestThemeTypography`
+
+GetTypography returns the Typography field if non-nil, zero value otherwise.
+
+### GetTypographyOk
+
+`func (o *PagesThemeRequestTheme) GetTypographyOk() (*PagesThemeRequestThemeTypography, bool)`
+
+GetTypographyOk returns a tuple with the Typography field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTypography
+
+`func (o *PagesThemeRequestTheme) SetTypography(v PagesThemeRequestThemeTypography)`
+
+SetTypography sets Typography field to given value.
+
+### HasTypography
+
+`func (o *PagesThemeRequestTheme) HasTypography() bool`
+
+HasTypography returns a boolean if a field has been set.
 
 ### GetLayout
 
@@ -352,6 +381,81 @@ SetBackgroundConfig sets BackgroundConfig field to given value.
 `func (o *PagesThemeRequestTheme) HasBackgroundConfig() bool`
 
 HasBackgroundConfig returns a boolean if a field has been set.
+
+### GetMotion
+
+`func (o *PagesThemeRequestTheme) GetMotion() PagesThemeRequestThemeMotion`
+
+GetMotion returns the Motion field if non-nil, zero value otherwise.
+
+### GetMotionOk
+
+`func (o *PagesThemeRequestTheme) GetMotionOk() (*PagesThemeRequestThemeMotion, bool)`
+
+GetMotionOk returns a tuple with the Motion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMotion
+
+`func (o *PagesThemeRequestTheme) SetMotion(v PagesThemeRequestThemeMotion)`
+
+SetMotion sets Motion field to given value.
+
+### HasMotion
+
+`func (o *PagesThemeRequestTheme) HasMotion() bool`
+
+HasMotion returns a boolean if a field has been set.
+
+### GetResponsive
+
+`func (o *PagesThemeRequestTheme) GetResponsive() PagesThemeRequestThemeResponsive`
+
+GetResponsive returns the Responsive field if non-nil, zero value otherwise.
+
+### GetResponsiveOk
+
+`func (o *PagesThemeRequestTheme) GetResponsiveOk() (*PagesThemeRequestThemeResponsive, bool)`
+
+GetResponsiveOk returns a tuple with the Responsive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResponsive
+
+`func (o *PagesThemeRequestTheme) SetResponsive(v PagesThemeRequestThemeResponsive)`
+
+SetResponsive sets Responsive field to given value.
+
+### HasResponsive
+
+`func (o *PagesThemeRequestTheme) HasResponsive() bool`
+
+HasResponsive returns a boolean if a field has been set.
+
+### GetComponents
+
+`func (o *PagesThemeRequestTheme) GetComponents() PagesThemeRequestThemeComponents`
+
+GetComponents returns the Components field if non-nil, zero value otherwise.
+
+### GetComponentsOk
+
+`func (o *PagesThemeRequestTheme) GetComponentsOk() (*PagesThemeRequestThemeComponents, bool)`
+
+GetComponentsOk returns a tuple with the Components field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponents
+
+`func (o *PagesThemeRequestTheme) SetComponents(v PagesThemeRequestThemeComponents)`
+
+SetComponents sets Components field to given value.
+
+### HasComponents
+
+`func (o *PagesThemeRequestTheme) HasComponents() bool`
+
+HasComponents returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

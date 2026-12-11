@@ -71,7 +71,7 @@ Other parameters are passed through a pointer to a apiBookingsAvailabilityGetReq
 
 ## BookingsAvailabilitySet
 
-> map[string]interface{} BookingsAvailabilitySet(ctx).BookingsAvailabilitySetRequest(bookingsAvailabilitySetRequest).Execute()
+> map[string]interface{} BookingsAvailabilitySet(ctx).BookingsAvailabilitySetRequest(bookingsAvailabilitySetRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
 
@@ -89,10 +89,11 @@ import (
 
 func main() {
 	bookingsAvailabilitySetRequest := *openapiclient.NewBookingsAvailabilitySetRequest([]openapiclient.BookingsAvailabilitySetRequestRulesInner{*openapiclient.NewBookingsAvailabilitySetRequestRulesInner(int32(123), int32(123), int32(123), int32(123), int32(123), "Timezone_example")}) // BookingsAvailabilitySetRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BookingsAPI.BookingsAvailabilitySet(context.Background()).BookingsAvailabilitySetRequest(bookingsAvailabilitySetRequest).Execute()
+	resp, r, err := apiClient.BookingsAPI.BookingsAvailabilitySet(context.Background()).BookingsAvailabilitySetRequest(bookingsAvailabilitySetRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BookingsAPI.BookingsAvailabilitySet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -114,6 +115,7 @@ Other parameters are passed through a pointer to a apiBookingsAvailabilitySetReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bookingsAvailabilitySetRequest** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

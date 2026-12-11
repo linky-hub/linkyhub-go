@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## InventorySet
 
-> map[string]interface{} InventorySet(ctx, productId).InventorySetRequest(inventorySetRequest).Execute()
+> map[string]interface{} InventorySet(ctx, productId).InventorySetRequest(inventorySetRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
@@ -29,10 +29,11 @@ import (
 func main() {
 	productId := "productId_example" // string | 
 	inventorySetRequest := *openapiclient.NewInventorySetRequest(NullableInt32(123)) // InventorySetRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InventoryAPI.InventorySet(context.Background(), productId).InventorySetRequest(inventorySetRequest).Execute()
+	resp, r, err := apiClient.InventoryAPI.InventorySet(context.Background(), productId).InventorySetRequest(inventorySetRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InventoryAPI.InventorySet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

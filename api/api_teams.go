@@ -143,10 +143,17 @@ type ApiTeamsBrandingUpdateRequest struct {
 	ApiService *TeamsAPIService
 	teamId string
 	teamsBrandingUpdateRequest *TeamsBrandingUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTeamsBrandingUpdateRequest) TeamsBrandingUpdateRequest(teamsBrandingUpdateRequest TeamsBrandingUpdateRequest) ApiTeamsBrandingUpdateRequest {
 	r.teamsBrandingUpdateRequest = &teamsBrandingUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsBrandingUpdateRequest) IdempotencyKey(idempotencyKey string) ApiTeamsBrandingUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -217,6 +224,9 @@ func (a *TeamsAPIService) TeamsBrandingUpdateExecute(r ApiTeamsBrandingUpdateReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.teamsBrandingUpdateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -268,10 +278,17 @@ type ApiTeamsCreateRequest struct {
 	ctx context.Context
 	ApiService *TeamsAPIService
 	teamsCreateRequest *TeamsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTeamsCreateRequest) TeamsCreateRequest(teamsCreateRequest TeamsCreateRequest) ApiTeamsCreateRequest {
 	r.teamsCreateRequest = &teamsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsCreateRequest) IdempotencyKey(idempotencyKey string) ApiTeamsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -333,6 +350,9 @@ func (a *TeamsAPIService) TeamsCreateExecute(r ApiTeamsCreateRequest) (map[strin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.teamsCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -384,6 +404,13 @@ type ApiTeamsDeleteRequest struct {
 	ctx context.Context
 	ApiService *TeamsAPIService
 	teamId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiTeamsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTeamsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -449,6 +476,9 @@ func (a *TeamsAPIService) TeamsDeleteExecute(r ApiTeamsDeleteRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -615,10 +645,17 @@ type ApiTeamsInvitesCreateRequest struct {
 	ApiService *TeamsAPIService
 	teamId string
 	teamsInvitesCreateRequest *TeamsInvitesCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTeamsInvitesCreateRequest) TeamsInvitesCreateRequest(teamsInvitesCreateRequest TeamsInvitesCreateRequest) ApiTeamsInvitesCreateRequest {
 	r.teamsInvitesCreateRequest = &teamsInvitesCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsInvitesCreateRequest) IdempotencyKey(idempotencyKey string) ApiTeamsInvitesCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -689,6 +726,9 @@ func (a *TeamsAPIService) TeamsInvitesCreateExecute(r ApiTeamsInvitesCreateReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.teamsInvitesCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -741,6 +781,13 @@ type ApiTeamsInvitesDeleteRequest struct {
 	ApiService *TeamsAPIService
 	teamId string
 	inviteId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsInvitesDeleteRequest) IdempotencyKey(idempotencyKey string) ApiTeamsInvitesDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTeamsInvitesDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -815,6 +862,9 @@ func (a *TeamsAPIService) TeamsInvitesDeleteExecute(r ApiTeamsInvitesDeleteReque
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -971,6 +1021,13 @@ type ApiTeamsMembersDeleteRequest struct {
 	ApiService *TeamsAPIService
 	teamId string
 	memberUserId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsMembersDeleteRequest) IdempotencyKey(idempotencyKey string) ApiTeamsMembersDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTeamsMembersDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -1046,6 +1103,9 @@ func (a *TeamsAPIService) TeamsMembersDeleteExecute(r ApiTeamsMembersDeleteReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1097,10 +1157,17 @@ type ApiTeamsMembersUpdateRequest struct {
 	teamId string
 	memberUserId string
 	teamsMembersUpdateRequest *TeamsMembersUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTeamsMembersUpdateRequest) TeamsMembersUpdateRequest(teamsMembersUpdateRequest TeamsMembersUpdateRequest) ApiTeamsMembersUpdateRequest {
 	r.teamsMembersUpdateRequest = &teamsMembersUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsMembersUpdateRequest) IdempotencyKey(idempotencyKey string) ApiTeamsMembersUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -1180,6 +1247,9 @@ func (a *TeamsAPIService) TeamsMembersUpdateExecute(r ApiTeamsMembersUpdateReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.teamsMembersUpdateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -1232,10 +1302,17 @@ type ApiTeamsProfilesCreateRequest struct {
 	ApiService *TeamsAPIService
 	teamId string
 	teamsProfilesCreateRequest *TeamsProfilesCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTeamsProfilesCreateRequest) TeamsProfilesCreateRequest(teamsProfilesCreateRequest TeamsProfilesCreateRequest) ApiTeamsProfilesCreateRequest {
 	r.teamsProfilesCreateRequest = &teamsProfilesCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsProfilesCreateRequest) IdempotencyKey(idempotencyKey string) ApiTeamsProfilesCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -1305,6 +1382,9 @@ func (a *TeamsAPIService) TeamsProfilesCreateExecute(r ApiTeamsProfilesCreateReq
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.teamsProfilesCreateRequest
@@ -1473,10 +1553,17 @@ type ApiTeamsUpdateRequest struct {
 	ApiService *TeamsAPIService
 	teamId string
 	teamsCreateRequest *TeamsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTeamsUpdateRequest) TeamsCreateRequest(teamsCreateRequest TeamsCreateRequest) ApiTeamsUpdateRequest {
 	r.teamsCreateRequest = &teamsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTeamsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiTeamsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -1546,6 +1633,9 @@ func (a *TeamsAPIService) TeamsUpdateExecute(r ApiTeamsUpdateRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.teamsCreateRequest

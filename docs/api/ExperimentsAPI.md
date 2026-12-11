@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## ExperimentsCreate
 
-> map[string]interface{} ExperimentsCreate(ctx).ExperimentsCreateRequest(experimentsCreateRequest).Execute()
+> map[string]interface{} ExperimentsCreate(ctx).ExperimentsCreateRequest(experimentsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
@@ -34,10 +34,11 @@ import (
 
 func main() {
 	experimentsCreateRequest := *openapiclient.NewExperimentsCreateRequest("BlockId_example", "Name_example") // ExperimentsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ExperimentsAPI.ExperimentsCreate(context.Background()).ExperimentsCreateRequest(experimentsCreateRequest).Execute()
+	resp, r, err := apiClient.ExperimentsAPI.ExperimentsCreate(context.Background()).ExperimentsCreateRequest(experimentsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExperimentsAPI.ExperimentsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Other parameters are passed through a pointer to a apiExperimentsCreateRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experimentsCreateRequest** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -80,7 +82,7 @@ Name | Type | Description  | Notes
 
 ## ExperimentsDelete
 
-> map[string]interface{} ExperimentsDelete(ctx, experimentId).Execute()
+> map[string]interface{} ExperimentsDelete(ctx, experimentId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a test and its numbers. The block keeps its current settings.
 
@@ -98,10 +100,11 @@ import (
 
 func main() {
 	experimentId := "experimentId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ExperimentsAPI.ExperimentsDelete(context.Background(), experimentId).Execute()
+	resp, r, err := apiClient.ExperimentsAPI.ExperimentsDelete(context.Background(), experimentId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExperimentsAPI.ExperimentsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -127,6 +130,7 @@ Other parameters are passed through a pointer to a apiExperimentsDeleteRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -207,7 +211,7 @@ Other parameters are passed through a pointer to a apiExperimentsListRequest str
 
 ## ExperimentsPromote
 
-> map[string]interface{} ExperimentsPromote(ctx, experimentId).ExperimentsPromoteRequest(experimentsPromoteRequest).Execute()
+> map[string]interface{} ExperimentsPromote(ctx, experimentId).ExperimentsPromoteRequest(experimentsPromoteRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Make a variant the block’s real settings and stop the test.
 
@@ -226,10 +230,11 @@ import (
 func main() {
 	experimentId := "experimentId_example" // string | 
 	experimentsPromoteRequest := *openapiclient.NewExperimentsPromoteRequest("VariantId_example") // ExperimentsPromoteRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ExperimentsAPI.ExperimentsPromote(context.Background(), experimentId).ExperimentsPromoteRequest(experimentsPromoteRequest).Execute()
+	resp, r, err := apiClient.ExperimentsAPI.ExperimentsPromote(context.Background(), experimentId).ExperimentsPromoteRequest(experimentsPromoteRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExperimentsAPI.ExperimentsPromote``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -256,6 +261,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **experimentsPromoteRequest** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -277,7 +283,7 @@ Name | Type | Description  | Notes
 
 ## ExperimentsStart
 
-> map[string]interface{} ExperimentsStart(ctx, experimentId).Execute()
+> map[string]interface{} ExperimentsStart(ctx, experimentId).IdempotencyKey(idempotencyKey).Execute()
 
 Start (or resume) showing the variants to visitors.
 
@@ -295,10 +301,11 @@ import (
 
 func main() {
 	experimentId := "experimentId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ExperimentsAPI.ExperimentsStart(context.Background(), experimentId).Execute()
+	resp, r, err := apiClient.ExperimentsAPI.ExperimentsStart(context.Background(), experimentId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExperimentsAPI.ExperimentsStart``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -324,6 +331,7 @@ Other parameters are passed through a pointer to a apiExperimentsStartRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -345,7 +353,7 @@ Name | Type | Description  | Notes
 
 ## ExperimentsStop
 
-> map[string]interface{} ExperimentsStop(ctx, experimentId).Execute()
+> map[string]interface{} ExperimentsStop(ctx, experimentId).IdempotencyKey(idempotencyKey).Execute()
 
 Stop the test; every visitor sees the block as it is.
 
@@ -363,10 +371,11 @@ import (
 
 func main() {
 	experimentId := "experimentId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ExperimentsAPI.ExperimentsStop(context.Background(), experimentId).Execute()
+	resp, r, err := apiClient.ExperimentsAPI.ExperimentsStop(context.Background(), experimentId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExperimentsAPI.ExperimentsStop``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -392,6 +401,7 @@ Other parameters are passed through a pointer to a apiExperimentsStopRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -413,7 +423,7 @@ Name | Type | Description  | Notes
 
 ## ExperimentsUpdateVariant
 
-> map[string]interface{} ExperimentsUpdateVariant(ctx, variantId).ExperimentsUpdateVariantRequest(experimentsUpdateVariantRequest).Execute()
+> map[string]interface{} ExperimentsUpdateVariant(ctx, variantId).ExperimentsUpdateVariantRequest(experimentsUpdateVariantRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change a variant’s block settings and its share of traffic.
 
@@ -432,10 +442,11 @@ import (
 func main() {
 	variantId := "variantId_example" // string | 
 	experimentsUpdateVariantRequest := *openapiclient.NewExperimentsUpdateVariantRequest(map[string]interface{}(123), int32(123)) // ExperimentsUpdateVariantRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ExperimentsAPI.ExperimentsUpdateVariant(context.Background(), variantId).ExperimentsUpdateVariantRequest(experimentsUpdateVariantRequest).Execute()
+	resp, r, err := apiClient.ExperimentsAPI.ExperimentsUpdateVariant(context.Background(), variantId).ExperimentsUpdateVariantRequest(experimentsUpdateVariantRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExperimentsAPI.ExperimentsUpdateVariant``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -462,6 +473,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **experimentsUpdateVariantRequest** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

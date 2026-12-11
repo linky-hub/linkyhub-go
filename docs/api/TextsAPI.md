@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## TextsCreate
 
-> map[string]interface{} TextsCreate(ctx).TextsCreateRequest(textsCreateRequest).Execute()
+> map[string]interface{} TextsCreate(ctx).TextsCreateRequest(textsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Draft a text broadcast to the text list.
 
@@ -35,10 +35,11 @@ import (
 
 func main() {
 	textsCreateRequest := *openapiclient.NewTextsCreateRequest("Body_example") // TextsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TextsAPI.TextsCreate(context.Background()).TextsCreateRequest(textsCreateRequest).Execute()
+	resp, r, err := apiClient.TextsAPI.TextsCreate(context.Background()).TextsCreateRequest(textsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TextsAPI.TextsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -60,6 +61,7 @@ Other parameters are passed through a pointer to a apiTextsCreateRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsCreateRequest** | [**TextsCreateRequest**](TextsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -81,7 +83,7 @@ Name | Type | Description  | Notes
 
 ## TextsDelete
 
-> map[string]interface{} TextsDelete(ctx, textId).Execute()
+> map[string]interface{} TextsDelete(ctx, textId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
@@ -99,10 +101,11 @@ import (
 
 func main() {
 	textId := "textId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TextsAPI.TextsDelete(context.Background(), textId).Execute()
+	resp, r, err := apiClient.TextsAPI.TextsDelete(context.Background(), textId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TextsAPI.TextsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -128,6 +131,7 @@ Other parameters are passed through a pointer to a apiTextsDeleteRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -208,7 +212,7 @@ Other parameters are passed through a pointer to a apiTextsListRequest struct vi
 
 ## TextsMeasure
 
-> map[string]interface{} TextsMeasure(ctx).TextsMeasureRequest(textsMeasureRequest).Execute()
+> map[string]interface{} TextsMeasure(ctx).TextsMeasureRequest(textsMeasureRequest).IdempotencyKey(idempotencyKey).Execute()
 
 How many SMS segments a message takes, before anything is saved.
 
@@ -226,10 +230,11 @@ import (
 
 func main() {
 	textsMeasureRequest := *openapiclient.NewTextsMeasureRequest("Body_example") // TextsMeasureRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TextsAPI.TextsMeasure(context.Background()).TextsMeasureRequest(textsMeasureRequest).Execute()
+	resp, r, err := apiClient.TextsAPI.TextsMeasure(context.Background()).TextsMeasureRequest(textsMeasureRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TextsAPI.TextsMeasure``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -251,6 +256,7 @@ Other parameters are passed through a pointer to a apiTextsMeasureRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsMeasureRequest** | [**TextsMeasureRequest**](TextsMeasureRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -272,7 +278,7 @@ Name | Type | Description  | Notes
 
 ## TextsSend
 
-> map[string]interface{} TextsSend(ctx, textId).Execute()
+> map[string]interface{} TextsSend(ctx, textId).IdempotencyKey(idempotencyKey).Execute()
 
 Send a drafted text broadcast through Hermetica.
 
@@ -290,10 +296,11 @@ import (
 
 func main() {
 	textId := "textId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TextsAPI.TextsSend(context.Background(), textId).Execute()
+	resp, r, err := apiClient.TextsAPI.TextsSend(context.Background(), textId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TextsAPI.TextsSend``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -319,6 +326,7 @@ Other parameters are passed through a pointer to a apiTextsSendRequest struct vi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -340,7 +348,7 @@ Name | Type | Description  | Notes
 
 ## TextsSubscribersCreate
 
-> map[string]interface{} TextsSubscribersCreate(ctx).TextsSubscribersCreateRequest(textsSubscribersCreateRequest).Execute()
+> map[string]interface{} TextsSubscribersCreate(ctx).TextsSubscribersCreateRequest(textsSubscribersCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
@@ -358,10 +366,11 @@ import (
 
 func main() {
 	textsSubscribersCreateRequest := *openapiclient.NewTextsSubscribersCreateRequest("Phone_example", "ConsentText_example") // TextsSubscribersCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TextsAPI.TextsSubscribersCreate(context.Background()).TextsSubscribersCreateRequest(textsSubscribersCreateRequest).Execute()
+	resp, r, err := apiClient.TextsAPI.TextsSubscribersCreate(context.Background()).TextsSubscribersCreateRequest(textsSubscribersCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TextsAPI.TextsSubscribersCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -383,6 +392,7 @@ Other parameters are passed through a pointer to a apiTextsSubscribersCreateRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsSubscribersCreateRequest** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -463,7 +473,7 @@ Other parameters are passed through a pointer to a apiTextsSubscribersListReques
 
 ## TextsSubscribersOptOut
 
-> map[string]interface{} TextsSubscribersOptOut(ctx).TextsSubscribersOptOutRequest(textsSubscribersOptOutRequest).Execute()
+> map[string]interface{} TextsSubscribersOptOut(ctx).TextsSubscribersOptOutRequest(textsSubscribersOptOutRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Stop texting a number. Idempotent; the consent record is kept.
 
@@ -481,10 +491,11 @@ import (
 
 func main() {
 	textsSubscribersOptOutRequest := *openapiclient.NewTextsSubscribersOptOutRequest("Phone_example") // TextsSubscribersOptOutRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TextsAPI.TextsSubscribersOptOut(context.Background()).TextsSubscribersOptOutRequest(textsSubscribersOptOutRequest).Execute()
+	resp, r, err := apiClient.TextsAPI.TextsSubscribersOptOut(context.Background()).TextsSubscribersOptOutRequest(textsSubscribersOptOutRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TextsAPI.TextsSubscribersOptOut``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -506,6 +517,7 @@ Other parameters are passed through a pointer to a apiTextsSubscribersOptOutRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **textsSubscribersOptOutRequest** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

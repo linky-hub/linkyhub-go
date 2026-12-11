@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## BumpsCreate
 
-> map[string]interface{} BumpsCreate(ctx).BumpsCreateRequest(bumpsCreateRequest).Execute()
+> map[string]interface{} BumpsCreate(ctx).BumpsCreateRequest(bumpsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Offer one of the creator’s products as a checkout add-on.
 
@@ -31,10 +31,11 @@ import (
 
 func main() {
 	bumpsCreateRequest := *openapiclient.NewBumpsCreateRequest("ProductId_example", "Headline_example", int32(123)) // BumpsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BumpsAPI.BumpsCreate(context.Background()).BumpsCreateRequest(bumpsCreateRequest).Execute()
+	resp, r, err := apiClient.BumpsAPI.BumpsCreate(context.Background()).BumpsCreateRequest(bumpsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BumpsAPI.BumpsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -56,6 +57,7 @@ Other parameters are passed through a pointer to a apiBumpsCreateRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bumpsCreateRequest** | [**BumpsCreateRequest**](BumpsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -77,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## BumpsDelete
 
-> map[string]interface{} BumpsDelete(ctx, bumpId).Execute()
+> map[string]interface{} BumpsDelete(ctx, bumpId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete an order bump.
 
@@ -95,10 +97,11 @@ import (
 
 func main() {
 	bumpId := "bumpId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BumpsAPI.BumpsDelete(context.Background(), bumpId).Execute()
+	resp, r, err := apiClient.BumpsAPI.BumpsDelete(context.Background(), bumpId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BumpsAPI.BumpsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -124,6 +127,7 @@ Other parameters are passed through a pointer to a apiBumpsDeleteRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -204,7 +208,7 @@ Other parameters are passed through a pointer to a apiBumpsListRequest struct vi
 
 ## BumpsUpdate
 
-> map[string]interface{} BumpsUpdate(ctx, bumpId).DiscountsUpdateRequest(discountsUpdateRequest).Execute()
+> map[string]interface{} BumpsUpdate(ctx, bumpId).DiscountsUpdateRequest(discountsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Switch an order bump on or off.
 
@@ -223,10 +227,11 @@ import (
 func main() {
 	bumpId := "bumpId_example" // string | 
 	discountsUpdateRequest := *openapiclient.NewDiscountsUpdateRequest(false) // DiscountsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BumpsAPI.BumpsUpdate(context.Background(), bumpId).DiscountsUpdateRequest(discountsUpdateRequest).Execute()
+	resp, r, err := apiClient.BumpsAPI.BumpsUpdate(context.Background(), bumpId).DiscountsUpdateRequest(discountsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BumpsAPI.BumpsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -253,6 +258,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

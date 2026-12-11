@@ -25,6 +25,11 @@ type BlocksCreateRequest struct {
 	AfterBlockId *string `json:"afterBlockId,omitempty"`
 	// Checked against the block type’s schema.
 	Settings map[string]interface{} `json:"settings,omitempty"`
+	Style *BlocksCreateRequestStyle `json:"style,omitempty"`
+	// Validate only: returns the settings as they would be saved, and creates nothing.
+	DryRun *bool `json:"dryRun,omitempty"`
+	// Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
+	AllowEmpty *bool `json:"allowEmpty,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -136,6 +141,102 @@ func (o *BlocksCreateRequest) SetSettings(v map[string]interface{}) {
 	o.Settings = v
 }
 
+// GetStyle returns the Style field value if set, zero value otherwise.
+func (o *BlocksCreateRequest) GetStyle() BlocksCreateRequestStyle {
+	if o == nil || IsNil(o.Style) {
+		var ret BlocksCreateRequestStyle
+		return ret
+	}
+	return *o.Style
+}
+
+// GetStyleOk returns a tuple with the Style field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BlocksCreateRequest) GetStyleOk() (*BlocksCreateRequestStyle, bool) {
+	if o == nil || IsNil(o.Style) {
+		return nil, false
+	}
+	return o.Style, true
+}
+
+// HasStyle returns a boolean if a field has been set.
+func (o *BlocksCreateRequest) HasStyle() bool {
+	if o != nil && !IsNil(o.Style) {
+		return true
+	}
+
+	return false
+}
+
+// SetStyle gets a reference to the given BlocksCreateRequestStyle and assigns it to the Style field.
+func (o *BlocksCreateRequest) SetStyle(v BlocksCreateRequestStyle) {
+	o.Style = &v
+}
+
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *BlocksCreateRequest) GetDryRun() bool {
+	if o == nil || IsNil(o.DryRun) {
+		var ret bool
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BlocksCreateRequest) GetDryRunOk() (*bool, bool) {
+	if o == nil || IsNil(o.DryRun) {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *BlocksCreateRequest) HasDryRun() bool {
+	if o != nil && !IsNil(o.DryRun) {
+		return true
+	}
+
+	return false
+}
+
+// SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
+func (o *BlocksCreateRequest) SetDryRun(v bool) {
+	o.DryRun = &v
+}
+
+// GetAllowEmpty returns the AllowEmpty field value if set, zero value otherwise.
+func (o *BlocksCreateRequest) GetAllowEmpty() bool {
+	if o == nil || IsNil(o.AllowEmpty) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowEmpty
+}
+
+// GetAllowEmptyOk returns a tuple with the AllowEmpty field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BlocksCreateRequest) GetAllowEmptyOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowEmpty) {
+		return nil, false
+	}
+	return o.AllowEmpty, true
+}
+
+// HasAllowEmpty returns a boolean if a field has been set.
+func (o *BlocksCreateRequest) HasAllowEmpty() bool {
+	if o != nil && !IsNil(o.AllowEmpty) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowEmpty gets a reference to the given bool and assigns it to the AllowEmpty field.
+func (o *BlocksCreateRequest) SetAllowEmpty(v bool) {
+	o.AllowEmpty = &v
+}
+
 func (o BlocksCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -152,6 +253,15 @@ func (o BlocksCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Settings) {
 		toSerialize["settings"] = o.Settings
+	}
+	if !IsNil(o.Style) {
+		toSerialize["style"] = o.Style
+	}
+	if !IsNil(o.DryRun) {
+		toSerialize["dryRun"] = o.DryRun
+	}
+	if !IsNil(o.AllowEmpty) {
+		toSerialize["allowEmpty"] = o.AllowEmpty
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -199,6 +309,9 @@ func (o *BlocksCreateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "afterBlockId")
 		delete(additionalProperties, "settings")
+		delete(additionalProperties, "style")
+		delete(additionalProperties, "dryRun")
+		delete(additionalProperties, "allowEmpty")
 		o.AdditionalProperties = additionalProperties
 	}
 

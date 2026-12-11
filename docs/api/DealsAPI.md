@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## DealsCreate
 
-> map[string]interface{} DealsCreate(ctx).DealsCreateRequest(dealsCreateRequest).Execute()
+> map[string]interface{} DealsCreate(ctx).DealsCreateRequest(dealsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Start tracking a brand deal.
 
@@ -35,10 +35,11 @@ import (
 
 func main() {
 	dealsCreateRequest := *openapiclient.NewDealsCreateRequest("BrandName_example") // DealsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DealsAPI.DealsCreate(context.Background()).DealsCreateRequest(dealsCreateRequest).Execute()
+	resp, r, err := apiClient.DealsAPI.DealsCreate(context.Background()).DealsCreateRequest(dealsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DealsAPI.DealsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -60,6 +61,7 @@ Other parameters are passed through a pointer to a apiDealsCreateRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **dealsCreateRequest** | [**DealsCreateRequest**](DealsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -81,7 +83,7 @@ Name | Type | Description  | Notes
 
 ## DealsDelete
 
-> map[string]interface{} DealsDelete(ctx, dealId).Execute()
+> map[string]interface{} DealsDelete(ctx, dealId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a deal. An invoice raised from it stays.
 
@@ -99,10 +101,11 @@ import (
 
 func main() {
 	dealId := "dealId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DealsAPI.DealsDelete(context.Background(), dealId).Execute()
+	resp, r, err := apiClient.DealsAPI.DealsDelete(context.Background(), dealId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DealsAPI.DealsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -128,6 +131,7 @@ Other parameters are passed through a pointer to a apiDealsDeleteRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -217,7 +221,7 @@ Name | Type | Description  | Notes
 
 ## DealsInvoice
 
-> map[string]interface{} DealsInvoice(ctx, dealId).Execute()
+> map[string]interface{} DealsInvoice(ctx, dealId).IdempotencyKey(idempotencyKey).Execute()
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
 
@@ -235,10 +239,11 @@ import (
 
 func main() {
 	dealId := "dealId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DealsAPI.DealsInvoice(context.Background(), dealId).Execute()
+	resp, r, err := apiClient.DealsAPI.DealsInvoice(context.Background(), dealId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DealsAPI.DealsInvoice``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -264,6 +269,7 @@ Other parameters are passed through a pointer to a apiDealsInvoiceRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -344,7 +350,7 @@ Other parameters are passed through a pointer to a apiDealsListRequest struct vi
 
 ## DealsNotesCreate
 
-> map[string]interface{} DealsNotesCreate(ctx, dealId).DealsNotesCreateRequest(dealsNotesCreateRequest).Execute()
+> map[string]interface{} DealsNotesCreate(ctx, dealId).DealsNotesCreateRequest(dealsNotesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Add a note to a deal.
 
@@ -363,10 +369,11 @@ import (
 func main() {
 	dealId := "dealId_example" // string | 
 	dealsNotesCreateRequest := *openapiclient.NewDealsNotesCreateRequest("Note_example") // DealsNotesCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DealsAPI.DealsNotesCreate(context.Background(), dealId).DealsNotesCreateRequest(dealsNotesCreateRequest).Execute()
+	resp, r, err := apiClient.DealsAPI.DealsNotesCreate(context.Background(), dealId).DealsNotesCreateRequest(dealsNotesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DealsAPI.DealsNotesCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -393,6 +400,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **dealsNotesCreateRequest** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -414,7 +422,7 @@ Name | Type | Description  | Notes
 
 ## DealsReplace
 
-> map[string]interface{} DealsReplace(ctx, dealId).DealsReplaceRequest(dealsReplaceRequest).Execute()
+> map[string]interface{} DealsReplace(ctx, dealId).DealsReplaceRequest(dealsReplaceRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
 
@@ -433,10 +441,11 @@ import (
 func main() {
 	dealId := "dealId_example" // string | 
 	dealsReplaceRequest := *openapiclient.NewDealsReplaceRequest("BrandName_example") // DealsReplaceRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DealsAPI.DealsReplace(context.Background(), dealId).DealsReplaceRequest(dealsReplaceRequest).Execute()
+	resp, r, err := apiClient.DealsAPI.DealsReplace(context.Background(), dealId).DealsReplaceRequest(dealsReplaceRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DealsAPI.DealsReplace``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -463,6 +472,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **dealsReplaceRequest** | [**DealsReplaceRequest**](DealsReplaceRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -484,7 +494,7 @@ Name | Type | Description  | Notes
 
 ## DealsUpdate
 
-> map[string]interface{} DealsUpdate(ctx, dealId).DealsUpdateRequest(dealsUpdateRequest).Execute()
+> map[string]interface{} DealsUpdate(ctx, dealId).DealsUpdateRequest(dealsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Move a deal to another stage.
 
@@ -503,10 +513,11 @@ import (
 func main() {
 	dealId := "dealId_example" // string | 
 	dealsUpdateRequest := *openapiclient.NewDealsUpdateRequest("Stage_example") // DealsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DealsAPI.DealsUpdate(context.Background(), dealId).DealsUpdateRequest(dealsUpdateRequest).Execute()
+	resp, r, err := apiClient.DealsAPI.DealsUpdate(context.Background(), dealId).DealsUpdateRequest(dealsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DealsAPI.DealsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -533,6 +544,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **dealsUpdateRequest** | [**DealsUpdateRequest**](DealsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

@@ -27,10 +27,17 @@ type ApiTestOrdersCreateRequest struct {
 	ctx context.Context
 	ApiService *TestAPIService
 	testOrdersCreateRequest *TestOrdersCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTestOrdersCreateRequest) TestOrdersCreateRequest(testOrdersCreateRequest TestOrdersCreateRequest) ApiTestOrdersCreateRequest {
 	r.testOrdersCreateRequest = &testOrdersCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTestOrdersCreateRequest) IdempotencyKey(idempotencyKey string) ApiTestOrdersCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -92,6 +99,9 @@ func (a *TestAPIService) TestOrdersCreateExecute(r ApiTestOrdersCreateRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.testOrdersCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -144,10 +154,17 @@ type ApiTestOrdersRefundRequest struct {
 	ApiService *TestAPIService
 	orderId string
 	ordersRefundRequest *OrdersRefundRequest
+	idempotencyKey *string
 }
 
 func (r ApiTestOrdersRefundRequest) OrdersRefundRequest(ordersRefundRequest OrdersRefundRequest) ApiTestOrdersRefundRequest {
 	r.ordersRefundRequest = &ordersRefundRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTestOrdersRefundRequest) IdempotencyKey(idempotencyKey string) ApiTestOrdersRefundRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -217,6 +234,9 @@ func (a *TestAPIService) TestOrdersRefundExecute(r ApiTestOrdersRefundRequest) (
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.ordersRefundRequest

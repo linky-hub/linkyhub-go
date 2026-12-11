@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## PixelsDelete
 
-> map[string]interface{} PixelsDelete(ctx, provider).Execute()
+> map[string]interface{} PixelsDelete(ctx, provider).IdempotencyKey(idempotencyKey).Execute()
 
 Remove a provider’s pixel from the page.
 
@@ -30,10 +30,11 @@ import (
 
 func main() {
 	provider := "provider_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PixelsAPI.PixelsDelete(context.Background(), provider).Execute()
+	resp, r, err := apiClient.PixelsAPI.PixelsDelete(context.Background(), provider).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PixelsAPI.PixelsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Other parameters are passed through a pointer to a apiPixelsDeleteRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -139,7 +141,7 @@ Other parameters are passed through a pointer to a apiPixelsListRequest struct v
 
 ## PixelsSet
 
-> map[string]interface{} PixelsSet(ctx, provider).PixelsSetRequest(pixelsSetRequest).Execute()
+> map[string]interface{} PixelsSet(ctx, provider).PixelsSetRequest(pixelsSetRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
 
@@ -158,10 +160,11 @@ import (
 func main() {
 	provider := "provider_example" // string | 
 	pixelsSetRequest := *openapiclient.NewPixelsSetRequest("PixelId_example") // PixelsSetRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PixelsAPI.PixelsSet(context.Background(), provider).PixelsSetRequest(pixelsSetRequest).Execute()
+	resp, r, err := apiClient.PixelsAPI.PixelsSet(context.Background(), provider).PixelsSetRequest(pixelsSetRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PixelsAPI.PixelsSet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -188,6 +191,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

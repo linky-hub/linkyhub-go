@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## BroadcastsCancel
 
-> map[string]interface{} BroadcastsCancel(ctx, broadcastId).Execute()
+> map[string]interface{} BroadcastsCancel(ctx, broadcastId).IdempotencyKey(idempotencyKey).Execute()
 
 Stop a broadcast that has not started going out.
 
@@ -34,10 +34,11 @@ import (
 
 func main() {
 	broadcastId := "broadcastId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BroadcastsAPI.BroadcastsCancel(context.Background(), broadcastId).Execute()
+	resp, r, err := apiClient.BroadcastsAPI.BroadcastsCancel(context.Background(), broadcastId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BroadcastsAPI.BroadcastsCancel``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -63,6 +64,7 @@ Other parameters are passed through a pointer to a apiBroadcastsCancelRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -84,7 +86,7 @@ Name | Type | Description  | Notes
 
 ## BroadcastsCreate
 
-> map[string]interface{} BroadcastsCreate(ctx).BroadcastsCreateRequest(broadcastsCreateRequest).Execute()
+> map[string]interface{} BroadcastsCreate(ctx).BroadcastsCreateRequest(broadcastsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
@@ -102,10 +104,11 @@ import (
 
 func main() {
 	broadcastsCreateRequest := *openapiclient.NewBroadcastsCreateRequest("Subject_example", "BodyText_example") // BroadcastsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BroadcastsAPI.BroadcastsCreate(context.Background()).BroadcastsCreateRequest(broadcastsCreateRequest).Execute()
+	resp, r, err := apiClient.BroadcastsAPI.BroadcastsCreate(context.Background()).BroadcastsCreateRequest(broadcastsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BroadcastsAPI.BroadcastsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -127,6 +130,7 @@ Other parameters are passed through a pointer to a apiBroadcastsCreateRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcastsCreateRequest** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -275,7 +279,7 @@ Other parameters are passed through a pointer to a apiBroadcastsListRequest stru
 
 ## BroadcastsSchedule
 
-> map[string]interface{} BroadcastsSchedule(ctx, broadcastId).BroadcastsScheduleRequest(broadcastsScheduleRequest).Execute()
+> map[string]interface{} BroadcastsSchedule(ctx, broadcastId).BroadcastsScheduleRequest(broadcastsScheduleRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
@@ -294,10 +298,11 @@ import (
 func main() {
 	broadcastId := "broadcastId_example" // string | 
 	broadcastsScheduleRequest := *openapiclient.NewBroadcastsScheduleRequest() // BroadcastsScheduleRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BroadcastsAPI.BroadcastsSchedule(context.Background(), broadcastId).BroadcastsScheduleRequest(broadcastsScheduleRequest).Execute()
+	resp, r, err := apiClient.BroadcastsAPI.BroadcastsSchedule(context.Background(), broadcastId).BroadcastsScheduleRequest(broadcastsScheduleRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BroadcastsAPI.BroadcastsSchedule``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -324,6 +329,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **broadcastsScheduleRequest** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -345,7 +351,7 @@ Name | Type | Description  | Notes
 
 ## BroadcastsTest
 
-> map[string]interface{} BroadcastsTest(ctx, broadcastId).Execute()
+> map[string]interface{} BroadcastsTest(ctx, broadcastId).IdempotencyKey(idempotencyKey).Execute()
 
 Email a broadcast to the creator’s own address only, marked as a test.
 
@@ -363,10 +369,11 @@ import (
 
 func main() {
 	broadcastId := "broadcastId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BroadcastsAPI.BroadcastsTest(context.Background(), broadcastId).Execute()
+	resp, r, err := apiClient.BroadcastsAPI.BroadcastsTest(context.Background(), broadcastId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BroadcastsAPI.BroadcastsTest``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -392,6 +399,7 @@ Other parameters are passed through a pointer to a apiBroadcastsTestRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -413,7 +421,7 @@ Name | Type | Description  | Notes
 
 ## BroadcastsUpdate
 
-> map[string]interface{} BroadcastsUpdate(ctx, broadcastId).BroadcastsUpdateRequest(broadcastsUpdateRequest).Execute()
+> map[string]interface{} BroadcastsUpdate(ctx, broadcastId).BroadcastsUpdateRequest(broadcastsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
@@ -432,10 +440,11 @@ import (
 func main() {
 	broadcastId := "broadcastId_example" // string | 
 	broadcastsUpdateRequest := *openapiclient.NewBroadcastsUpdateRequest() // BroadcastsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BroadcastsAPI.BroadcastsUpdate(context.Background(), broadcastId).BroadcastsUpdateRequest(broadcastsUpdateRequest).Execute()
+	resp, r, err := apiClient.BroadcastsAPI.BroadcastsUpdate(context.Background(), broadcastId).BroadcastsUpdateRequest(broadcastsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BroadcastsAPI.BroadcastsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -462,6 +471,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **broadcastsUpdateRequest** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

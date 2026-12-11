@@ -83,7 +83,7 @@ Name | Type | Description  | Notes
 
 ## ProductsDelete
 
-> map[string]interface{} ProductsDelete(ctx, productId).Execute()
+> map[string]interface{} ProductsDelete(ctx, productId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
@@ -101,10 +101,11 @@ import (
 
 func main() {
 	productId := "productId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProductsAPI.ProductsDelete(context.Background(), productId).Execute()
+	resp, r, err := apiClient.ProductsAPI.ProductsDelete(context.Background(), productId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProductsAPI.ProductsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -130,6 +131,7 @@ Other parameters are passed through a pointer to a apiProductsDeleteRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -151,7 +153,7 @@ Name | Type | Description  | Notes
 
 ## ProductsFilesAdd
 
-> map[string]interface{} ProductsFilesAdd(ctx, productId).File(file).Execute()
+> map[string]interface{} ProductsFilesAdd(ctx, productId).File(file).IdempotencyKey(idempotencyKey).Execute()
 
 Attach a file buyers receive after paying (multipart, part \"file\").
 
@@ -170,10 +172,11 @@ import (
 func main() {
 	productId := "productId_example" // string | 
 	file := "file_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProductsAPI.ProductsFilesAdd(context.Background(), productId).File(file).Execute()
+	resp, r, err := apiClient.ProductsAPI.ProductsFilesAdd(context.Background(), productId).File(file).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProductsAPI.ProductsFilesAdd``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -200,6 +203,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **file** | **string** |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -221,7 +225,7 @@ Name | Type | Description  | Notes
 
 ## ProductsFilesDelete
 
-> map[string]interface{} ProductsFilesDelete(ctx, productId, assetId).Execute()
+> map[string]interface{} ProductsFilesDelete(ctx, productId, assetId).IdempotencyKey(idempotencyKey).Execute()
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
@@ -240,10 +244,11 @@ import (
 func main() {
 	productId := "productId_example" // string | 
 	assetId := "assetId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProductsAPI.ProductsFilesDelete(context.Background(), productId, assetId).Execute()
+	resp, r, err := apiClient.ProductsAPI.ProductsFilesDelete(context.Background(), productId, assetId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProductsAPI.ProductsFilesDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -271,6 +276,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -431,7 +437,7 @@ Name | Type | Description  | Notes
 
 ## ProductsMakeCourse
 
-> map[string]interface{} ProductsMakeCourse(ctx, productId).Execute()
+> map[string]interface{} ProductsMakeCourse(ctx, productId).IdempotencyKey(idempotencyKey).Execute()
 
 Turn a product into a course, so buyers get its lessons.
 
@@ -449,10 +455,11 @@ import (
 
 func main() {
 	productId := "productId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProductsAPI.ProductsMakeCourse(context.Background(), productId).Execute()
+	resp, r, err := apiClient.ProductsAPI.ProductsMakeCourse(context.Background(), productId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProductsAPI.ProductsMakeCourse``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -478,6 +485,7 @@ Other parameters are passed through a pointer to a apiProductsMakeCourseRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -499,7 +507,7 @@ Name | Type | Description  | Notes
 
 ## ProductsUpdate
 
-> ProductsList200ResponseDataInner ProductsUpdate(ctx, productId).ProductsUpdateRequest(productsUpdateRequest).Execute()
+> ProductsList200ResponseDataInner ProductsUpdate(ctx, productId).ProductsUpdateRequest(productsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change a product. Only the fields sent change; images replace the whole gallery.
 
@@ -518,10 +526,11 @@ import (
 func main() {
 	productId := "productId_example" // string | 
 	productsUpdateRequest := *openapiclient.NewProductsUpdateRequest() // ProductsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProductsAPI.ProductsUpdate(context.Background(), productId).ProductsUpdateRequest(productsUpdateRequest).Execute()
+	resp, r, err := apiClient.ProductsAPI.ProductsUpdate(context.Background(), productId).ProductsUpdateRequest(productsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProductsAPI.ProductsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -548,6 +557,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **productsUpdateRequest** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

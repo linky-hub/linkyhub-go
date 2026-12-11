@@ -6,8 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SeoTitle** | Pointer to **NullableString** |  | [optional] 
 **SeoDescription** | Pointer to **NullableString** |  | [optional] 
+**OgImageUrl** | Pointer to **NullableString** | Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card. | [optional] 
 **CustomCss** | Pointer to **NullableString** |  | [optional] 
 **HideBranding** | Pointer to **bool** |  | [optional] 
+**LinkSettings** | Pointer to [**PagesUpdateRequestLinkSettings**](PagesUpdateRequestLinkSettings.md) |  | [optional] 
 
 ## Methods
 
@@ -98,6 +100,41 @@ HasSeoDescription returns a boolean if a field has been set.
 `func (o *PagesUpdateRequest) UnsetSeoDescription()`
 
 UnsetSeoDescription ensures that no value is present for SeoDescription, not even an explicit nil
+### GetOgImageUrl
+
+`func (o *PagesUpdateRequest) GetOgImageUrl() string`
+
+GetOgImageUrl returns the OgImageUrl field if non-nil, zero value otherwise.
+
+### GetOgImageUrlOk
+
+`func (o *PagesUpdateRequest) GetOgImageUrlOk() (*string, bool)`
+
+GetOgImageUrlOk returns a tuple with the OgImageUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOgImageUrl
+
+`func (o *PagesUpdateRequest) SetOgImageUrl(v string)`
+
+SetOgImageUrl sets OgImageUrl field to given value.
+
+### HasOgImageUrl
+
+`func (o *PagesUpdateRequest) HasOgImageUrl() bool`
+
+HasOgImageUrl returns a boolean if a field has been set.
+
+### SetOgImageUrlNil
+
+`func (o *PagesUpdateRequest) SetOgImageUrlNil(b bool)`
+
+ SetOgImageUrlNil sets the value for OgImageUrl to be an explicit nil
+
+### UnsetOgImageUrl
+`func (o *PagesUpdateRequest) UnsetOgImageUrl()`
+
+UnsetOgImageUrl ensures that no value is present for OgImageUrl, not even an explicit nil
 ### GetCustomCss
 
 `func (o *PagesUpdateRequest) GetCustomCss() string`
@@ -157,6 +194,31 @@ SetHideBranding sets HideBranding field to given value.
 `func (o *PagesUpdateRequest) HasHideBranding() bool`
 
 HasHideBranding returns a boolean if a field has been set.
+
+### GetLinkSettings
+
+`func (o *PagesUpdateRequest) GetLinkSettings() PagesUpdateRequestLinkSettings`
+
+GetLinkSettings returns the LinkSettings field if non-nil, zero value otherwise.
+
+### GetLinkSettingsOk
+
+`func (o *PagesUpdateRequest) GetLinkSettingsOk() (*PagesUpdateRequestLinkSettings, bool)`
+
+GetLinkSettingsOk returns a tuple with the LinkSettings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinkSettings
+
+`func (o *PagesUpdateRequest) SetLinkSettings(v PagesUpdateRequestLinkSettings)`
+
+SetLinkSettings sets LinkSettings field to given value.
+
+### HasLinkSettings
+
+`func (o *PagesUpdateRequest) HasLinkSettings() bool`
+
+HasLinkSettings returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -27,10 +27,17 @@ type ApiDomainsCreateRequest struct {
 	ctx context.Context
 	ApiService *DomainsAPIService
 	domainsCreateRequest *DomainsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiDomainsCreateRequest) DomainsCreateRequest(domainsCreateRequest DomainsCreateRequest) ApiDomainsCreateRequest {
 	r.domainsCreateRequest = &domainsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDomainsCreateRequest) IdempotencyKey(idempotencyKey string) ApiDomainsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -39,7 +46,7 @@ func (r ApiDomainsCreateRequest) Execute() (map[string]interface{}, *http.Respon
 }
 
 /*
-DomainsCreate Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+DomainsCreate Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiDomainsCreateRequest
@@ -92,6 +99,9 @@ func (a *DomainsAPIService) DomainsCreateExecute(r ApiDomainsCreateRequest) (map
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.domainsCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -143,6 +153,13 @@ type ApiDomainsDeleteRequest struct {
 	ctx context.Context
 	ApiService *DomainsAPIService
 	domainId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDomainsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiDomainsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiDomainsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -208,6 +225,9 @@ func (a *DomainsAPIService) DomainsDeleteExecute(r ApiDomainsDeleteRequest) (map
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -363,6 +383,13 @@ type ApiDomainsVerifyRequest struct {
 	ctx context.Context
 	ApiService *DomainsAPIService
 	domainId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDomainsVerifyRequest) IdempotencyKey(idempotencyKey string) ApiDomainsVerifyRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiDomainsVerifyRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -428,6 +455,9 @@ func (a *DomainsAPIService) DomainsVerifyExecute(r ApiDomainsVerifyRequest) (map
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

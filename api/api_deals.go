@@ -27,10 +27,17 @@ type ApiDealsCreateRequest struct {
 	ctx context.Context
 	ApiService *DealsAPIService
 	dealsCreateRequest *DealsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiDealsCreateRequest) DealsCreateRequest(dealsCreateRequest DealsCreateRequest) ApiDealsCreateRequest {
 	r.dealsCreateRequest = &dealsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDealsCreateRequest) IdempotencyKey(idempotencyKey string) ApiDealsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -92,6 +99,9 @@ func (a *DealsAPIService) DealsCreateExecute(r ApiDealsCreateRequest) (map[strin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.dealsCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -143,6 +153,13 @@ type ApiDealsDeleteRequest struct {
 	ctx context.Context
 	ApiService *DealsAPIService
 	dealId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDealsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiDealsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiDealsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -208,6 +225,9 @@ func (a *DealsAPIService) DealsDeleteExecute(r ApiDealsDeleteRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -373,6 +393,13 @@ type ApiDealsInvoiceRequest struct {
 	ctx context.Context
 	ApiService *DealsAPIService
 	dealId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDealsInvoiceRequest) IdempotencyKey(idempotencyKey string) ApiDealsInvoiceRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiDealsInvoiceRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -438,6 +465,9 @@ func (a *DealsAPIService) DealsInvoiceExecute(r ApiDealsInvoiceRequest) (map[str
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -594,10 +624,17 @@ type ApiDealsNotesCreateRequest struct {
 	ApiService *DealsAPIService
 	dealId string
 	dealsNotesCreateRequest *DealsNotesCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiDealsNotesCreateRequest) DealsNotesCreateRequest(dealsNotesCreateRequest DealsNotesCreateRequest) ApiDealsNotesCreateRequest {
 	r.dealsNotesCreateRequest = &dealsNotesCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDealsNotesCreateRequest) IdempotencyKey(idempotencyKey string) ApiDealsNotesCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -668,6 +705,9 @@ func (a *DealsAPIService) DealsNotesCreateExecute(r ApiDealsNotesCreateRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.dealsNotesCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -720,10 +760,17 @@ type ApiDealsReplaceRequest struct {
 	ApiService *DealsAPIService
 	dealId string
 	dealsReplaceRequest *DealsReplaceRequest
+	idempotencyKey *string
 }
 
 func (r ApiDealsReplaceRequest) DealsReplaceRequest(dealsReplaceRequest DealsReplaceRequest) ApiDealsReplaceRequest {
 	r.dealsReplaceRequest = &dealsReplaceRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDealsReplaceRequest) IdempotencyKey(idempotencyKey string) ApiDealsReplaceRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -794,6 +841,9 @@ func (a *DealsAPIService) DealsReplaceExecute(r ApiDealsReplaceRequest) (map[str
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.dealsReplaceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -846,10 +896,17 @@ type ApiDealsUpdateRequest struct {
 	ApiService *DealsAPIService
 	dealId string
 	dealsUpdateRequest *DealsUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiDealsUpdateRequest) DealsUpdateRequest(dealsUpdateRequest DealsUpdateRequest) ApiDealsUpdateRequest {
 	r.dealsUpdateRequest = &dealsUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiDealsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiDealsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -919,6 +976,9 @@ func (a *DealsAPIService) DealsUpdateExecute(r ApiDealsUpdateRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.dealsUpdateRequest

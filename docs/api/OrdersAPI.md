@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## OrdersFulfil
 
-> map[string]interface{} OrdersFulfil(ctx, orderId).OrdersFulfilRequest(ordersFulfilRequest).Execute()
+> map[string]interface{} OrdersFulfil(ctx, orderId).OrdersFulfilRequest(ordersFulfilRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
@@ -35,10 +35,11 @@ import (
 func main() {
 	orderId := "orderId_example" // string | 
 	ordersFulfilRequest := *openapiclient.NewOrdersFulfilRequest() // OrdersFulfilRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OrdersAPI.OrdersFulfil(context.Background(), orderId).OrdersFulfilRequest(ordersFulfilRequest).Execute()
+	resp, r, err := apiClient.OrdersAPI.OrdersFulfil(context.Background(), orderId).OrdersFulfilRequest(ordersFulfilRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OrdersAPI.OrdersFulfil``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -65,6 +66,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **ordersFulfilRequest** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -154,7 +156,7 @@ Name | Type | Description  | Notes
 
 ## OrdersGrantDownloads
 
-> map[string]interface{} OrdersGrantDownloads(ctx, orderId).OrdersGrantDownloadsRequest(ordersGrantDownloadsRequest).Execute()
+> map[string]interface{} OrdersGrantDownloads(ctx, orderId).OrdersGrantDownloadsRequest(ordersGrantDownloadsRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Give a buyer more downloads and a fresh 30-day window.
 
@@ -173,10 +175,11 @@ import (
 func main() {
 	orderId := "orderId_example" // string | 
 	ordersGrantDownloadsRequest := *openapiclient.NewOrdersGrantDownloadsRequest() // OrdersGrantDownloadsRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OrdersAPI.OrdersGrantDownloads(context.Background(), orderId).OrdersGrantDownloadsRequest(ordersGrantDownloadsRequest).Execute()
+	resp, r, err := apiClient.OrdersAPI.OrdersGrantDownloads(context.Background(), orderId).OrdersGrantDownloadsRequest(ordersGrantDownloadsRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OrdersAPI.OrdersGrantDownloads``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -203,6 +206,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **ordersGrantDownloadsRequest** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -439,7 +443,7 @@ Name | Type | Description  | Notes
 
 ## OrdersResendReceipt
 
-> map[string]interface{} OrdersResendReceipt(ctx, orderId).Execute()
+> map[string]interface{} OrdersResendReceipt(ctx, orderId).IdempotencyKey(idempotencyKey).Execute()
 
 Email the buyer their receipt again.
 
@@ -457,10 +461,11 @@ import (
 
 func main() {
 	orderId := "orderId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OrdersAPI.OrdersResendReceipt(context.Background(), orderId).Execute()
+	resp, r, err := apiClient.OrdersAPI.OrdersResendReceipt(context.Background(), orderId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OrdersAPI.OrdersResendReceipt``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -486,6 +491,7 @@ Other parameters are passed through a pointer to a apiOrdersResendReceiptRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

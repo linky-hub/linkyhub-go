@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## LessonsCreate
 
-> map[string]interface{} LessonsCreate(ctx, productId).LessonsCreateRequest(lessonsCreateRequest).Execute()
+> map[string]interface{} LessonsCreate(ctx, productId).LessonsCreateRequest(lessonsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Add a lesson at the end. A digital download becomes a course.
 
@@ -33,10 +33,11 @@ import (
 func main() {
 	productId := "productId_example" // string | 
 	lessonsCreateRequest := *openapiclient.NewLessonsCreateRequest("Title_example") // LessonsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LessonsAPI.LessonsCreate(context.Background(), productId).LessonsCreateRequest(lessonsCreateRequest).Execute()
+	resp, r, err := apiClient.LessonsAPI.LessonsCreate(context.Background(), productId).LessonsCreateRequest(lessonsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LessonsAPI.LessonsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -63,6 +64,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **lessonsCreateRequest** | [**LessonsCreateRequest**](LessonsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -84,7 +86,7 @@ Name | Type | Description  | Notes
 
 ## LessonsDelete
 
-> map[string]interface{} LessonsDelete(ctx, lessonId).Execute()
+> map[string]interface{} LessonsDelete(ctx, lessonId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a lesson.
 
@@ -102,10 +104,11 @@ import (
 
 func main() {
 	lessonId := "lessonId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LessonsAPI.LessonsDelete(context.Background(), lessonId).Execute()
+	resp, r, err := apiClient.LessonsAPI.LessonsDelete(context.Background(), lessonId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LessonsAPI.LessonsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -131,6 +134,7 @@ Other parameters are passed through a pointer to a apiLessonsDeleteRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -220,7 +224,7 @@ Name | Type | Description  | Notes
 
 ## LessonsMove
 
-> map[string]interface{} LessonsMove(ctx, lessonId).LessonsMoveRequest(lessonsMoveRequest).Execute()
+> map[string]interface{} LessonsMove(ctx, lessonId).LessonsMoveRequest(lessonsMoveRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Move a lesson between two others of the same course (null for either end).
 
@@ -239,10 +243,11 @@ import (
 func main() {
 	lessonId := "lessonId_example" // string | 
 	lessonsMoveRequest := *openapiclient.NewLessonsMoveRequest("BeforeId_example", "AfterId_example") // LessonsMoveRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LessonsAPI.LessonsMove(context.Background(), lessonId).LessonsMoveRequest(lessonsMoveRequest).Execute()
+	resp, r, err := apiClient.LessonsAPI.LessonsMove(context.Background(), lessonId).LessonsMoveRequest(lessonsMoveRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LessonsAPI.LessonsMove``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -269,6 +274,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **lessonsMoveRequest** | [**LessonsMoveRequest**](LessonsMoveRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -290,7 +296,7 @@ Name | Type | Description  | Notes
 
 ## LessonsUpdate
 
-> map[string]interface{} LessonsUpdate(ctx, lessonId).LessonsUpdateRequest(lessonsUpdateRequest).Execute()
+> map[string]interface{} LessonsUpdate(ctx, lessonId).LessonsUpdateRequest(lessonsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change a lesson. Only the fields sent change; null clears body or video.
 
@@ -309,10 +315,11 @@ import (
 func main() {
 	lessonId := "lessonId_example" // string | 
 	lessonsUpdateRequest := *openapiclient.NewLessonsUpdateRequest() // LessonsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LessonsAPI.LessonsUpdate(context.Background(), lessonId).LessonsUpdateRequest(lessonsUpdateRequest).Execute()
+	resp, r, err := apiClient.LessonsAPI.LessonsUpdate(context.Background(), lessonId).LessonsUpdateRequest(lessonsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LessonsAPI.LessonsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -339,6 +346,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **lessonsUpdateRequest** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

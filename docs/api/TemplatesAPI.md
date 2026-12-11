@@ -131,7 +131,7 @@ Other parameters are passed through a pointer to a apiTemplatesSubmissionsReques
 
 ## TemplatesSubmit
 
-> map[string]interface{} TemplatesSubmit(ctx).TemplatesSubmitRequest(templatesSubmitRequest).Execute()
+> map[string]interface{} TemplatesSubmit(ctx).TemplatesSubmitRequest(templatesSubmitRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
@@ -149,10 +149,11 @@ import (
 
 func main() {
 	templatesSubmitRequest := *openapiclient.NewTemplatesSubmitRequest("Name_example", "Description_example", "Category_example") // TemplatesSubmitRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.TemplatesSubmit(context.Background()).TemplatesSubmitRequest(templatesSubmitRequest).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesSubmit(context.Background()).TemplatesSubmitRequest(templatesSubmitRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesSubmit``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -174,6 +175,7 @@ Other parameters are passed through a pointer to a apiTemplatesSubmitRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **templatesSubmitRequest** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -195,7 +197,7 @@ Name | Type | Description  | Notes
 
 ## TemplatesWithdraw
 
-> map[string]interface{} TemplatesWithdraw(ctx, templateId).Execute()
+> map[string]interface{} TemplatesWithdraw(ctx, templateId).IdempotencyKey(idempotencyKey).Execute()
 
 Withdraw a submission that is still waiting for review.
 
@@ -213,10 +215,11 @@ import (
 
 func main() {
 	templateId := "templateId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.TemplatesWithdraw(context.Background(), templateId).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesWithdraw(context.Background(), templateId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesWithdraw``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -242,6 +245,7 @@ Other parameters are passed through a pointer to a apiTemplatesWithdrawRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
