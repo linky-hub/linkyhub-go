@@ -132,6 +132,13 @@ type ApiAffiliatesMarkPaidRequest struct {
 	ctx context.Context
 	ApiService *AffiliatesAPIService
 	affiliateId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiAffiliatesMarkPaidRequest) IdempotencyKey(idempotencyKey string) ApiAffiliatesMarkPaidRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiAffiliatesMarkPaidRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -197,6 +204,9 @@ func (a *AffiliatesAPIService) AffiliatesMarkPaidExecute(r ApiAffiliatesMarkPaid
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -352,10 +362,17 @@ type ApiAffiliatesProgramSetRequest struct {
 	ctx context.Context
 	ApiService *AffiliatesAPIService
 	affiliatesProgramSetRequest *AffiliatesProgramSetRequest
+	idempotencyKey *string
 }
 
 func (r ApiAffiliatesProgramSetRequest) AffiliatesProgramSetRequest(affiliatesProgramSetRequest AffiliatesProgramSetRequest) ApiAffiliatesProgramSetRequest {
 	r.affiliatesProgramSetRequest = &affiliatesProgramSetRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiAffiliatesProgramSetRequest) IdempotencyKey(idempotencyKey string) ApiAffiliatesProgramSetRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -417,6 +434,9 @@ func (a *AffiliatesAPIService) AffiliatesProgramSetExecute(r ApiAffiliatesProgra
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.affiliatesProgramSetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -469,10 +489,17 @@ type ApiAffiliatesUpdateRequest struct {
 	ApiService *AffiliatesAPIService
 	affiliateId string
 	affiliatesUpdateRequest *AffiliatesUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiAffiliatesUpdateRequest) AffiliatesUpdateRequest(affiliatesUpdateRequest AffiliatesUpdateRequest) ApiAffiliatesUpdateRequest {
 	r.affiliatesUpdateRequest = &affiliatesUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiAffiliatesUpdateRequest) IdempotencyKey(idempotencyKey string) ApiAffiliatesUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -542,6 +569,9 @@ func (a *AffiliatesAPIService) AffiliatesUpdateExecute(r ApiAffiliatesUpdateRequ
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.affiliatesUpdateRequest

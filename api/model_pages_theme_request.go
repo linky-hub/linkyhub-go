@@ -21,6 +21,8 @@ var _ MappedNullable = &PagesThemeRequest{}
 // PagesThemeRequest struct for PagesThemeRequest
 type PagesThemeRequest struct {
 	Theme PagesThemeRequestTheme `json:"theme"`
+	// Write the theme into the page’s draft instead of the live page; see drafts.publish.
+	Draft *bool `json:"draft,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -68,6 +70,38 @@ func (o *PagesThemeRequest) SetTheme(v PagesThemeRequestTheme) {
 	o.Theme = v
 }
 
+// GetDraft returns the Draft field value if set, zero value otherwise.
+func (o *PagesThemeRequest) GetDraft() bool {
+	if o == nil || IsNil(o.Draft) {
+		var ret bool
+		return ret
+	}
+	return *o.Draft
+}
+
+// GetDraftOk returns a tuple with the Draft field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequest) GetDraftOk() (*bool, bool) {
+	if o == nil || IsNil(o.Draft) {
+		return nil, false
+	}
+	return o.Draft, true
+}
+
+// HasDraft returns a boolean if a field has been set.
+func (o *PagesThemeRequest) HasDraft() bool {
+	if o != nil && !IsNil(o.Draft) {
+		return true
+	}
+
+	return false
+}
+
+// SetDraft gets a reference to the given bool and assigns it to the Draft field.
+func (o *PagesThemeRequest) SetDraft(v bool) {
+	o.Draft = &v
+}
+
 func (o PagesThemeRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -79,6 +113,9 @@ func (o PagesThemeRequest) MarshalJSON() ([]byte, error) {
 func (o PagesThemeRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["theme"] = o.Theme
+	if !IsNil(o.Draft) {
+		toSerialize["draft"] = o.Draft
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -123,6 +160,7 @@ func (o *PagesThemeRequest) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "theme")
+		delete(additionalProperties, "draft")
 		o.AdditionalProperties = additionalProperties
 	}
 

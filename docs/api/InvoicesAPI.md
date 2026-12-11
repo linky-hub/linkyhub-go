@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## InvoicesCreate
 
-> map[string]interface{} InvoicesCreate(ctx).InvoicesCreateRequest(invoicesCreateRequest).Execute()
+> map[string]interface{} InvoicesCreate(ctx).InvoicesCreateRequest(invoicesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Create a one-line draft invoice.
 
@@ -34,10 +34,11 @@ import (
 
 func main() {
 	invoicesCreateRequest := *openapiclient.NewInvoicesCreateRequest("ClientName_example", "ClientEmail_example", "Description_example", int32(123)) // InvoicesCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InvoicesAPI.InvoicesCreate(context.Background()).InvoicesCreateRequest(invoicesCreateRequest).Execute()
+	resp, r, err := apiClient.InvoicesAPI.InvoicesCreate(context.Background()).InvoicesCreateRequest(invoicesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.InvoicesCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Other parameters are passed through a pointer to a apiInvoicesCreateRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **invoicesCreateRequest** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -80,7 +82,7 @@ Name | Type | Description  | Notes
 
 ## InvoicesDelete
 
-> map[string]interface{} InvoicesDelete(ctx, invoiceId).Execute()
+> map[string]interface{} InvoicesDelete(ctx, invoiceId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
@@ -98,10 +100,11 @@ import (
 
 func main() {
 	invoiceId := "invoiceId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InvoicesAPI.InvoicesDelete(context.Background(), invoiceId).Execute()
+	resp, r, err := apiClient.InvoicesAPI.InvoicesDelete(context.Background(), invoiceId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.InvoicesDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -127,6 +130,7 @@ Other parameters are passed through a pointer to a apiInvoicesDeleteRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -275,7 +279,7 @@ Other parameters are passed through a pointer to a apiInvoicesListRequest struct
 
 ## InvoicesReplace
 
-> map[string]interface{} InvoicesReplace(ctx, invoiceId).InvoicesReplaceRequest(invoicesReplaceRequest).Execute()
+> map[string]interface{} InvoicesReplace(ctx, invoiceId).InvoicesReplaceRequest(invoicesReplaceRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
@@ -294,10 +298,11 @@ import (
 func main() {
 	invoiceId := "invoiceId_example" // string | 
 	invoicesReplaceRequest := *openapiclient.NewInvoicesReplaceRequest("ClientName_example", "ClientEmail_example", []openapiclient.InvoicesReplaceRequestLineItemsInner{*openapiclient.NewInvoicesReplaceRequestLineItemsInner("Description_example", float32(123), int32(123))}) // InvoicesReplaceRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InvoicesAPI.InvoicesReplace(context.Background(), invoiceId).InvoicesReplaceRequest(invoicesReplaceRequest).Execute()
+	resp, r, err := apiClient.InvoicesAPI.InvoicesReplace(context.Background(), invoiceId).InvoicesReplaceRequest(invoicesReplaceRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.InvoicesReplace``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -324,6 +329,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **invoicesReplaceRequest** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -345,7 +351,7 @@ Name | Type | Description  | Notes
 
 ## InvoicesSend
 
-> map[string]interface{} InvoicesSend(ctx, invoiceId).Execute()
+> map[string]interface{} InvoicesSend(ctx, invoiceId).IdempotencyKey(idempotencyKey).Execute()
 
 Mark an invoice sent and email the client its link.
 
@@ -363,10 +369,11 @@ import (
 
 func main() {
 	invoiceId := "invoiceId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InvoicesAPI.InvoicesSend(context.Background(), invoiceId).Execute()
+	resp, r, err := apiClient.InvoicesAPI.InvoicesSend(context.Background(), invoiceId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.InvoicesSend``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -392,6 +399,7 @@ Other parameters are passed through a pointer to a apiInvoicesSendRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -413,7 +421,7 @@ Name | Type | Description  | Notes
 
 ## InvoicesUpdate
 
-> map[string]interface{} InvoicesUpdate(ctx, invoiceId).InvoicesUpdateRequest(invoicesUpdateRequest).Execute()
+> map[string]interface{} InvoicesUpdate(ctx, invoiceId).InvoicesUpdateRequest(invoicesUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Mark an invoice paid or void.
 
@@ -432,10 +440,11 @@ import (
 func main() {
 	invoiceId := "invoiceId_example" // string | 
 	invoicesUpdateRequest := *openapiclient.NewInvoicesUpdateRequest("Status_example") // InvoicesUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InvoicesAPI.InvoicesUpdate(context.Background(), invoiceId).InvoicesUpdateRequest(invoicesUpdateRequest).Execute()
+	resp, r, err := apiClient.InvoicesAPI.InvoicesUpdate(context.Background(), invoiceId).InvoicesUpdateRequest(invoicesUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.InvoicesUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -462,6 +471,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **invoicesUpdateRequest** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

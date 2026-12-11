@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## AiBio
 
-> map[string]interface{} AiBio(ctx).AiBioRequest(aiBioRequest).Execute()
+> map[string]interface{} AiBio(ctx).AiBioRequest(aiBioRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
 
@@ -29,10 +29,11 @@ import (
 
 func main() {
 	aiBioRequest := *openapiclient.NewAiBioRequest("Name_example", "Industry_example", "Audience_example", "Tone_example") // AiBioRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AiAPI.AiBio(context.Background()).AiBioRequest(aiBioRequest).Execute()
+	resp, r, err := apiClient.AiAPI.AiBio(context.Background()).AiBioRequest(aiBioRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AiAPI.AiBio``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -54,6 +55,7 @@ Other parameters are passed through a pointer to a apiAiBioRequest struct via th
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **aiBioRequest** | [**AiBioRequest**](AiBioRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -75,7 +77,7 @@ Name | Type | Description  | Notes
 
 ## AiOptimize
 
-> map[string]interface{} AiOptimize(ctx).Execute()
+> map[string]interface{} AiOptimize(ctx).IdempotencyKey(idempotencyKey).Execute()
 
 Review the creator’s page and suggest improvements. Nothing is changed.
 
@@ -92,10 +94,11 @@ import (
 )
 
 func main() {
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AiAPI.AiOptimize(context.Background()).Execute()
+	resp, r, err := apiClient.AiAPI.AiOptimize(context.Background()).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AiAPI.AiOptimize``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -107,12 +110,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiAiOptimizeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

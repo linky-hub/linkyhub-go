@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## TestOrdersCreate
 
-> map[string]interface{} TestOrdersCreate(ctx).TestOrdersCreateRequest(testOrdersCreateRequest).Execute()
+> map[string]interface{} TestOrdersCreate(ctx).TestOrdersCreateRequest(testOrdersCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
 
@@ -29,10 +29,11 @@ import (
 
 func main() {
 	testOrdersCreateRequest := *openapiclient.NewTestOrdersCreateRequest("ProductId_example") // TestOrdersCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TestAPI.TestOrdersCreate(context.Background()).TestOrdersCreateRequest(testOrdersCreateRequest).Execute()
+	resp, r, err := apiClient.TestAPI.TestOrdersCreate(context.Background()).TestOrdersCreateRequest(testOrdersCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TestAPI.TestOrdersCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -54,6 +55,7 @@ Other parameters are passed through a pointer to a apiTestOrdersCreateRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **testOrdersCreateRequest** | [**TestOrdersCreateRequest**](TestOrdersCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -75,7 +77,7 @@ Name | Type | Description  | Notes
 
 ## TestOrdersRefund
 
-> map[string]interface{} TestOrdersRefund(ctx, orderId).OrdersRefundRequest(ordersRefundRequest).Execute()
+> map[string]interface{} TestOrdersRefund(ctx, orderId).OrdersRefundRequest(ordersRefundRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
 
@@ -94,10 +96,11 @@ import (
 func main() {
 	orderId := "orderId_example" // string | 
 	ordersRefundRequest := *openapiclient.NewOrdersRefundRequest() // OrdersRefundRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TestAPI.TestOrdersRefund(context.Background(), orderId).OrdersRefundRequest(ordersRefundRequest).Execute()
+	resp, r, err := apiClient.TestAPI.TestOrdersRefund(context.Background(), orderId).OrdersRefundRequest(ordersRefundRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TestAPI.TestOrdersRefund``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -124,6 +127,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **ordersRefundRequest** | [**OrdersRefundRequest**](OrdersRefundRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## ProfileAvatarDelete
 
-> map[string]interface{} ProfileAvatarDelete(ctx).Execute()
+> map[string]interface{} ProfileAvatarDelete(ctx).IdempotencyKey(idempotencyKey).Execute()
 
 Remove the avatar.
 
@@ -34,10 +34,11 @@ import (
 )
 
 func main() {
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfileAPI.ProfileAvatarDelete(context.Background()).Execute()
+	resp, r, err := apiClient.ProfileAPI.ProfileAvatarDelete(context.Background()).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileAPI.ProfileAvatarDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -49,12 +50,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiProfileAvatarDeleteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -76,7 +81,7 @@ Other parameters are passed through a pointer to a apiProfileAvatarDeleteRequest
 
 ## ProfileAvatarUpload
 
-> map[string]interface{} ProfileAvatarUpload(ctx).File(file).Execute()
+> map[string]interface{} ProfileAvatarUpload(ctx).File(file).IdempotencyKey(idempotencyKey).Execute()
 
 Replace the avatar (multipart, part \"file\").
 
@@ -94,10 +99,11 @@ import (
 
 func main() {
 	file := "file_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfileAPI.ProfileAvatarUpload(context.Background()).File(file).Execute()
+	resp, r, err := apiClient.ProfileAPI.ProfileAvatarUpload(context.Background()).File(file).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileAPI.ProfileAvatarUpload``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -119,6 +125,7 @@ Other parameters are passed through a pointer to a apiProfileAvatarUploadRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | **string** |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -258,7 +265,7 @@ Other parameters are passed through a pointer to a apiProfileSettingsGetRequest 
 
 ## ProfileSettingsUpdate
 
-> map[string]interface{} ProfileSettingsUpdate(ctx).ProfileSettingsUpdateRequest(profileSettingsUpdateRequest).Execute()
+> map[string]interface{} ProfileSettingsUpdate(ctx).ProfileSettingsUpdateRequest(profileSettingsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
@@ -276,10 +283,11 @@ import (
 
 func main() {
 	profileSettingsUpdateRequest := *openapiclient.NewProfileSettingsUpdateRequest() // ProfileSettingsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfileAPI.ProfileSettingsUpdate(context.Background()).ProfileSettingsUpdateRequest(profileSettingsUpdateRequest).Execute()
+	resp, r, err := apiClient.ProfileAPI.ProfileSettingsUpdate(context.Background()).ProfileSettingsUpdateRequest(profileSettingsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileAPI.ProfileSettingsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -301,6 +309,7 @@ Other parameters are passed through a pointer to a apiProfileSettingsUpdateReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profileSettingsUpdateRequest** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -322,7 +331,7 @@ Name | Type | Description  | Notes
 
 ## ProfileUpdate
 
-> map[string]interface{} ProfileUpdate(ctx).ProfileUpdateRequest(profileUpdateRequest).Execute()
+> map[string]interface{} ProfileUpdate(ctx).ProfileUpdateRequest(profileUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change the display name, bio or social links. Social links replace the whole set.
 
@@ -340,10 +349,11 @@ import (
 
 func main() {
 	profileUpdateRequest := *openapiclient.NewProfileUpdateRequest() // ProfileUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfileAPI.ProfileUpdate(context.Background()).ProfileUpdateRequest(profileUpdateRequest).Execute()
+	resp, r, err := apiClient.ProfileAPI.ProfileUpdate(context.Background()).ProfileUpdateRequest(profileUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileAPI.ProfileUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -365,6 +375,7 @@ Other parameters are passed through a pointer to a apiProfileUpdateRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profileUpdateRequest** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -450,7 +461,7 @@ Name | Type | Description  | Notes
 
 ## ProfileUsernameUpdate
 
-> map[string]interface{} ProfileUsernameUpdate(ctx).ProfileUsernameUpdateRequest(profileUsernameUpdateRequest).Execute()
+> map[string]interface{} ProfileUsernameUpdate(ctx).ProfileUsernameUpdateRequest(profileUsernameUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change the username. The page moves to the new address and old links to it stop working.
 
@@ -468,10 +479,11 @@ import (
 
 func main() {
 	profileUsernameUpdateRequest := *openapiclient.NewProfileUsernameUpdateRequest("Username_example") // ProfileUsernameUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfileAPI.ProfileUsernameUpdate(context.Background()).ProfileUsernameUpdateRequest(profileUsernameUpdateRequest).Execute()
+	resp, r, err := apiClient.ProfileAPI.ProfileUsernameUpdate(context.Background()).ProfileUsernameUpdateRequest(profileUsernameUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileAPI.ProfileUsernameUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -493,6 +505,7 @@ Other parameters are passed through a pointer to a apiProfileUsernameUpdateReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profileUsernameUpdateRequest** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 
 ## TeamsBrandingUpdate
 
-> map[string]interface{} TeamsBrandingUpdate(ctx, teamId).TeamsBrandingUpdateRequest(teamsBrandingUpdateRequest).Execute()
+> map[string]interface{} TeamsBrandingUpdate(ctx, teamId).TeamsBrandingUpdateRequest(teamsBrandingUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
@@ -109,10 +109,11 @@ import (
 func main() {
 	teamId := "teamId_example" // string | 
 	teamsBrandingUpdateRequest := *openapiclient.NewTeamsBrandingUpdateRequest() // TeamsBrandingUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsBrandingUpdate(context.Background(), teamId).TeamsBrandingUpdateRequest(teamsBrandingUpdateRequest).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsBrandingUpdate(context.Background(), teamId).TeamsBrandingUpdateRequest(teamsBrandingUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsBrandingUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -139,6 +140,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -160,7 +162,7 @@ Name | Type | Description  | Notes
 
 ## TeamsCreate
 
-> map[string]interface{} TeamsCreate(ctx).TeamsCreateRequest(teamsCreateRequest).Execute()
+> map[string]interface{} TeamsCreate(ctx).TeamsCreateRequest(teamsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Create a team, owned by the creator (Business).
 
@@ -178,10 +180,11 @@ import (
 
 func main() {
 	teamsCreateRequest := *openapiclient.NewTeamsCreateRequest("Name_example") // TeamsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsCreate(context.Background()).TeamsCreateRequest(teamsCreateRequest).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsCreate(context.Background()).TeamsCreateRequest(teamsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -203,6 +206,7 @@ Other parameters are passed through a pointer to a apiTeamsCreateRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -224,7 +228,7 @@ Name | Type | Description  | Notes
 
 ## TeamsDelete
 
-> map[string]interface{} TeamsDelete(ctx, teamId).Execute()
+> map[string]interface{} TeamsDelete(ctx, teamId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a team. Its profiles survive, detached from it.
 
@@ -242,10 +246,11 @@ import (
 
 func main() {
 	teamId := "teamId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsDelete(context.Background(), teamId).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsDelete(context.Background(), teamId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -271,6 +276,7 @@ Other parameters are passed through a pointer to a apiTeamsDeleteRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -360,7 +366,7 @@ Name | Type | Description  | Notes
 
 ## TeamsInvitesCreate
 
-> map[string]interface{} TeamsInvitesCreate(ctx, teamId).TeamsInvitesCreateRequest(teamsInvitesCreateRequest).Execute()
+> map[string]interface{} TeamsInvitesCreate(ctx, teamId).TeamsInvitesCreateRequest(teamsInvitesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Invite someone to a team.
 
@@ -379,10 +385,11 @@ import (
 func main() {
 	teamId := "teamId_example" // string | 
 	teamsInvitesCreateRequest := *openapiclient.NewTeamsInvitesCreateRequest("Email_example", "Role_example") // TeamsInvitesCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsInvitesCreate(context.Background(), teamId).TeamsInvitesCreateRequest(teamsInvitesCreateRequest).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsInvitesCreate(context.Background(), teamId).TeamsInvitesCreateRequest(teamsInvitesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsInvitesCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -409,6 +416,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -430,7 +438,7 @@ Name | Type | Description  | Notes
 
 ## TeamsInvitesDelete
 
-> map[string]interface{} TeamsInvitesDelete(ctx, teamId, inviteId).Execute()
+> map[string]interface{} TeamsInvitesDelete(ctx, teamId, inviteId).IdempotencyKey(idempotencyKey).Execute()
 
 Withdraw a pending invite.
 
@@ -449,10 +457,11 @@ import (
 func main() {
 	teamId := "teamId_example" // string | 
 	inviteId := "inviteId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsInvitesDelete(context.Background(), teamId, inviteId).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsInvitesDelete(context.Background(), teamId, inviteId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsInvitesDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -480,6 +489,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -560,7 +570,7 @@ Other parameters are passed through a pointer to a apiTeamsListRequest struct vi
 
 ## TeamsMembersDelete
 
-> map[string]interface{} TeamsMembersDelete(ctx, teamId, memberUserId).Execute()
+> map[string]interface{} TeamsMembersDelete(ctx, teamId, memberUserId).IdempotencyKey(idempotencyKey).Execute()
 
 Remove a member from a team.
 
@@ -579,10 +589,11 @@ import (
 func main() {
 	teamId := "teamId_example" // string | 
 	memberUserId := "memberUserId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsMembersDelete(context.Background(), teamId, memberUserId).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsMembersDelete(context.Background(), teamId, memberUserId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsMembersDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -610,6 +621,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -631,7 +643,7 @@ Name | Type | Description  | Notes
 
 ## TeamsMembersUpdate
 
-> map[string]interface{} TeamsMembersUpdate(ctx, teamId, memberUserId).TeamsMembersUpdateRequest(teamsMembersUpdateRequest).Execute()
+> map[string]interface{} TeamsMembersUpdate(ctx, teamId, memberUserId).TeamsMembersUpdateRequest(teamsMembersUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change a member’s role.
 
@@ -651,10 +663,11 @@ func main() {
 	teamId := "teamId_example" // string | 
 	memberUserId := "memberUserId_example" // string | 
 	teamsMembersUpdateRequest := *openapiclient.NewTeamsMembersUpdateRequest("Role_example") // TeamsMembersUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsMembersUpdate(context.Background(), teamId, memberUserId).TeamsMembersUpdateRequest(teamsMembersUpdateRequest).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsMembersUpdate(context.Background(), teamId, memberUserId).TeamsMembersUpdateRequest(teamsMembersUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsMembersUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -683,6 +696,7 @@ Name | Type | Description  | Notes
 
 
  **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -704,7 +718,7 @@ Name | Type | Description  | Notes
 
 ## TeamsProfilesCreate
 
-> map[string]interface{} TeamsProfilesCreate(ctx, teamId).TeamsProfilesCreateRequest(teamsProfilesCreateRequest).Execute()
+> map[string]interface{} TeamsProfilesCreate(ctx, teamId).TeamsProfilesCreateRequest(teamsProfilesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Add a profile to a team, under a new username, as a draft page.
 
@@ -723,10 +737,11 @@ import (
 func main() {
 	teamId := "teamId_example" // string | 
 	teamsProfilesCreateRequest := *openapiclient.NewTeamsProfilesCreateRequest("Username_example") // TeamsProfilesCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsProfilesCreate(context.Background(), teamId).TeamsProfilesCreateRequest(teamsProfilesCreateRequest).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsProfilesCreate(context.Background(), teamId).TeamsProfilesCreateRequest(teamsProfilesCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsProfilesCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -753,6 +768,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -842,7 +858,7 @@ Name | Type | Description  | Notes
 
 ## TeamsUpdate
 
-> map[string]interface{} TeamsUpdate(ctx, teamId).TeamsCreateRequest(teamsCreateRequest).Execute()
+> map[string]interface{} TeamsUpdate(ctx, teamId).TeamsCreateRequest(teamsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Rename a team.
 
@@ -861,10 +877,11 @@ import (
 func main() {
 	teamId := "teamId_example" // string | 
 	teamsCreateRequest := *openapiclient.NewTeamsCreateRequest("Name_example") // TeamsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TeamsAPI.TeamsUpdate(context.Background(), teamId).TeamsCreateRequest(teamsCreateRequest).Execute()
+	resp, r, err := apiClient.TeamsAPI.TeamsUpdate(context.Background(), teamId).TeamsCreateRequest(teamsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -891,6 +908,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

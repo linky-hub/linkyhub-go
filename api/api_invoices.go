@@ -27,10 +27,17 @@ type ApiInvoicesCreateRequest struct {
 	ctx context.Context
 	ApiService *InvoicesAPIService
 	invoicesCreateRequest *InvoicesCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiInvoicesCreateRequest) InvoicesCreateRequest(invoicesCreateRequest InvoicesCreateRequest) ApiInvoicesCreateRequest {
 	r.invoicesCreateRequest = &invoicesCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiInvoicesCreateRequest) IdempotencyKey(idempotencyKey string) ApiInvoicesCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -92,6 +99,9 @@ func (a *InvoicesAPIService) InvoicesCreateExecute(r ApiInvoicesCreateRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.invoicesCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -143,6 +153,13 @@ type ApiInvoicesDeleteRequest struct {
 	ctx context.Context
 	ApiService *InvoicesAPIService
 	invoiceId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiInvoicesDeleteRequest) IdempotencyKey(idempotencyKey string) ApiInvoicesDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiInvoicesDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -208,6 +225,9 @@ func (a *InvoicesAPIService) InvoicesDeleteExecute(r ApiInvoicesDeleteRequest) (
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -479,10 +499,17 @@ type ApiInvoicesReplaceRequest struct {
 	ApiService *InvoicesAPIService
 	invoiceId string
 	invoicesReplaceRequest *InvoicesReplaceRequest
+	idempotencyKey *string
 }
 
 func (r ApiInvoicesReplaceRequest) InvoicesReplaceRequest(invoicesReplaceRequest InvoicesReplaceRequest) ApiInvoicesReplaceRequest {
 	r.invoicesReplaceRequest = &invoicesReplaceRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiInvoicesReplaceRequest) IdempotencyKey(idempotencyKey string) ApiInvoicesReplaceRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -553,6 +580,9 @@ func (a *InvoicesAPIService) InvoicesReplaceExecute(r ApiInvoicesReplaceRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.invoicesReplaceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -604,6 +634,13 @@ type ApiInvoicesSendRequest struct {
 	ctx context.Context
 	ApiService *InvoicesAPIService
 	invoiceId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiInvoicesSendRequest) IdempotencyKey(idempotencyKey string) ApiInvoicesSendRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiInvoicesSendRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -670,6 +707,9 @@ func (a *InvoicesAPIService) InvoicesSendExecute(r ApiInvoicesSendRequest) (map[
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -720,10 +760,17 @@ type ApiInvoicesUpdateRequest struct {
 	ApiService *InvoicesAPIService
 	invoiceId string
 	invoicesUpdateRequest *InvoicesUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiInvoicesUpdateRequest) InvoicesUpdateRequest(invoicesUpdateRequest InvoicesUpdateRequest) ApiInvoicesUpdateRequest {
 	r.invoicesUpdateRequest = &invoicesUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiInvoicesUpdateRequest) IdempotencyKey(idempotencyKey string) ApiInvoicesUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -793,6 +840,9 @@ func (a *InvoicesAPIService) InvoicesUpdateExecute(r ApiInvoicesUpdateRequest) (
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.invoicesUpdateRequest

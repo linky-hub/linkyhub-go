@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## EventsCancel
 
-> map[string]interface{} EventsCancel(ctx, eventId).Execute()
+> map[string]interface{} EventsCancel(ctx, eventId).IdempotencyKey(idempotencyKey).Execute()
 
 Mark an event cancelled. Use this instead of delete once people have registered.
 
@@ -35,10 +35,11 @@ import (
 
 func main() {
 	eventId := "eventId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsCancel(context.Background(), eventId).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsCancel(context.Background(), eventId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsCancel``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -64,6 +65,7 @@ Other parameters are passed through a pointer to a apiEventsCancelRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -85,7 +87,7 @@ Name | Type | Description  | Notes
 
 ## EventsCreate
 
-> map[string]interface{} EventsCreate(ctx).EventsCreateRequest(eventsCreateRequest).Execute()
+> map[string]interface{} EventsCreate(ctx).EventsCreateRequest(eventsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Create an event. Drafts are private until published.
 
@@ -104,10 +106,11 @@ import (
 
 func main() {
 	eventsCreateRequest := *openapiclient.NewEventsCreateRequest("Title_example", "Slug_example", time.Now(), time.Now(), "Timezone_example") // EventsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsCreate(context.Background()).EventsCreateRequest(eventsCreateRequest).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsCreate(context.Background()).EventsCreateRequest(eventsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -129,6 +132,7 @@ Other parameters are passed through a pointer to a apiEventsCreateRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -150,7 +154,7 @@ Name | Type | Description  | Notes
 
 ## EventsDelete
 
-> map[string]interface{} EventsDelete(ctx, eventId).Execute()
+> map[string]interface{} EventsDelete(ctx, eventId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete an event.
 
@@ -168,10 +172,11 @@ import (
 
 func main() {
 	eventId := "eventId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsDelete(context.Background(), eventId).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsDelete(context.Background(), eventId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -197,6 +202,7 @@ Other parameters are passed through a pointer to a apiEventsDeleteRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -413,7 +419,7 @@ Name | Type | Description  | Notes
 
 ## EventsStatus
 
-> map[string]interface{} EventsStatus(ctx, eventId).EventsStatusRequest(eventsStatusRequest).Execute()
+> map[string]interface{} EventsStatus(ctx, eventId).EventsStatusRequest(eventsStatusRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Publish, go live, end or cancel an event, without resending its details.
 
@@ -432,10 +438,11 @@ import (
 func main() {
 	eventId := "eventId_example" // string | 
 	eventsStatusRequest := *openapiclient.NewEventsStatusRequest("Status_example") // EventsStatusRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsStatus(context.Background(), eventId).EventsStatusRequest(eventsStatusRequest).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsStatus(context.Background(), eventId).EventsStatusRequest(eventsStatusRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -462,6 +469,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **eventsStatusRequest** | [**EventsStatusRequest**](EventsStatusRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -483,7 +491,7 @@ Name | Type | Description  | Notes
 
 ## EventsUpdate
 
-> map[string]interface{} EventsUpdate(ctx, eventId).EventsCreateRequest(eventsCreateRequest).Execute()
+> map[string]interface{} EventsUpdate(ctx, eventId).EventsCreateRequest(eventsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Replace an event’s details. Registrants see the change immediately.
 
@@ -503,10 +511,11 @@ import (
 func main() {
 	eventId := "eventId_example" // string | 
 	eventsCreateRequest := *openapiclient.NewEventsCreateRequest("Title_example", "Slug_example", time.Now(), time.Now(), "Timezone_example") // EventsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsUpdate(context.Background(), eventId).EventsCreateRequest(eventsCreateRequest).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsUpdate(context.Background(), eventId).EventsCreateRequest(eventsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -533,6 +542,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

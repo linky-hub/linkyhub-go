@@ -27,6 +27,7 @@ type PagesThemeRequestTheme struct {
 	SecondaryColor string `json:"secondaryColor"`
 	FontFamily string `json:"fontFamily"`
 	FontSource string `json:"fontSource"`
+	Typography *PagesThemeRequestThemeTypography `json:"typography,omitempty"`
 	Layout string `json:"layout"`
 	ButtonStyle string `json:"buttonStyle"`
 	ButtonRadius int32 `json:"buttonRadius"`
@@ -34,6 +35,9 @@ type PagesThemeRequestTheme struct {
 	BackgroundImageUrl NullableString `json:"backgroundImageUrl,omitempty"`
 	BackgroundVideoUrl NullableString `json:"backgroundVideoUrl,omitempty"`
 	BackgroundConfig map[string]interface{} `json:"backgroundConfig,omitempty"`
+	Motion *PagesThemeRequestThemeMotion `json:"motion,omitempty"`
+	Responsive *PagesThemeRequestThemeResponsive `json:"responsive,omitempty"`
+	Components *PagesThemeRequestThemeComponents `json:"components,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -233,6 +237,38 @@ func (o *PagesThemeRequestTheme) GetFontSourceOk() (*string, bool) {
 // SetFontSource sets field value
 func (o *PagesThemeRequestTheme) SetFontSource(v string) {
 	o.FontSource = v
+}
+
+// GetTypography returns the Typography field value if set, zero value otherwise.
+func (o *PagesThemeRequestTheme) GetTypography() PagesThemeRequestThemeTypography {
+	if o == nil || IsNil(o.Typography) {
+		var ret PagesThemeRequestThemeTypography
+		return ret
+	}
+	return *o.Typography
+}
+
+// GetTypographyOk returns a tuple with the Typography field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestTheme) GetTypographyOk() (*PagesThemeRequestThemeTypography, bool) {
+	if o == nil || IsNil(o.Typography) {
+		return nil, false
+	}
+	return o.Typography, true
+}
+
+// HasTypography returns a boolean if a field has been set.
+func (o *PagesThemeRequestTheme) HasTypography() bool {
+	if o != nil && !IsNil(o.Typography) {
+		return true
+	}
+
+	return false
+}
+
+// SetTypography gets a reference to the given PagesThemeRequestThemeTypography and assigns it to the Typography field.
+func (o *PagesThemeRequestTheme) SetTypography(v PagesThemeRequestThemeTypography) {
+	o.Typography = &v
 }
 
 // GetLayout returns the Layout field value
@@ -447,6 +483,102 @@ func (o *PagesThemeRequestTheme) SetBackgroundConfig(v map[string]interface{}) {
 	o.BackgroundConfig = v
 }
 
+// GetMotion returns the Motion field value if set, zero value otherwise.
+func (o *PagesThemeRequestTheme) GetMotion() PagesThemeRequestThemeMotion {
+	if o == nil || IsNil(o.Motion) {
+		var ret PagesThemeRequestThemeMotion
+		return ret
+	}
+	return *o.Motion
+}
+
+// GetMotionOk returns a tuple with the Motion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestTheme) GetMotionOk() (*PagesThemeRequestThemeMotion, bool) {
+	if o == nil || IsNil(o.Motion) {
+		return nil, false
+	}
+	return o.Motion, true
+}
+
+// HasMotion returns a boolean if a field has been set.
+func (o *PagesThemeRequestTheme) HasMotion() bool {
+	if o != nil && !IsNil(o.Motion) {
+		return true
+	}
+
+	return false
+}
+
+// SetMotion gets a reference to the given PagesThemeRequestThemeMotion and assigns it to the Motion field.
+func (o *PagesThemeRequestTheme) SetMotion(v PagesThemeRequestThemeMotion) {
+	o.Motion = &v
+}
+
+// GetResponsive returns the Responsive field value if set, zero value otherwise.
+func (o *PagesThemeRequestTheme) GetResponsive() PagesThemeRequestThemeResponsive {
+	if o == nil || IsNil(o.Responsive) {
+		var ret PagesThemeRequestThemeResponsive
+		return ret
+	}
+	return *o.Responsive
+}
+
+// GetResponsiveOk returns a tuple with the Responsive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestTheme) GetResponsiveOk() (*PagesThemeRequestThemeResponsive, bool) {
+	if o == nil || IsNil(o.Responsive) {
+		return nil, false
+	}
+	return o.Responsive, true
+}
+
+// HasResponsive returns a boolean if a field has been set.
+func (o *PagesThemeRequestTheme) HasResponsive() bool {
+	if o != nil && !IsNil(o.Responsive) {
+		return true
+	}
+
+	return false
+}
+
+// SetResponsive gets a reference to the given PagesThemeRequestThemeResponsive and assigns it to the Responsive field.
+func (o *PagesThemeRequestTheme) SetResponsive(v PagesThemeRequestThemeResponsive) {
+	o.Responsive = &v
+}
+
+// GetComponents returns the Components field value if set, zero value otherwise.
+func (o *PagesThemeRequestTheme) GetComponents() PagesThemeRequestThemeComponents {
+	if o == nil || IsNil(o.Components) {
+		var ret PagesThemeRequestThemeComponents
+		return ret
+	}
+	return *o.Components
+}
+
+// GetComponentsOk returns a tuple with the Components field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestTheme) GetComponentsOk() (*PagesThemeRequestThemeComponents, bool) {
+	if o == nil || IsNil(o.Components) {
+		return nil, false
+	}
+	return o.Components, true
+}
+
+// HasComponents returns a boolean if a field has been set.
+func (o *PagesThemeRequestTheme) HasComponents() bool {
+	if o != nil && !IsNil(o.Components) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponents gets a reference to the given PagesThemeRequestThemeComponents and assigns it to the Components field.
+func (o *PagesThemeRequestTheme) SetComponents(v PagesThemeRequestThemeComponents) {
+	o.Components = &v
+}
+
 func (o PagesThemeRequestTheme) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -464,6 +596,9 @@ func (o PagesThemeRequestTheme) ToMap() (map[string]interface{}, error) {
 	toSerialize["secondaryColor"] = o.SecondaryColor
 	toSerialize["fontFamily"] = o.FontFamily
 	toSerialize["fontSource"] = o.FontSource
+	if !IsNil(o.Typography) {
+		toSerialize["typography"] = o.Typography
+	}
 	toSerialize["layout"] = o.Layout
 	toSerialize["buttonStyle"] = o.ButtonStyle
 	toSerialize["buttonRadius"] = o.ButtonRadius
@@ -476,6 +611,15 @@ func (o PagesThemeRequestTheme) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.BackgroundConfig) {
 		toSerialize["backgroundConfig"] = o.BackgroundConfig
+	}
+	if !IsNil(o.Motion) {
+		toSerialize["motion"] = o.Motion
+	}
+	if !IsNil(o.Responsive) {
+		toSerialize["responsive"] = o.Responsive
+	}
+	if !IsNil(o.Components) {
+		toSerialize["components"] = o.Components
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -537,6 +681,7 @@ func (o *PagesThemeRequestTheme) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "secondaryColor")
 		delete(additionalProperties, "fontFamily")
 		delete(additionalProperties, "fontSource")
+		delete(additionalProperties, "typography")
 		delete(additionalProperties, "layout")
 		delete(additionalProperties, "buttonStyle")
 		delete(additionalProperties, "buttonRadius")
@@ -544,6 +689,9 @@ func (o *PagesThemeRequestTheme) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "backgroundImageUrl")
 		delete(additionalProperties, "backgroundVideoUrl")
 		delete(additionalProperties, "backgroundConfig")
+		delete(additionalProperties, "motion")
+		delete(additionalProperties, "responsive")
+		delete(additionalProperties, "components")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -237,10 +237,17 @@ type ApiTemplatesSubmitRequest struct {
 	ctx context.Context
 	ApiService *TemplatesAPIService
 	templatesSubmitRequest *TemplatesSubmitRequest
+	idempotencyKey *string
 }
 
 func (r ApiTemplatesSubmitRequest) TemplatesSubmitRequest(templatesSubmitRequest TemplatesSubmitRequest) ApiTemplatesSubmitRequest {
 	r.templatesSubmitRequest = &templatesSubmitRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTemplatesSubmitRequest) IdempotencyKey(idempotencyKey string) ApiTemplatesSubmitRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -302,6 +309,9 @@ func (a *TemplatesAPIService) TemplatesSubmitExecute(r ApiTemplatesSubmitRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.templatesSubmitRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -353,6 +363,13 @@ type ApiTemplatesWithdrawRequest struct {
 	ctx context.Context
 	ApiService *TemplatesAPIService
 	templateId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTemplatesWithdrawRequest) IdempotencyKey(idempotencyKey string) ApiTemplatesWithdrawRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTemplatesWithdrawRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -418,6 +435,9 @@ func (a *TemplatesAPIService) TemplatesWithdrawExecute(r ApiTemplatesWithdrawReq
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

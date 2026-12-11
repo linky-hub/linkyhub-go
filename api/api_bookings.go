@@ -132,10 +132,17 @@ type ApiBookingsAvailabilitySetRequest struct {
 	ctx context.Context
 	ApiService *BookingsAPIService
 	bookingsAvailabilitySetRequest *BookingsAvailabilitySetRequest
+	idempotencyKey *string
 }
 
 func (r ApiBookingsAvailabilitySetRequest) BookingsAvailabilitySetRequest(bookingsAvailabilitySetRequest BookingsAvailabilitySetRequest) ApiBookingsAvailabilitySetRequest {
 	r.bookingsAvailabilitySetRequest = &bookingsAvailabilitySetRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBookingsAvailabilitySetRequest) IdempotencyKey(idempotencyKey string) ApiBookingsAvailabilitySetRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -196,6 +203,9 @@ func (a *BookingsAPIService) BookingsAvailabilitySetExecute(r ApiBookingsAvailab
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.bookingsAvailabilitySetRequest

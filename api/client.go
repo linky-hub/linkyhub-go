@@ -58,6 +58,8 @@ type APIClient struct {
 
 	AnalyticsAPI *AnalyticsAPIService
 
+	ApiKeysAPI *ApiKeysAPIService
+
 	AppsAPI *AppsAPIService
 
 	BlocksAPI *BlocksAPIService
@@ -74,13 +76,21 @@ type APIClient struct {
 
 	DomainsAPI *DomainsAPIService
 
+	DraftsAPI *DraftsAPIService
+
 	EventsAPI *EventsAPIService
 
 	ExperimentsAPI *ExperimentsAPIService
 
+	FormsAPI *FormsAPIService
+
 	HomeAPI *HomeAPIService
 
 	ImportAPI *ImportAPIService
+
+	InstallationsAPI *InstallationsAPIService
+
+	IntegrationsAPI *IntegrationsAPIService
 
 	InventoryAPI *InventoryAPIService
 
@@ -90,11 +100,15 @@ type APIClient struct {
 
 	LinksAPI *LinksAPIService
 
+	MailAPI *MailAPIService
+
 	MediaAPI *MediaAPIService
 
 	MediaKitAPI *MediaKitAPIService
 
 	OrdersAPI *OrdersAPIService
+
+	PageSpecAPI *PageSpecAPIService
 
 	PagesAPI *PagesAPIService
 
@@ -114,7 +128,11 @@ type APIClient struct {
 
 	RegistrationsAPI *RegistrationsAPIService
 
+	RevisionsAPI *RevisionsAPIService
+
 	ShopifyAPI *ShopifyAPIService
+
+	SiteAPI *SiteAPIService
 
 	SocialAPI *SocialAPIService
 
@@ -127,6 +145,8 @@ type APIClient struct {
 	TestAPI *TestAPIService
 
 	TextsAPI *TextsAPIService
+
+	ThemesAPI *ThemesAPIService
 
 	TranslationsAPI *TranslationsAPIService
 
@@ -153,6 +173,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.AffiliatesAPI = (*AffiliatesAPIService)(&c.common)
 	c.AiAPI = (*AiAPIService)(&c.common)
 	c.AnalyticsAPI = (*AnalyticsAPIService)(&c.common)
+	c.ApiKeysAPI = (*ApiKeysAPIService)(&c.common)
 	c.AppsAPI = (*AppsAPIService)(&c.common)
 	c.BlocksAPI = (*BlocksAPIService)(&c.common)
 	c.BookingsAPI = (*BookingsAPIService)(&c.common)
@@ -161,17 +182,23 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DealsAPI = (*DealsAPIService)(&c.common)
 	c.DiscountsAPI = (*DiscountsAPIService)(&c.common)
 	c.DomainsAPI = (*DomainsAPIService)(&c.common)
+	c.DraftsAPI = (*DraftsAPIService)(&c.common)
 	c.EventsAPI = (*EventsAPIService)(&c.common)
 	c.ExperimentsAPI = (*ExperimentsAPIService)(&c.common)
+	c.FormsAPI = (*FormsAPIService)(&c.common)
 	c.HomeAPI = (*HomeAPIService)(&c.common)
 	c.ImportAPI = (*ImportAPIService)(&c.common)
+	c.InstallationsAPI = (*InstallationsAPIService)(&c.common)
+	c.IntegrationsAPI = (*IntegrationsAPIService)(&c.common)
 	c.InventoryAPI = (*InventoryAPIService)(&c.common)
 	c.InvoicesAPI = (*InvoicesAPIService)(&c.common)
 	c.LessonsAPI = (*LessonsAPIService)(&c.common)
 	c.LinksAPI = (*LinksAPIService)(&c.common)
+	c.MailAPI = (*MailAPIService)(&c.common)
 	c.MediaAPI = (*MediaAPIService)(&c.common)
 	c.MediaKitAPI = (*MediaKitAPIService)(&c.common)
 	c.OrdersAPI = (*OrdersAPIService)(&c.common)
+	c.PageSpecAPI = (*PageSpecAPIService)(&c.common)
 	c.PagesAPI = (*PagesAPIService)(&c.common)
 	c.PayoutsAPI = (*PayoutsAPIService)(&c.common)
 	c.PixelsAPI = (*PixelsAPIService)(&c.common)
@@ -181,13 +208,16 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.QrAPI = (*QrAPIService)(&c.common)
 	c.ReferralsAPI = (*ReferralsAPIService)(&c.common)
 	c.RegistrationsAPI = (*RegistrationsAPIService)(&c.common)
+	c.RevisionsAPI = (*RevisionsAPIService)(&c.common)
 	c.ShopifyAPI = (*ShopifyAPIService)(&c.common)
+	c.SiteAPI = (*SiteAPIService)(&c.common)
 	c.SocialAPI = (*SocialAPIService)(&c.common)
 	c.SubscribersAPI = (*SubscribersAPIService)(&c.common)
 	c.TeamsAPI = (*TeamsAPIService)(&c.common)
 	c.TemplatesAPI = (*TemplatesAPIService)(&c.common)
 	c.TestAPI = (*TestAPIService)(&c.common)
 	c.TextsAPI = (*TextsAPIService)(&c.common)
+	c.ThemesAPI = (*ThemesAPIService)(&c.common)
 	c.TranslationsAPI = (*TranslationsAPIService)(&c.common)
 	c.VariantsAPI = (*VariantsAPIService)(&c.common)
 

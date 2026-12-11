@@ -23,15 +23,158 @@ import (
 // PagesAPIService PagesAPI service
 type PagesAPIService service
 
+type ApiPagesApplyRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	pagesApplyRequest *PagesApplyRequest
+	idempotencyKey *string
+}
+
+func (r ApiPagesApplyRequest) PagesApplyRequest(pagesApplyRequest PagesApplyRequest) ApiPagesApplyRequest {
+	r.pagesApplyRequest = &pagesApplyRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesApplyRequest) IdempotencyKey(idempotencyKey string) ApiPagesApplyRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesApplyRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesApplyExecute(r)
+}
+
+/*
+PagesApply Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesApplyRequest
+*/
+func (a *PagesAPIService) PagesApply(ctx context.Context, pageId string) ApiPagesApplyRequest {
+	return ApiPagesApplyRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesApplyExecute(r ApiPagesApplyRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesApply")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/apply"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+	if r.pagesApplyRequest == nil {
+		return localVarReturnValue, nil, reportError("pagesApplyRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.pagesApplyRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiPagesApplyTemplateRequest struct {
 	ctx context.Context
 	ApiService *PagesAPIService
 	pageId string
 	pagesApplyTemplateRequest *PagesApplyTemplateRequest
+	idempotencyKey *string
 }
 
 func (r ApiPagesApplyTemplateRequest) PagesApplyTemplateRequest(pagesApplyTemplateRequest PagesApplyTemplateRequest) ApiPagesApplyTemplateRequest {
 	r.pagesApplyTemplateRequest = &pagesApplyTemplateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesApplyTemplateRequest) IdempotencyKey(idempotencyKey string) ApiPagesApplyTemplateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -102,8 +245,627 @@ func (a *PagesAPIService) PagesApplyTemplateExecute(r ApiPagesApplyTemplateReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.pagesApplyTemplateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesClickWebhookGetRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+}
+
+func (r ApiPagesClickWebhookGetRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesClickWebhookGetExecute(r)
+}
+
+/*
+PagesClickWebhookGet The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesClickWebhookGetRequest
+*/
+func (a *PagesAPIService) PagesClickWebhookGet(ctx context.Context, pageId string) ApiPagesClickWebhookGetRequest {
+	return ApiPagesClickWebhookGetRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesClickWebhookGetExecute(r ApiPagesClickWebhookGetRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesClickWebhookGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/click-webhook"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesClickWebhookRotateRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesClickWebhookRotateRequest) IdempotencyKey(idempotencyKey string) ApiPagesClickWebhookRotateRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesClickWebhookRotateRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesClickWebhookRotateExecute(r)
+}
+
+/*
+PagesClickWebhookRotate Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesClickWebhookRotateRequest
+*/
+func (a *PagesAPIService) PagesClickWebhookRotate(ctx context.Context, pageId string) ApiPagesClickWebhookRotateRequest {
+	return ApiPagesClickWebhookRotateRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesClickWebhookRotateExecute(r ApiPagesClickWebhookRotateRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesClickWebhookRotate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/click-webhook/rotate"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesClickWebhookSetRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	pagesClickWebhookSetRequest *PagesClickWebhookSetRequest
+	idempotencyKey *string
+}
+
+func (r ApiPagesClickWebhookSetRequest) PagesClickWebhookSetRequest(pagesClickWebhookSetRequest PagesClickWebhookSetRequest) ApiPagesClickWebhookSetRequest {
+	r.pagesClickWebhookSetRequest = &pagesClickWebhookSetRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesClickWebhookSetRequest) IdempotencyKey(idempotencyKey string) ApiPagesClickWebhookSetRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesClickWebhookSetRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesClickWebhookSetExecute(r)
+}
+
+/*
+PagesClickWebhookSet Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256=<hex>. A new secret is returned in full once; null url removes the webhook.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesClickWebhookSetRequest
+*/
+func (a *PagesAPIService) PagesClickWebhookSet(ctx context.Context, pageId string) ApiPagesClickWebhookSetRequest {
+	return ApiPagesClickWebhookSetRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesClickWebhookSetExecute(r ApiPagesClickWebhookSetRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesClickWebhookSet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/click-webhook"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+	if r.pagesClickWebhookSetRequest == nil {
+		return localVarReturnValue, nil, reportError("pagesClickWebhookSetRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.pagesClickWebhookSetRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesClickWebhookTestRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesClickWebhookTestRequest) IdempotencyKey(idempotencyKey string) ApiPagesClickWebhookTestRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesClickWebhookTestRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesClickWebhookTestExecute(r)
+}
+
+/*
+PagesClickWebhookTest Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesClickWebhookTestRequest
+*/
+func (a *PagesAPIService) PagesClickWebhookTest(ctx context.Context, pageId string) ApiPagesClickWebhookTestRequest {
+	return ApiPagesClickWebhookTestRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesClickWebhookTestExecute(r ApiPagesClickWebhookTestRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesClickWebhookTest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/click-webhook/test"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesExportRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+}
+
+func (r ApiPagesExportRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesExportExecute(r)
+}
+
+/*
+PagesExport The live page as a spec. Blocks without a key are given one (`link-1`, …) and it is saved, so applying the export changes nothing.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesExportRequest
+*/
+func (a *PagesAPIService) PagesExport(ctx context.Context, pageId string) ApiPagesExportRequest {
+	return ApiPagesExportRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesExportExecute(r ApiPagesExportRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesExport")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -259,10 +1021,17 @@ type ApiPagesLockRequest struct {
 	ApiService *PagesAPIService
 	pageId string
 	pagesLockRequest *PagesLockRequest
+	idempotencyKey *string
 }
 
 func (r ApiPagesLockRequest) PagesLockRequest(pagesLockRequest PagesLockRequest) ApiPagesLockRequest {
 	r.pagesLockRequest = &pagesLockRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesLockRequest) IdempotencyKey(idempotencyKey string) ApiPagesLockRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -332,6 +1101,9 @@ func (a *PagesAPIService) PagesLockExecute(r ApiPagesLockRequest) (map[string]in
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.pagesLockRequest
@@ -485,10 +1257,289 @@ func (a *PagesAPIService) PagesMainExecute(r ApiPagesMainRequest) (map[string]in
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiPagesMotionRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	pagesMotionRequest *PagesMotionRequest
+	idempotencyKey *string
+}
+
+func (r ApiPagesMotionRequest) PagesMotionRequest(pagesMotionRequest PagesMotionRequest) ApiPagesMotionRequest {
+	r.pagesMotionRequest = &pagesMotionRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesMotionRequest) IdempotencyKey(idempotencyKey string) ApiPagesMotionRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesMotionRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesMotionExecute(r)
+}
+
+/*
+PagesMotion Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesMotionRequest
+*/
+func (a *PagesAPIService) PagesMotion(ctx context.Context, pageId string) ApiPagesMotionRequest {
+	return ApiPagesMotionRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesMotionExecute(r ApiPagesMotionRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesMotion")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/motion"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+	if r.pagesMotionRequest == nil {
+		return localVarReturnValue, nil, reportError("pagesMotionRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.pagesMotionRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesPlanRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	pagesPlanRequest *PagesPlanRequest
+	idempotencyKey *string
+}
+
+func (r ApiPagesPlanRequest) PagesPlanRequest(pagesPlanRequest PagesPlanRequest) ApiPagesPlanRequest {
+	r.pagesPlanRequest = &pagesPlanRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesPlanRequest) IdempotencyKey(idempotencyKey string) ApiPagesPlanRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesPlanRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesPlanExecute(r)
+}
+
+/*
+PagesPlan What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesPlanRequest
+*/
+func (a *PagesAPIService) PagesPlan(ctx context.Context, pageId string) ApiPagesPlanRequest {
+	return ApiPagesPlanRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesPlanExecute(r ApiPagesPlanRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesPlan")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/plan"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+	if r.pagesPlanRequest == nil {
+		return localVarReturnValue, nil, reportError("pagesPlanRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.pagesPlanRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiPagesPublishRequest struct {
 	ctx context.Context
 	ApiService *PagesAPIService
 	pageId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesPublishRequest) IdempotencyKey(idempotencyKey string) ApiPagesPublishRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiPagesPublishRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -555,6 +1606,314 @@ func (a *PagesAPIService) PagesPublishExecute(r ApiPagesPublishRequest) (map[str
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesRenderRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	draft *bool
+	width *int32
+	height *int32
+	scheme *string
+	format *string
+	freeze *bool
+}
+
+func (r ApiPagesRenderRequest) Draft(draft bool) ApiPagesRenderRequest {
+	r.draft = &draft
+	return r
+}
+
+func (r ApiPagesRenderRequest) Width(width int32) ApiPagesRenderRequest {
+	r.width = &width
+	return r
+}
+
+func (r ApiPagesRenderRequest) Height(height int32) ApiPagesRenderRequest {
+	r.height = &height
+	return r
+}
+
+func (r ApiPagesRenderRequest) Scheme(scheme string) ApiPagesRenderRequest {
+	r.scheme = &scheme
+	return r
+}
+
+func (r ApiPagesRenderRequest) Format(format string) ApiPagesRenderRequest {
+	r.format = &format
+	return r
+}
+
+func (r ApiPagesRenderRequest) Freeze(freeze bool) ApiPagesRenderRequest {
+	r.freeze = &freeze
+	return r
+}
+
+func (r ApiPagesRenderRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesRenderExecute(r)
+}
+
+/*
+PagesRender The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesRenderRequest
+*/
+func (a *PagesAPIService) PagesRender(ctx context.Context, pageId string) ApiPagesRenderRequest {
+	return ApiPagesRenderRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesRenderExecute(r ApiPagesRenderRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesRender")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/render"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+
+	if r.draft != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "draft", r.draft, "form", "")
+	}
+	if r.width != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "width", r.width, "form", "")
+	}
+	if r.height != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "height", r.height, "form", "")
+	}
+	if r.scheme != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "scheme", r.scheme, "form", "")
+	}
+	if r.format != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
+	}
+	if r.freeze != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "freeze", r.freeze, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPagesResponsiveRequest struct {
+	ctx context.Context
+	ApiService *PagesAPIService
+	pageId string
+	pagesResponsiveRequest *PagesResponsiveRequest
+	idempotencyKey *string
+}
+
+func (r ApiPagesResponsiveRequest) PagesResponsiveRequest(pagesResponsiveRequest PagesResponsiveRequest) ApiPagesResponsiveRequest {
+	r.pagesResponsiveRequest = &pagesResponsiveRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesResponsiveRequest) IdempotencyKey(idempotencyKey string) ApiPagesResponsiveRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPagesResponsiveRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PagesResponsiveExecute(r)
+}
+
+/*
+PagesResponsive Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param pageId
+ @return ApiPagesResponsiveRequest
+*/
+func (a *PagesAPIService) PagesResponsive(ctx context.Context, pageId string) ApiPagesResponsiveRequest {
+	return ApiPagesResponsiveRequest{
+		ApiService: a,
+		ctx: ctx,
+		pageId: pageId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PagesAPIService) PagesResponsiveExecute(r ApiPagesResponsiveRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PagesAPIService.PagesResponsive")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/pages/{pageId}/responsive"
+	localVarPath = strings.Replace(localVarPath, "{"+"pageId"+"}", url.PathEscape(parameterValueToString(r.pageId, "pageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.pageId) < 1 {
+		return localVarReturnValue, nil, reportError("pageId must have at least 1 elements")
+	}
+	if strlen(r.pageId) > 64 {
+		return localVarReturnValue, nil, reportError("pageId must have less than 64 elements")
+	}
+	if r.pagesResponsiveRequest == nil {
+		return localVarReturnValue, nil, reportError("pagesResponsiveRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.pagesResponsiveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -720,10 +2079,17 @@ type ApiPagesThemeRequest struct {
 	ApiService *PagesAPIService
 	pageId string
 	pagesThemeRequest *PagesThemeRequest
+	idempotencyKey *string
 }
 
 func (r ApiPagesThemeRequest) PagesThemeRequest(pagesThemeRequest PagesThemeRequest) ApiPagesThemeRequest {
 	r.pagesThemeRequest = &pagesThemeRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesThemeRequest) IdempotencyKey(idempotencyKey string) ApiPagesThemeRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -794,6 +2160,9 @@ func (a *PagesAPIService) PagesThemeExecute(r ApiPagesThemeRequest) (map[string]
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.pagesThemeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -845,6 +2214,13 @@ type ApiPagesUnpublishRequest struct {
 	ctx context.Context
 	ApiService *PagesAPIService
 	pageId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesUnpublishRequest) IdempotencyKey(idempotencyKey string) ApiPagesUnpublishRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiPagesUnpublishRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -911,6 +2287,9 @@ func (a *PagesAPIService) PagesUnpublishExecute(r ApiPagesUnpublishRequest) (map
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -961,10 +2340,17 @@ type ApiPagesUpdateRequest struct {
 	ApiService *PagesAPIService
 	pageId string
 	pagesUpdateRequest *PagesUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiPagesUpdateRequest) PagesUpdateRequest(pagesUpdateRequest PagesUpdateRequest) ApiPagesUpdateRequest {
 	r.pagesUpdateRequest = &pagesUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPagesUpdateRequest) IdempotencyKey(idempotencyKey string) ApiPagesUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -973,7 +2359,7 @@ func (r ApiPagesUpdateRequest) Execute() (map[string]interface{}, *http.Response
 }
 
 /*
-PagesUpdate Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+PagesUpdate Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param pageId
@@ -1034,6 +2420,9 @@ func (a *PagesAPIService) PagesUpdateExecute(r ApiPagesUpdateRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.pagesUpdateRequest

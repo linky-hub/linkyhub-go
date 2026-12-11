@@ -5,15 +5,17 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**TranslationsDelete**](TranslationsAPI.md#TranslationsDelete) | **Delete** /page/translations/{locale} | Delete a translation.
+[**TranslationsGetBlock**](TranslationsAPI.md#TranslationsGetBlock) | **Get** /page/translations/{locale}/blocks/{blockId} | One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
 [**TranslationsList**](TranslationsAPI.md#TranslationsList) | **Get** /page/translations | The main page’s language, its translations, which settings of each block are translatable, and the supported languages.
 [**TranslationsSave**](TranslationsAPI.md#TranslationsSave) | **Put** /page/translations/{locale} | Create or change a translation. Only fields sent are changed; isPublished adds it to the language switcher.
+[**TranslationsSetBlock**](TranslationsAPI.md#TranslationsSetBlock) | **Put** /page/translations/{locale}/blocks/{blockId} | Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
 [**TranslationsSetDefault**](TranslationsAPI.md#TranslationsSetDefault) | **Put** /page/locale | Set the language the main page is written in.
 
 
 
 ## TranslationsDelete
 
-> map[string]interface{} TranslationsDelete(ctx, locale).Execute()
+> map[string]interface{} TranslationsDelete(ctx, locale).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a translation.
 
@@ -31,10 +33,11 @@ import (
 
 func main() {
 	locale := "locale_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TranslationsAPI.TranslationsDelete(context.Background(), locale).Execute()
+	resp, r, err := apiClient.TranslationsAPI.TranslationsDelete(context.Background(), locale).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TranslationsAPI.TranslationsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +62,78 @@ Other parameters are passed through a pointer to a apiTranslationsDeleteRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TranslationsGetBlock
+
+> map[string]interface{} TranslationsGetBlock(ctx, locale, blockId).Execute()
+
+One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID/api"
+)
+
+func main() {
+	locale := "locale_example" // string | 
+	blockId := "blockId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TranslationsAPI.TranslationsGetBlock(context.Background(), locale, blockId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TranslationsAPI.TranslationsGetBlock``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TranslationsGetBlock`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `TranslationsAPI.TranslationsGetBlock`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**locale** | **string** |  | 
+**blockId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTranslationsGetBlockRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 
 ### Return type
@@ -140,7 +215,7 @@ Other parameters are passed through a pointer to a apiTranslationsListRequest st
 
 ## TranslationsSave
 
-> map[string]interface{} TranslationsSave(ctx, locale).TranslationsSaveRequest(translationsSaveRequest).Execute()
+> map[string]interface{} TranslationsSave(ctx, locale).TranslationsSaveRequest(translationsSaveRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Create or change a translation. Only fields sent are changed; isPublished adds it to the language switcher.
 
@@ -159,10 +234,11 @@ import (
 func main() {
 	locale := "locale_example" // string | 
 	translationsSaveRequest := *openapiclient.NewTranslationsSaveRequest() // TranslationsSaveRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TranslationsAPI.TranslationsSave(context.Background(), locale).TranslationsSaveRequest(translationsSaveRequest).Execute()
+	resp, r, err := apiClient.TranslationsAPI.TranslationsSave(context.Background(), locale).TranslationsSaveRequest(translationsSaveRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TranslationsAPI.TranslationsSave``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -189,6 +265,82 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **translationsSaveRequest** | [**TranslationsSaveRequest**](TranslationsSaveRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TranslationsSetBlock
+
+> map[string]interface{} TranslationsSetBlock(ctx, locale, blockId).TranslationsSetBlockRequest(translationsSetBlockRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID/api"
+)
+
+func main() {
+	locale := "locale_example" // string | 
+	blockId := "blockId_example" // string | 
+	translationsSetBlockRequest := *openapiclient.NewTranslationsSetBlockRequest(map[string]interface{}{ ... }) // TranslationsSetBlockRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TranslationsAPI.TranslationsSetBlock(context.Background(), locale, blockId).TranslationsSetBlockRequest(translationsSetBlockRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TranslationsAPI.TranslationsSetBlock``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TranslationsSetBlock`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `TranslationsAPI.TranslationsSetBlock`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**locale** | **string** |  | 
+**blockId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTranslationsSetBlockRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **translationsSetBlockRequest** | [**TranslationsSetBlockRequest**](TranslationsSetBlockRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -210,7 +362,7 @@ Name | Type | Description  | Notes
 
 ## TranslationsSetDefault
 
-> map[string]interface{} TranslationsSetDefault(ctx).TranslationsSetDefaultRequest(translationsSetDefaultRequest).Execute()
+> map[string]interface{} TranslationsSetDefault(ctx).TranslationsSetDefaultRequest(translationsSetDefaultRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Set the language the main page is written in.
 
@@ -228,10 +380,11 @@ import (
 
 func main() {
 	translationsSetDefaultRequest := *openapiclient.NewTranslationsSetDefaultRequest("Locale_example") // TranslationsSetDefaultRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TranslationsAPI.TranslationsSetDefault(context.Background()).TranslationsSetDefaultRequest(translationsSetDefaultRequest).Execute()
+	resp, r, err := apiClient.TranslationsAPI.TranslationsSetDefault(context.Background()).TranslationsSetDefaultRequest(translationsSetDefaultRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TranslationsAPI.TranslationsSetDefault``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -253,6 +406,7 @@ Other parameters are passed through a pointer to a apiTranslationsSetDefaultRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **translationsSetDefaultRequest** | [**TranslationsSetDefaultRequest**](TranslationsSetDefaultRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

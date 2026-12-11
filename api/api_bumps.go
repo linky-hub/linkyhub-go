@@ -27,10 +27,17 @@ type ApiBumpsCreateRequest struct {
 	ctx context.Context
 	ApiService *BumpsAPIService
 	bumpsCreateRequest *BumpsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiBumpsCreateRequest) BumpsCreateRequest(bumpsCreateRequest BumpsCreateRequest) ApiBumpsCreateRequest {
 	r.bumpsCreateRequest = &bumpsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBumpsCreateRequest) IdempotencyKey(idempotencyKey string) ApiBumpsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -92,6 +99,9 @@ func (a *BumpsAPIService) BumpsCreateExecute(r ApiBumpsCreateRequest) (map[strin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.bumpsCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -143,6 +153,13 @@ type ApiBumpsDeleteRequest struct {
 	ctx context.Context
 	ApiService *BumpsAPIService
 	bumpId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBumpsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiBumpsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiBumpsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -208,6 +225,9 @@ func (a *BumpsAPIService) BumpsDeleteExecute(r ApiBumpsDeleteRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -364,10 +384,17 @@ type ApiBumpsUpdateRequest struct {
 	ApiService *BumpsAPIService
 	bumpId string
 	discountsUpdateRequest *DiscountsUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiBumpsUpdateRequest) DiscountsUpdateRequest(discountsUpdateRequest DiscountsUpdateRequest) ApiBumpsUpdateRequest {
 	r.discountsUpdateRequest = &discountsUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiBumpsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiBumpsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -437,6 +464,9 @@ func (a *BumpsAPIService) BumpsUpdateExecute(r ApiBumpsUpdateRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.discountsUpdateRequest

@@ -25,6 +25,13 @@ type ProfileAPIService service
 type ApiProfileAvatarDeleteRequest struct {
 	ctx context.Context
 	ApiService *ProfileAPIService
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiProfileAvatarDeleteRequest) IdempotencyKey(idempotencyKey string) ApiProfileAvatarDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiProfileAvatarDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -82,6 +89,9 @@ func (a *ProfileAPIService) ProfileAvatarDeleteExecute(r ApiProfileAvatarDeleteR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -131,10 +141,17 @@ type ApiProfileAvatarUploadRequest struct {
 	ctx context.Context
 	ApiService *ProfileAPIService
 	file *string
+	idempotencyKey *string
 }
 
 func (r ApiProfileAvatarUploadRequest) File(file string) ApiProfileAvatarUploadRequest {
 	r.file = &file
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiProfileAvatarUploadRequest) IdempotencyKey(idempotencyKey string) ApiProfileAvatarUploadRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -195,6 +212,9 @@ func (a *ProfileAPIService) ProfileAvatarUploadExecute(r ApiProfileAvatarUploadR
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	parameterAddToHeaderOrQuery(localVarFormParams, "file", r.file, "", "")
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -456,10 +476,17 @@ type ApiProfileSettingsUpdateRequest struct {
 	ctx context.Context
 	ApiService *ProfileAPIService
 	profileSettingsUpdateRequest *ProfileSettingsUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiProfileSettingsUpdateRequest) ProfileSettingsUpdateRequest(profileSettingsUpdateRequest ProfileSettingsUpdateRequest) ApiProfileSettingsUpdateRequest {
 	r.profileSettingsUpdateRequest = &profileSettingsUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiProfileSettingsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiProfileSettingsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -521,6 +548,9 @@ func (a *ProfileAPIService) ProfileSettingsUpdateExecute(r ApiProfileSettingsUpd
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.profileSettingsUpdateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -572,10 +602,17 @@ type ApiProfileUpdateRequest struct {
 	ctx context.Context
 	ApiService *ProfileAPIService
 	profileUpdateRequest *ProfileUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiProfileUpdateRequest) ProfileUpdateRequest(profileUpdateRequest ProfileUpdateRequest) ApiProfileUpdateRequest {
 	r.profileUpdateRequest = &profileUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiProfileUpdateRequest) IdempotencyKey(idempotencyKey string) ApiProfileUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -636,6 +673,9 @@ func (a *ProfileAPIService) ProfileUpdateExecute(r ApiProfileUpdateRequest) (map
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.profileUpdateRequest
@@ -809,10 +849,17 @@ type ApiProfileUsernameUpdateRequest struct {
 	ctx context.Context
 	ApiService *ProfileAPIService
 	profileUsernameUpdateRequest *ProfileUsernameUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiProfileUsernameUpdateRequest) ProfileUsernameUpdateRequest(profileUsernameUpdateRequest ProfileUsernameUpdateRequest) ApiProfileUsernameUpdateRequest {
 	r.profileUsernameUpdateRequest = &profileUsernameUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiProfileUsernameUpdateRequest) IdempotencyKey(idempotencyKey string) ApiProfileUsernameUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -873,6 +920,9 @@ func (a *ProfileAPIService) ProfileUsernameUpdateExecute(r ApiProfileUsernameUpd
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.profileUsernameUpdateRequest

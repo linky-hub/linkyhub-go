@@ -26,10 +26,17 @@ type ApiAiBioRequest struct {
 	ctx context.Context
 	ApiService *AiAPIService
 	aiBioRequest *AiBioRequest
+	idempotencyKey *string
 }
 
 func (r ApiAiBioRequest) AiBioRequest(aiBioRequest AiBioRequest) ApiAiBioRequest {
 	r.aiBioRequest = &aiBioRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiAiBioRequest) IdempotencyKey(idempotencyKey string) ApiAiBioRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -91,6 +98,9 @@ func (a *AiAPIService) AiBioExecute(r ApiAiBioRequest) (map[string]interface{}, 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.aiBioRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -141,6 +151,13 @@ func (a *AiAPIService) AiBioExecute(r ApiAiBioRequest) (map[string]interface{}, 
 type ApiAiOptimizeRequest struct {
 	ctx context.Context
 	ApiService *AiAPIService
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiAiOptimizeRequest) IdempotencyKey(idempotencyKey string) ApiAiOptimizeRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiAiOptimizeRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -197,6 +214,9 @@ func (a *AiAPIService) AiOptimizeExecute(r ApiAiOptimizeRequest) (map[string]int
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

@@ -21,8 +21,11 @@ var _ MappedNullable = &PagesUpdateRequest{}
 type PagesUpdateRequest struct {
 	SeoTitle NullableString `json:"seoTitle,omitempty"`
 	SeoDescription NullableString `json:"seoDescription,omitempty"`
+	// Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+	OgImageUrl NullableString `json:"ogImageUrl,omitempty"`
 	CustomCss NullableString `json:"customCss,omitempty"`
 	HideBranding *bool `json:"hideBranding,omitempty"`
+	LinkSettings *PagesUpdateRequestLinkSettings `json:"linkSettings,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -129,6 +132,48 @@ func (o *PagesUpdateRequest) UnsetSeoDescription() {
 	o.SeoDescription.Unset()
 }
 
+// GetOgImageUrl returns the OgImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PagesUpdateRequest) GetOgImageUrl() string {
+	if o == nil || IsNil(o.OgImageUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.OgImageUrl.Get()
+}
+
+// GetOgImageUrlOk returns a tuple with the OgImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PagesUpdateRequest) GetOgImageUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OgImageUrl.Get(), o.OgImageUrl.IsSet()
+}
+
+// HasOgImageUrl returns a boolean if a field has been set.
+func (o *PagesUpdateRequest) HasOgImageUrl() bool {
+	if o != nil && o.OgImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOgImageUrl gets a reference to the given NullableString and assigns it to the OgImageUrl field.
+func (o *PagesUpdateRequest) SetOgImageUrl(v string) {
+	o.OgImageUrl.Set(&v)
+}
+// SetOgImageUrlNil sets the value for OgImageUrl to be an explicit nil
+func (o *PagesUpdateRequest) SetOgImageUrlNil() {
+	o.OgImageUrl.Set(nil)
+}
+
+// UnsetOgImageUrl ensures that no value is present for OgImageUrl, not even an explicit nil
+func (o *PagesUpdateRequest) UnsetOgImageUrl() {
+	o.OgImageUrl.Unset()
+}
+
 // GetCustomCss returns the CustomCss field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PagesUpdateRequest) GetCustomCss() string {
 	if o == nil || IsNil(o.CustomCss.Get()) {
@@ -203,6 +248,38 @@ func (o *PagesUpdateRequest) SetHideBranding(v bool) {
 	o.HideBranding = &v
 }
 
+// GetLinkSettings returns the LinkSettings field value if set, zero value otherwise.
+func (o *PagesUpdateRequest) GetLinkSettings() PagesUpdateRequestLinkSettings {
+	if o == nil || IsNil(o.LinkSettings) {
+		var ret PagesUpdateRequestLinkSettings
+		return ret
+	}
+	return *o.LinkSettings
+}
+
+// GetLinkSettingsOk returns a tuple with the LinkSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesUpdateRequest) GetLinkSettingsOk() (*PagesUpdateRequestLinkSettings, bool) {
+	if o == nil || IsNil(o.LinkSettings) {
+		return nil, false
+	}
+	return o.LinkSettings, true
+}
+
+// HasLinkSettings returns a boolean if a field has been set.
+func (o *PagesUpdateRequest) HasLinkSettings() bool {
+	if o != nil && !IsNil(o.LinkSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkSettings gets a reference to the given PagesUpdateRequestLinkSettings and assigns it to the LinkSettings field.
+func (o *PagesUpdateRequest) SetLinkSettings(v PagesUpdateRequestLinkSettings) {
+	o.LinkSettings = &v
+}
+
 func (o PagesUpdateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -219,11 +296,17 @@ func (o PagesUpdateRequest) ToMap() (map[string]interface{}, error) {
 	if o.SeoDescription.IsSet() {
 		toSerialize["seoDescription"] = o.SeoDescription.Get()
 	}
+	if o.OgImageUrl.IsSet() {
+		toSerialize["ogImageUrl"] = o.OgImageUrl.Get()
+	}
 	if o.CustomCss.IsSet() {
 		toSerialize["customCss"] = o.CustomCss.Get()
 	}
 	if !IsNil(o.HideBranding) {
 		toSerialize["hideBranding"] = o.HideBranding
+	}
+	if !IsNil(o.LinkSettings) {
+		toSerialize["linkSettings"] = o.LinkSettings
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -249,8 +332,10 @@ func (o *PagesUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "seoTitle")
 		delete(additionalProperties, "seoDescription")
+		delete(additionalProperties, "ogImageUrl")
 		delete(additionalProperties, "customCss")
 		delete(additionalProperties, "hideBranding")
+		delete(additionalProperties, "linkSettings")
 		o.AdditionalProperties = additionalProperties
 	}
 

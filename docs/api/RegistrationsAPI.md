@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## RegistrationsAttendance
 
-> map[string]interface{} RegistrationsAttendance(ctx, registrationId).RegistrationsAttendanceRequest(registrationsAttendanceRequest).Execute()
+> map[string]interface{} RegistrationsAttendance(ctx, registrationId).RegistrationsAttendanceRequest(registrationsAttendanceRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Check someone in at the door, or undo it.
 
@@ -29,10 +29,11 @@ import (
 func main() {
 	registrationId := "registrationId_example" // string | 
 	registrationsAttendanceRequest := *openapiclient.NewRegistrationsAttendanceRequest(false) // RegistrationsAttendanceRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RegistrationsAPI.RegistrationsAttendance(context.Background(), registrationId).RegistrationsAttendanceRequest(registrationsAttendanceRequest).Execute()
+	resp, r, err := apiClient.RegistrationsAPI.RegistrationsAttendance(context.Background(), registrationId).RegistrationsAttendanceRequest(registrationsAttendanceRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RegistrationsAPI.RegistrationsAttendance``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **registrationsAttendanceRequest** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

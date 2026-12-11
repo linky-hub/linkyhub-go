@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## LinksCreate
 
-> map[string]interface{} LinksCreate(ctx).LinksCreateRequest(linksCreateRequest).Execute()
+> map[string]interface{} LinksCreate(ctx).LinksCreateRequest(linksCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Create a short link to a public URL. The slug is generated unless given.
 
@@ -31,10 +31,11 @@ import (
 
 func main() {
 	linksCreateRequest := *openapiclient.NewLinksCreateRequest("Destination_example") // LinksCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LinksAPI.LinksCreate(context.Background()).LinksCreateRequest(linksCreateRequest).Execute()
+	resp, r, err := apiClient.LinksAPI.LinksCreate(context.Background()).LinksCreateRequest(linksCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinksAPI.LinksCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -56,6 +57,7 @@ Other parameters are passed through a pointer to a apiLinksCreateRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -77,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## LinksDelete
 
-> map[string]interface{} LinksDelete(ctx, linkId).Execute()
+> map[string]interface{} LinksDelete(ctx, linkId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a short link. Anyone following it afterwards gets a 404.
 
@@ -95,10 +97,11 @@ import (
 
 func main() {
 	linkId := "linkId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LinksAPI.LinksDelete(context.Background(), linkId).Execute()
+	resp, r, err := apiClient.LinksAPI.LinksDelete(context.Background(), linkId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinksAPI.LinksDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -124,6 +127,7 @@ Other parameters are passed through a pointer to a apiLinksDeleteRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -204,7 +208,7 @@ Other parameters are passed through a pointer to a apiLinksListRequest struct vi
 
 ## LinksUpdate
 
-> map[string]interface{} LinksUpdate(ctx, linkId).LinksUpdateRequest(linksUpdateRequest).Execute()
+> map[string]interface{} LinksUpdate(ctx, linkId).LinksUpdateRequest(linksUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Change where a short link points, its title, or switch it off.
 
@@ -223,10 +227,11 @@ import (
 func main() {
 	linkId := "linkId_example" // string | 
 	linksUpdateRequest := *openapiclient.NewLinksUpdateRequest() // LinksUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LinksAPI.LinksUpdate(context.Background(), linkId).LinksUpdateRequest(linksUpdateRequest).Execute()
+	resp, r, err := apiClient.LinksAPI.LinksUpdate(context.Background(), linkId).LinksUpdateRequest(linksUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinksAPI.LinksUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -253,6 +258,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

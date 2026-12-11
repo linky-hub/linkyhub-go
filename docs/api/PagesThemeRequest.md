@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Theme** | [**PagesThemeRequestTheme**](PagesThemeRequestTheme.md) |  | 
+**Draft** | Pointer to **bool** | Write the theme into the page’s draft instead of the live page; see drafts.publish. | [optional] 
 
 ## Methods
 
@@ -44,6 +45,31 @@ and a boolean to check if the value has been set.
 
 SetTheme sets Theme field to given value.
 
+
+### GetDraft
+
+`func (o *PagesThemeRequest) GetDraft() bool`
+
+GetDraft returns the Draft field if non-nil, zero value otherwise.
+
+### GetDraftOk
+
+`func (o *PagesThemeRequest) GetDraftOk() (*bool, bool)`
+
+GetDraftOk returns a tuple with the Draft field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDraft
+
+`func (o *PagesThemeRequest) SetDraft(v bool)`
+
+SetDraft sets Draft field to given value.
+
+### HasDraft
+
+`func (o *PagesThemeRequest) HasDraft() bool`
+
+HasDraft returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

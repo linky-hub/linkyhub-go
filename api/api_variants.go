@@ -28,10 +28,17 @@ type ApiVariantsCreateRequest struct {
 	ApiService *VariantsAPIService
 	productId string
 	productsCreateRequestVariantsInner *ProductsCreateRequestVariantsInner
+	idempotencyKey *string
 }
 
 func (r ApiVariantsCreateRequest) ProductsCreateRequestVariantsInner(productsCreateRequestVariantsInner ProductsCreateRequestVariantsInner) ApiVariantsCreateRequest {
 	r.productsCreateRequestVariantsInner = &productsCreateRequestVariantsInner
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiVariantsCreateRequest) IdempotencyKey(idempotencyKey string) ApiVariantsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -102,6 +109,9 @@ func (a *VariantsAPIService) VariantsCreateExecute(r ApiVariantsCreateRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.productsCreateRequestVariantsInner
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -153,6 +163,13 @@ type ApiVariantsDeleteRequest struct {
 	ctx context.Context
 	ApiService *VariantsAPIService
 	variantId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiVariantsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiVariantsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiVariantsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -219,6 +236,9 @@ func (a *VariantsAPIService) VariantsDeleteExecute(r ApiVariantsDeleteRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -269,10 +289,17 @@ type ApiVariantsInventoryRequest struct {
 	ApiService *VariantsAPIService
 	variantId string
 	inventorySetRequest *InventorySetRequest
+	idempotencyKey *string
 }
 
 func (r ApiVariantsInventoryRequest) InventorySetRequest(inventorySetRequest InventorySetRequest) ApiVariantsInventoryRequest {
 	r.inventorySetRequest = &inventorySetRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiVariantsInventoryRequest) IdempotencyKey(idempotencyKey string) ApiVariantsInventoryRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -343,6 +370,9 @@ func (a *VariantsAPIService) VariantsInventoryExecute(r ApiVariantsInventoryRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.inventorySetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -395,10 +425,17 @@ type ApiVariantsUpdateRequest struct {
 	ApiService *VariantsAPIService
 	variantId string
 	variantsUpdateRequest *VariantsUpdateRequest
+	idempotencyKey *string
 }
 
 func (r ApiVariantsUpdateRequest) VariantsUpdateRequest(variantsUpdateRequest VariantsUpdateRequest) ApiVariantsUpdateRequest {
 	r.variantsUpdateRequest = &variantsUpdateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiVariantsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiVariantsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -468,6 +505,9 @@ func (a *VariantsAPIService) VariantsUpdateExecute(r ApiVariantsUpdateRequest) (
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.variantsUpdateRequest

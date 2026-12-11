@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## DiscountsCreate
 
-> map[string]interface{} DiscountsCreate(ctx).DiscountsCreateRequest(discountsCreateRequest).Execute()
+> map[string]interface{} DiscountsCreate(ctx).DiscountsCreateRequest(discountsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
 
@@ -31,10 +31,11 @@ import (
 
 func main() {
 	discountsCreateRequest := *openapiclient.NewDiscountsCreateRequest("Code_example", "Kind_example", int32(123)) // DiscountsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DiscountsAPI.DiscountsCreate(context.Background()).DiscountsCreateRequest(discountsCreateRequest).Execute()
+	resp, r, err := apiClient.DiscountsAPI.DiscountsCreate(context.Background()).DiscountsCreateRequest(discountsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DiscountsAPI.DiscountsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -56,6 +57,7 @@ Other parameters are passed through a pointer to a apiDiscountsCreateRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discountsCreateRequest** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -77,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## DiscountsDelete
 
-> map[string]interface{} DiscountsDelete(ctx, discountId).Execute()
+> map[string]interface{} DiscountsDelete(ctx, discountId).IdempotencyKey(idempotencyKey).Execute()
 
 Delete a code. Orders that used it keep their price.
 
@@ -95,10 +97,11 @@ import (
 
 func main() {
 	discountId := "discountId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DiscountsAPI.DiscountsDelete(context.Background(), discountId).Execute()
+	resp, r, err := apiClient.DiscountsAPI.DiscountsDelete(context.Background(), discountId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DiscountsAPI.DiscountsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -124,6 +127,7 @@ Other parameters are passed through a pointer to a apiDiscountsDeleteRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -204,7 +208,7 @@ Other parameters are passed through a pointer to a apiDiscountsListRequest struc
 
 ## DiscountsUpdate
 
-> map[string]interface{} DiscountsUpdate(ctx, discountId).DiscountsUpdateRequest(discountsUpdateRequest).Execute()
+> map[string]interface{} DiscountsUpdate(ctx, discountId).DiscountsUpdateRequest(discountsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Switch a code on or off.
 
@@ -223,10 +227,11 @@ import (
 func main() {
 	discountId := "discountId_example" // string | 
 	discountsUpdateRequest := *openapiclient.NewDiscountsUpdateRequest(false) // DiscountsUpdateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DiscountsAPI.DiscountsUpdate(context.Background(), discountId).DiscountsUpdateRequest(discountsUpdateRequest).Execute()
+	resp, r, err := apiClient.DiscountsAPI.DiscountsUpdate(context.Background(), discountId).DiscountsUpdateRequest(discountsUpdateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DiscountsAPI.DiscountsUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -253,6 +258,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

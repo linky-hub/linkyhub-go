@@ -23,8 +23,13 @@ type BlocksUpdateRequest struct {
 	// The full settings; checked against the block type’s schema.
 	Settings map[string]interface{} `json:"settings,omitempty"`
 	Hidden *bool `json:"hidden,omitempty"`
+	Style *BlocksUpdateRequestStyle `json:"style,omitempty"`
 	VisibleFrom NullableTime `json:"visibleFrom,omitempty"`
 	VisibleUntil NullableTime `json:"visibleUntil,omitempty"`
+	// Validate the settings only; changes nothing.
+	DryRun *bool `json:"dryRun,omitempty"`
+	// Allow emptying the type’s required content (see blocks.create).
+	AllowEmpty *bool `json:"allowEmpty,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -111,6 +116,38 @@ func (o *BlocksUpdateRequest) SetHidden(v bool) {
 	o.Hidden = &v
 }
 
+// GetStyle returns the Style field value if set, zero value otherwise.
+func (o *BlocksUpdateRequest) GetStyle() BlocksUpdateRequestStyle {
+	if o == nil || IsNil(o.Style) {
+		var ret BlocksUpdateRequestStyle
+		return ret
+	}
+	return *o.Style
+}
+
+// GetStyleOk returns a tuple with the Style field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BlocksUpdateRequest) GetStyleOk() (*BlocksUpdateRequestStyle, bool) {
+	if o == nil || IsNil(o.Style) {
+		return nil, false
+	}
+	return o.Style, true
+}
+
+// HasStyle returns a boolean if a field has been set.
+func (o *BlocksUpdateRequest) HasStyle() bool {
+	if o != nil && !IsNil(o.Style) {
+		return true
+	}
+
+	return false
+}
+
+// SetStyle gets a reference to the given BlocksUpdateRequestStyle and assigns it to the Style field.
+func (o *BlocksUpdateRequest) SetStyle(v BlocksUpdateRequestStyle) {
+	o.Style = &v
+}
+
 // GetVisibleFrom returns the VisibleFrom field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *BlocksUpdateRequest) GetVisibleFrom() time.Time {
 	if o == nil || IsNil(o.VisibleFrom.Get()) {
@@ -195,6 +232,70 @@ func (o *BlocksUpdateRequest) UnsetVisibleUntil() {
 	o.VisibleUntil.Unset()
 }
 
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *BlocksUpdateRequest) GetDryRun() bool {
+	if o == nil || IsNil(o.DryRun) {
+		var ret bool
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BlocksUpdateRequest) GetDryRunOk() (*bool, bool) {
+	if o == nil || IsNil(o.DryRun) {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *BlocksUpdateRequest) HasDryRun() bool {
+	if o != nil && !IsNil(o.DryRun) {
+		return true
+	}
+
+	return false
+}
+
+// SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
+func (o *BlocksUpdateRequest) SetDryRun(v bool) {
+	o.DryRun = &v
+}
+
+// GetAllowEmpty returns the AllowEmpty field value if set, zero value otherwise.
+func (o *BlocksUpdateRequest) GetAllowEmpty() bool {
+	if o == nil || IsNil(o.AllowEmpty) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowEmpty
+}
+
+// GetAllowEmptyOk returns a tuple with the AllowEmpty field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BlocksUpdateRequest) GetAllowEmptyOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowEmpty) {
+		return nil, false
+	}
+	return o.AllowEmpty, true
+}
+
+// HasAllowEmpty returns a boolean if a field has been set.
+func (o *BlocksUpdateRequest) HasAllowEmpty() bool {
+	if o != nil && !IsNil(o.AllowEmpty) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowEmpty gets a reference to the given bool and assigns it to the AllowEmpty field.
+func (o *BlocksUpdateRequest) SetAllowEmpty(v bool) {
+	o.AllowEmpty = &v
+}
+
 func (o BlocksUpdateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -211,11 +312,20 @@ func (o BlocksUpdateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Hidden) {
 		toSerialize["hidden"] = o.Hidden
 	}
+	if !IsNil(o.Style) {
+		toSerialize["style"] = o.Style
+	}
 	if o.VisibleFrom.IsSet() {
 		toSerialize["visibleFrom"] = o.VisibleFrom.Get()
 	}
 	if o.VisibleUntil.IsSet() {
 		toSerialize["visibleUntil"] = o.VisibleUntil.Get()
+	}
+	if !IsNil(o.DryRun) {
+		toSerialize["dryRun"] = o.DryRun
+	}
+	if !IsNil(o.AllowEmpty) {
+		toSerialize["allowEmpty"] = o.AllowEmpty
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -241,8 +351,11 @@ func (o *BlocksUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "settings")
 		delete(additionalProperties, "hidden")
+		delete(additionalProperties, "style")
 		delete(additionalProperties, "visibleFrom")
 		delete(additionalProperties, "visibleUntil")
+		delete(additionalProperties, "dryRun")
+		delete(additionalProperties, "allowEmpty")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -27,6 +27,13 @@ type ApiEventsCancelRequest struct {
 	ctx context.Context
 	ApiService *EventsAPIService
 	eventId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiEventsCancelRequest) IdempotencyKey(idempotencyKey string) ApiEventsCancelRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiEventsCancelRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -93,6 +100,9 @@ func (a *EventsAPIService) EventsCancelExecute(r ApiEventsCancelRequest) (map[st
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -142,10 +152,17 @@ type ApiEventsCreateRequest struct {
 	ctx context.Context
 	ApiService *EventsAPIService
 	eventsCreateRequest *EventsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiEventsCreateRequest) EventsCreateRequest(eventsCreateRequest EventsCreateRequest) ApiEventsCreateRequest {
 	r.eventsCreateRequest = &eventsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiEventsCreateRequest) IdempotencyKey(idempotencyKey string) ApiEventsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -207,6 +224,9 @@ func (a *EventsAPIService) EventsCreateExecute(r ApiEventsCreateRequest) (map[st
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.eventsCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -258,6 +278,13 @@ type ApiEventsDeleteRequest struct {
 	ctx context.Context
 	ApiService *EventsAPIService
 	eventId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiEventsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiEventsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiEventsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -323,6 +350,9 @@ func (a *EventsAPIService) EventsDeleteExecute(r ApiEventsDeleteRequest) (map[st
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -709,10 +739,17 @@ type ApiEventsStatusRequest struct {
 	ApiService *EventsAPIService
 	eventId string
 	eventsStatusRequest *EventsStatusRequest
+	idempotencyKey *string
 }
 
 func (r ApiEventsStatusRequest) EventsStatusRequest(eventsStatusRequest EventsStatusRequest) ApiEventsStatusRequest {
 	r.eventsStatusRequest = &eventsStatusRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiEventsStatusRequest) IdempotencyKey(idempotencyKey string) ApiEventsStatusRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -783,6 +820,9 @@ func (a *EventsAPIService) EventsStatusExecute(r ApiEventsStatusRequest) (map[st
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.eventsStatusRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -835,10 +875,17 @@ type ApiEventsUpdateRequest struct {
 	ApiService *EventsAPIService
 	eventId string
 	eventsCreateRequest *EventsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiEventsUpdateRequest) EventsCreateRequest(eventsCreateRequest EventsCreateRequest) ApiEventsUpdateRequest {
 	r.eventsCreateRequest = &eventsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiEventsUpdateRequest) IdempotencyKey(idempotencyKey string) ApiEventsUpdateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -908,6 +955,9 @@ func (a *EventsAPIService) EventsUpdateExecute(r ApiEventsUpdateRequest) (map[st
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.eventsCreateRequest

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## ImportApply
 
-> map[string]interface{} ImportApply(ctx).ImportApplyRequest(importApplyRequest).Execute()
+> map[string]interface{} ImportApply(ctx).ImportApplyRequest(importApplyRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
 
@@ -29,10 +29,11 @@ import (
 
 func main() {
 	importApplyRequest := *openapiclient.NewImportApplyRequest([]openapiclient.ImportApplyRequestLinksInner{*openapiclient.NewImportApplyRequestLinksInner("Title_example", "Url_example")}, false) // ImportApplyRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ImportAPI.ImportApply(context.Background()).ImportApplyRequest(importApplyRequest).Execute()
+	resp, r, err := apiClient.ImportAPI.ImportApply(context.Background()).ImportApplyRequest(importApplyRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ImportAPI.ImportApply``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -54,6 +55,7 @@ Other parameters are passed through a pointer to a apiImportApplyRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **importApplyRequest** | [**ImportApplyRequest**](ImportApplyRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -75,7 +77,7 @@ Name | Type | Description  | Notes
 
 ## ImportPreview
 
-> map[string]interface{} ImportPreview(ctx).ImportPreviewRequest(importPreviewRequest).Execute()
+> map[string]interface{} ImportPreview(ctx).ImportPreviewRequest(importPreviewRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 
@@ -93,10 +95,11 @@ import (
 
 func main() {
 	importPreviewRequest := *openapiclient.NewImportPreviewRequest("Url_example") // ImportPreviewRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ImportAPI.ImportPreview(context.Background()).ImportPreviewRequest(importPreviewRequest).Execute()
+	resp, r, err := apiClient.ImportAPI.ImportPreview(context.Background()).ImportPreviewRequest(importPreviewRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ImportAPI.ImportPreview``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -118,6 +121,7 @@ Other parameters are passed through a pointer to a apiImportPreviewRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **importPreviewRequest** | [**ImportPreviewRequest**](ImportPreviewRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

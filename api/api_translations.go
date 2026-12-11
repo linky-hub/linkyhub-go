@@ -27,6 +27,13 @@ type ApiTranslationsDeleteRequest struct {
 	ctx context.Context
 	ApiService *TranslationsAPIService
 	locale string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTranslationsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiTranslationsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTranslationsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -74,6 +81,134 @@ func (a *TranslationsAPIService) TranslationsDeleteExecute(r ApiTranslationsDele
 	}
 	if strlen(r.locale) > 16 {
 		return localVarReturnValue, nil, reportError("locale must have less than 16 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiTranslationsGetBlockRequest struct {
+	ctx context.Context
+	ApiService *TranslationsAPIService
+	locale string
+	blockId string
+}
+
+func (r ApiTranslationsGetBlockRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.TranslationsGetBlockExecute(r)
+}
+
+/*
+TranslationsGetBlock One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locale
+ @param blockId
+ @return ApiTranslationsGetBlockRequest
+*/
+func (a *TranslationsAPIService) TranslationsGetBlock(ctx context.Context, locale string, blockId string) ApiTranslationsGetBlockRequest {
+	return ApiTranslationsGetBlockRequest{
+		ApiService: a,
+		ctx: ctx,
+		locale: locale,
+		blockId: blockId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *TranslationsAPIService) TranslationsGetBlockExecute(r ApiTranslationsGetBlockRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TranslationsAPIService.TranslationsGetBlock")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/page/translations/{locale}/blocks/{blockId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"locale"+"}", url.PathEscape(parameterValueToString(r.locale, "locale")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"blockId"+"}", url.PathEscape(parameterValueToString(r.blockId, "blockId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.locale) < 2 {
+		return localVarReturnValue, nil, reportError("locale must have at least 2 elements")
+	}
+	if strlen(r.locale) > 16 {
+		return localVarReturnValue, nil, reportError("locale must have less than 16 elements")
+	}
+	if strlen(r.blockId) < 1 {
+		return localVarReturnValue, nil, reportError("blockId must have at least 1 elements")
+	}
+	if strlen(r.blockId) > 64 {
+		return localVarReturnValue, nil, reportError("blockId must have less than 64 elements")
 	}
 
 	// to determine the Content-Type header
@@ -248,10 +383,17 @@ type ApiTranslationsSaveRequest struct {
 	ApiService *TranslationsAPIService
 	locale string
 	translationsSaveRequest *TranslationsSaveRequest
+	idempotencyKey *string
 }
 
 func (r ApiTranslationsSaveRequest) TranslationsSaveRequest(translationsSaveRequest TranslationsSaveRequest) ApiTranslationsSaveRequest {
 	r.translationsSaveRequest = &translationsSaveRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTranslationsSaveRequest) IdempotencyKey(idempotencyKey string) ApiTranslationsSaveRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -322,8 +464,157 @@ func (a *TranslationsAPIService) TranslationsSaveExecute(r ApiTranslationsSaveRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.translationsSaveRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiTranslationsSetBlockRequest struct {
+	ctx context.Context
+	ApiService *TranslationsAPIService
+	locale string
+	blockId string
+	translationsSetBlockRequest *TranslationsSetBlockRequest
+	idempotencyKey *string
+}
+
+func (r ApiTranslationsSetBlockRequest) TranslationsSetBlockRequest(translationsSetBlockRequest TranslationsSetBlockRequest) ApiTranslationsSetBlockRequest {
+	r.translationsSetBlockRequest = &translationsSetBlockRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTranslationsSetBlockRequest) IdempotencyKey(idempotencyKey string) ApiTranslationsSetBlockRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiTranslationsSetBlockRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.TranslationsSetBlockExecute(r)
+}
+
+/*
+TranslationsSetBlock Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locale
+ @param blockId
+ @return ApiTranslationsSetBlockRequest
+*/
+func (a *TranslationsAPIService) TranslationsSetBlock(ctx context.Context, locale string, blockId string) ApiTranslationsSetBlockRequest {
+	return ApiTranslationsSetBlockRequest{
+		ApiService: a,
+		ctx: ctx,
+		locale: locale,
+		blockId: blockId,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *TranslationsAPIService) TranslationsSetBlockExecute(r ApiTranslationsSetBlockRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TranslationsAPIService.TranslationsSetBlock")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/page/translations/{locale}/blocks/{blockId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"locale"+"}", url.PathEscape(parameterValueToString(r.locale, "locale")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"blockId"+"}", url.PathEscape(parameterValueToString(r.blockId, "blockId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.locale) < 2 {
+		return localVarReturnValue, nil, reportError("locale must have at least 2 elements")
+	}
+	if strlen(r.locale) > 16 {
+		return localVarReturnValue, nil, reportError("locale must have less than 16 elements")
+	}
+	if strlen(r.blockId) < 1 {
+		return localVarReturnValue, nil, reportError("blockId must have at least 1 elements")
+	}
+	if strlen(r.blockId) > 64 {
+		return localVarReturnValue, nil, reportError("blockId must have less than 64 elements")
+	}
+	if r.translationsSetBlockRequest == nil {
+		return localVarReturnValue, nil, reportError("translationsSetBlockRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.translationsSetBlockRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -373,10 +664,17 @@ type ApiTranslationsSetDefaultRequest struct {
 	ctx context.Context
 	ApiService *TranslationsAPIService
 	translationsSetDefaultRequest *TranslationsSetDefaultRequest
+	idempotencyKey *string
 }
 
 func (r ApiTranslationsSetDefaultRequest) TranslationsSetDefaultRequest(translationsSetDefaultRequest TranslationsSetDefaultRequest) ApiTranslationsSetDefaultRequest {
 	r.translationsSetDefaultRequest = &translationsSetDefaultRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTranslationsSetDefaultRequest) IdempotencyKey(idempotencyKey string) ApiTranslationsSetDefaultRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -437,6 +735,9 @@ func (a *TranslationsAPIService) TranslationsSetDefaultExecute(r ApiTranslations
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.translationsSetDefaultRequest

@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## SubscribersDelete
 
-> map[string]interface{} SubscribersDelete(ctx, subscriberId).Execute()
+> map[string]interface{} SubscribersDelete(ctx, subscriberId).IdempotencyKey(idempotencyKey).Execute()
 
 Remove someone from the email list.
 
@@ -30,10 +30,11 @@ import (
 
 func main() {
 	subscriberId := "subscriberId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SubscribersAPI.SubscribersDelete(context.Background(), subscriberId).Execute()
+	resp, r, err := apiClient.SubscribersAPI.SubscribersDelete(context.Background(), subscriberId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SubscribersAPI.SubscribersDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Other parameters are passed through a pointer to a apiSubscribersDeleteRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

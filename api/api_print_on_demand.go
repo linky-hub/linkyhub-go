@@ -22,9 +22,142 @@ import (
 // PrintOnDemandAPIService PrintOnDemandAPI service
 type PrintOnDemandAPIService service
 
+type ApiPrintOnDemandConnectRequest struct {
+	ctx context.Context
+	ApiService *PrintOnDemandAPIService
+	printOnDemandConnectRequest *PrintOnDemandConnectRequest
+	idempotencyKey *string
+}
+
+func (r ApiPrintOnDemandConnectRequest) PrintOnDemandConnectRequest(printOnDemandConnectRequest PrintOnDemandConnectRequest) ApiPrintOnDemandConnectRequest {
+	r.printOnDemandConnectRequest = &printOnDemandConnectRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPrintOnDemandConnectRequest) IdempotencyKey(idempotencyKey string) ApiPrintOnDemandConnectRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiPrintOnDemandConnectRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.PrintOnDemandConnectExecute(r)
+}
+
+/*
+PrintOnDemandConnect Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiPrintOnDemandConnectRequest
+*/
+func (a *PrintOnDemandAPIService) PrintOnDemandConnect(ctx context.Context) ApiPrintOnDemandConnectRequest {
+	return ApiPrintOnDemandConnectRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *PrintOnDemandAPIService) PrintOnDemandConnectExecute(r ApiPrintOnDemandConnectRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PrintOnDemandAPIService.PrintOnDemandConnect")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/print-on-demand"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.printOnDemandConnectRequest == nil {
+		return localVarReturnValue, nil, reportError("printOnDemandConnectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.printOnDemandConnectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ProfileGetDefaultResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiPrintOnDemandDisconnectRequest struct {
 	ctx context.Context
 	ApiService *PrintOnDemandAPIService
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPrintOnDemandDisconnectRequest) IdempotencyKey(idempotencyKey string) ApiPrintOnDemandDisconnectRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiPrintOnDemandDisconnectRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -81,6 +214,9 @@ func (a *PrintOnDemandAPIService) PrintOnDemandDisconnectExecute(r ApiPrintOnDem
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -235,6 +371,13 @@ func (a *PrintOnDemandAPIService) PrintOnDemandGetExecute(r ApiPrintOnDemandGetR
 type ApiPrintOnDemandSyncRequest struct {
 	ctx context.Context
 	ApiService *PrintOnDemandAPIService
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiPrintOnDemandSyncRequest) IdempotencyKey(idempotencyKey string) ApiPrintOnDemandSyncRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiPrintOnDemandSyncRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -291,6 +434,9 @@ func (a *PrintOnDemandAPIService) PrintOnDemandSyncExecute(r ApiPrintOnDemandSyn
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

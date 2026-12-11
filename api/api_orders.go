@@ -29,10 +29,17 @@ type ApiOrdersFulfilRequest struct {
 	ApiService *OrdersAPIService
 	orderId string
 	ordersFulfilRequest *OrdersFulfilRequest
+	idempotencyKey *string
 }
 
 func (r ApiOrdersFulfilRequest) OrdersFulfilRequest(ordersFulfilRequest OrdersFulfilRequest) ApiOrdersFulfilRequest {
 	r.ordersFulfilRequest = &ordersFulfilRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiOrdersFulfilRequest) IdempotencyKey(idempotencyKey string) ApiOrdersFulfilRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -102,6 +109,9 @@ func (a *OrdersAPIService) OrdersFulfilExecute(r ApiOrdersFulfilRequest) (map[st
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.ordersFulfilRequest
@@ -270,10 +280,17 @@ type ApiOrdersGrantDownloadsRequest struct {
 	ApiService *OrdersAPIService
 	orderId string
 	ordersGrantDownloadsRequest *OrdersGrantDownloadsRequest
+	idempotencyKey *string
 }
 
 func (r ApiOrdersGrantDownloadsRequest) OrdersGrantDownloadsRequest(ordersGrantDownloadsRequest OrdersGrantDownloadsRequest) ApiOrdersGrantDownloadsRequest {
 	r.ordersGrantDownloadsRequest = &ordersGrantDownloadsRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiOrdersGrantDownloadsRequest) IdempotencyKey(idempotencyKey string) ApiOrdersGrantDownloadsRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -343,6 +360,9 @@ func (a *OrdersAPIService) OrdersGrantDownloadsExecute(r ApiOrdersGrantDownloads
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.ordersGrantDownloadsRequest
@@ -808,6 +828,13 @@ type ApiOrdersResendReceiptRequest struct {
 	ctx context.Context
 	ApiService *OrdersAPIService
 	orderId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiOrdersResendReceiptRequest) IdempotencyKey(idempotencyKey string) ApiOrdersResendReceiptRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiOrdersResendReceiptRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -873,6 +900,9 @@ func (a *OrdersAPIService) OrdersResendReceiptExecute(r ApiOrdersResendReceiptRe
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

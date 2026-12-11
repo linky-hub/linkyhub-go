@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**WebhookEventRegistration**](DefaultAPI.md#WebhookEventRegistration) | **Post** /event.registration | Delivered by Atlas as &#x60;event.registration&#x60; to apps granted events:read.
 [**WebhookInventoryLow**](DefaultAPI.md#WebhookInventoryLow) | **Post** /inventory.low | Delivered by Atlas as &#x60;inventory.low&#x60; to apps granted products:read.
+[**WebhookLinkClicked**](DefaultAPI.md#WebhookLinkClicked) | **Post** /link.clicked | Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
 [**WebhookOrderFulfilled**](DefaultAPI.md#WebhookOrderFulfilled) | **Post** /order.fulfilled | Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read.
 [**WebhookOrderPaid**](DefaultAPI.md#WebhookOrderPaid) | **Post** /order.paid | Delivered by Atlas as &#x60;order.paid&#x60; to apps granted orders:read.
 [**WebhookOrderRefunded**](DefaultAPI.md#WebhookOrderRefunded) | **Post** /order.refunded | Delivered by Atlas as &#x60;order.refunded&#x60; to apps granted orders:read.
@@ -114,6 +115,68 @@ func main() {
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiWebhookInventoryLowRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webhookOrderPaidRequest** | [**WebhookOrderPaidRequest**](WebhookOrderPaidRequest.md) |  | 
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## WebhookLinkClicked
+
+> WebhookLinkClicked(ctx).WebhookOrderPaidRequest(webhookOrderPaidRequest).Execute()
+
+Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID/api"
+)
+
+func main() {
+	webhookOrderPaidRequest :=  // WebhookOrderPaidRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.DefaultAPI.WebhookLinkClicked(context.Background()).WebhookOrderPaidRequest(webhookOrderPaidRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.WebhookLinkClicked``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiWebhookLinkClickedRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes

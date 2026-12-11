@@ -27,10 +27,17 @@ type ApiSocialConnectRequest struct {
 	ctx context.Context
 	ApiService *SocialAPIService
 	socialConnectRequest *SocialConnectRequest
+	idempotencyKey *string
 }
 
 func (r ApiSocialConnectRequest) SocialConnectRequest(socialConnectRequest SocialConnectRequest) ApiSocialConnectRequest {
 	r.socialConnectRequest = &socialConnectRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiSocialConnectRequest) IdempotencyKey(idempotencyKey string) ApiSocialConnectRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -92,6 +99,9 @@ func (a *SocialAPIService) SocialConnectExecute(r ApiSocialConnectRequest) (map[
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.socialConnectRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -143,6 +153,13 @@ type ApiSocialDisconnectRequest struct {
 	ctx context.Context
 	ApiService *SocialAPIService
 	accountId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiSocialDisconnectRequest) IdempotencyKey(idempotencyKey string) ApiSocialDisconnectRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiSocialDisconnectRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -208,6 +225,9 @@ func (a *SocialAPIService) SocialDisconnectExecute(r ApiSocialDisconnectRequest)
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -363,6 +383,13 @@ type ApiSocialSyncRequest struct {
 	ctx context.Context
 	ApiService *SocialAPIService
 	accountId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiSocialSyncRequest) IdempotencyKey(idempotencyKey string) ApiSocialSyncRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiSocialSyncRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -428,6 +455,9 @@ func (a *SocialAPIService) SocialSyncExecute(r ApiSocialSyncRequest) (map[string
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

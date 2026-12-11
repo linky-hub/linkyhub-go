@@ -4,7 +4,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**DomainsCreate**](DomainsAPI.md#DomainsCreate) | **Post** /domains | Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+[**DomainsCreate**](DomainsAPI.md#DomainsCreate) | **Post** /domains | Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 [**DomainsDelete**](DomainsAPI.md#DomainsDelete) | **Delete** /domains/{domainId} | Disconnect a custom domain. The page stays at its Linky Hub address.
 [**DomainsList**](DomainsAPI.md#DomainsList) | **Get** /domains | Custom domains, their status, and the DNS records each one needs.
 [**DomainsVerify**](DomainsAPI.md#DomainsVerify) | **Post** /domains/{domainId}/verify | Check the domain’s TXT and CNAME records and advance its status.
@@ -13,9 +13,9 @@ Method | HTTP request | Description
 
 ## DomainsCreate
 
-> map[string]interface{} DomainsCreate(ctx).DomainsCreateRequest(domainsCreateRequest).Execute()
+> map[string]interface{} DomainsCreate(ctx).DomainsCreateRequest(domainsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 
-Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 
 ### Example
 
@@ -31,10 +31,11 @@ import (
 
 func main() {
 	domainsCreateRequest := *openapiclient.NewDomainsCreateRequest("Hostname_example") // DomainsCreateRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DomainsAPI.DomainsCreate(context.Background()).DomainsCreateRequest(domainsCreateRequest).Execute()
+	resp, r, err := apiClient.DomainsAPI.DomainsCreate(context.Background()).DomainsCreateRequest(domainsCreateRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DomainsAPI.DomainsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -56,6 +57,7 @@ Other parameters are passed through a pointer to a apiDomainsCreateRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainsCreateRequest** | [**DomainsCreateRequest**](DomainsCreateRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -77,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## DomainsDelete
 
-> map[string]interface{} DomainsDelete(ctx, domainId).Execute()
+> map[string]interface{} DomainsDelete(ctx, domainId).IdempotencyKey(idempotencyKey).Execute()
 
 Disconnect a custom domain. The page stays at its Linky Hub address.
 
@@ -95,10 +97,11 @@ import (
 
 func main() {
 	domainId := "domainId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DomainsAPI.DomainsDelete(context.Background(), domainId).Execute()
+	resp, r, err := apiClient.DomainsAPI.DomainsDelete(context.Background(), domainId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DomainsAPI.DomainsDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -124,6 +127,7 @@ Other parameters are passed through a pointer to a apiDomainsDeleteRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -204,7 +208,7 @@ Other parameters are passed through a pointer to a apiDomainsListRequest struct 
 
 ## DomainsVerify
 
-> map[string]interface{} DomainsVerify(ctx, domainId).Execute()
+> map[string]interface{} DomainsVerify(ctx, domainId).IdempotencyKey(idempotencyKey).Execute()
 
 Check the domain’s TXT and CNAME records and advance its status.
 
@@ -222,10 +226,11 @@ import (
 
 func main() {
 	domainId := "domainId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DomainsAPI.DomainsVerify(context.Background(), domainId).Execute()
+	resp, r, err := apiClient.DomainsAPI.DomainsVerify(context.Background(), domainId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DomainsAPI.DomainsVerify``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -251,6 +256,7 @@ Other parameters are passed through a pointer to a apiDomainsVerifyRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

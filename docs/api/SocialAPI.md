@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## SocialConnect
 
-> map[string]interface{} SocialConnect(ctx).SocialConnectRequest(socialConnectRequest).Execute()
+> map[string]interface{} SocialConnect(ctx).SocialConnectRequest(socialConnectRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
@@ -31,10 +31,11 @@ import (
 
 func main() {
 	socialConnectRequest := *openapiclient.NewSocialConnectRequest("Platform_example", "Handle_example") // SocialConnectRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SocialAPI.SocialConnect(context.Background()).SocialConnectRequest(socialConnectRequest).Execute()
+	resp, r, err := apiClient.SocialAPI.SocialConnect(context.Background()).SocialConnectRequest(socialConnectRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SocialAPI.SocialConnect``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -56,6 +57,7 @@ Other parameters are passed through a pointer to a apiSocialConnectRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **socialConnectRequest** | [**SocialConnectRequest**](SocialConnectRequest.md) |  | 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -77,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## SocialDisconnect
 
-> map[string]interface{} SocialDisconnect(ctx, accountId).Execute()
+> map[string]interface{} SocialDisconnect(ctx, accountId).IdempotencyKey(idempotencyKey).Execute()
 
 Remove a connected account and its synced posts.
 
@@ -95,10 +97,11 @@ import (
 
 func main() {
 	accountId := "accountId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SocialAPI.SocialDisconnect(context.Background(), accountId).Execute()
+	resp, r, err := apiClient.SocialAPI.SocialDisconnect(context.Background(), accountId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SocialAPI.SocialDisconnect``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -124,6 +127,7 @@ Other parameters are passed through a pointer to a apiSocialDisconnectRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 
@@ -204,7 +208,7 @@ Other parameters are passed through a pointer to a apiSocialListRequest struct v
 
 ## SocialSync
 
-> map[string]interface{} SocialSync(ctx, accountId).Execute()
+> map[string]interface{} SocialSync(ctx, accountId).IdempotencyKey(idempotencyKey).Execute()
 
 Refresh a connected account now. It also refreshes hourly on its own.
 
@@ -222,10 +226,11 @@ import (
 
 func main() {
 	accountId := "accountId_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SocialAPI.SocialSync(context.Background(), accountId).Execute()
+	resp, r, err := apiClient.SocialAPI.SocialSync(context.Background(), accountId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SocialAPI.SocialSync``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -251,6 +256,7 @@ Other parameters are passed through a pointer to a apiSocialSyncRequest struct v
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **idempotencyKey** | **string** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | 
 
 ### Return type
 

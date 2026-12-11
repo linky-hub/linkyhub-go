@@ -27,10 +27,17 @@ type ApiTextsCreateRequest struct {
 	ctx context.Context
 	ApiService *TextsAPIService
 	textsCreateRequest *TextsCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTextsCreateRequest) TextsCreateRequest(textsCreateRequest TextsCreateRequest) ApiTextsCreateRequest {
 	r.textsCreateRequest = &textsCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTextsCreateRequest) IdempotencyKey(idempotencyKey string) ApiTextsCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -92,6 +99,9 @@ func (a *TextsAPIService) TextsCreateExecute(r ApiTextsCreateRequest) (map[strin
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.textsCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -143,6 +153,13 @@ type ApiTextsDeleteRequest struct {
 	ctx context.Context
 	ApiService *TextsAPIService
 	textId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTextsDeleteRequest) IdempotencyKey(idempotencyKey string) ApiTextsDeleteRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTextsDeleteRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -208,6 +225,9 @@ func (a *TextsAPIService) TextsDeleteExecute(r ApiTextsDeleteRequest) (map[strin
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -363,10 +383,17 @@ type ApiTextsMeasureRequest struct {
 	ctx context.Context
 	ApiService *TextsAPIService
 	textsMeasureRequest *TextsMeasureRequest
+	idempotencyKey *string
 }
 
 func (r ApiTextsMeasureRequest) TextsMeasureRequest(textsMeasureRequest TextsMeasureRequest) ApiTextsMeasureRequest {
 	r.textsMeasureRequest = &textsMeasureRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTextsMeasureRequest) IdempotencyKey(idempotencyKey string) ApiTextsMeasureRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -428,6 +455,9 @@ func (a *TextsAPIService) TextsMeasureExecute(r ApiTextsMeasureRequest) (map[str
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.textsMeasureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -479,6 +509,13 @@ type ApiTextsSendRequest struct {
 	ctx context.Context
 	ApiService *TextsAPIService
 	textId string
+	idempotencyKey *string
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTextsSendRequest) IdempotencyKey(idempotencyKey string) ApiTextsSendRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiTextsSendRequest) Execute() (map[string]interface{}, *http.Response, error) {
@@ -545,6 +582,9 @@ func (a *TextsAPIService) TextsSendExecute(r ApiTextsSendRequest) (map[string]in
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -594,10 +634,17 @@ type ApiTextsSubscribersCreateRequest struct {
 	ctx context.Context
 	ApiService *TextsAPIService
 	textsSubscribersCreateRequest *TextsSubscribersCreateRequest
+	idempotencyKey *string
 }
 
 func (r ApiTextsSubscribersCreateRequest) TextsSubscribersCreateRequest(textsSubscribersCreateRequest TextsSubscribersCreateRequest) ApiTextsSubscribersCreateRequest {
 	r.textsSubscribersCreateRequest = &textsSubscribersCreateRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTextsSubscribersCreateRequest) IdempotencyKey(idempotencyKey string) ApiTextsSubscribersCreateRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -658,6 +705,9 @@ func (a *TextsAPIService) TextsSubscribersCreateExecute(r ApiTextsSubscribersCre
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.textsSubscribersCreateRequest
@@ -815,10 +865,17 @@ type ApiTextsSubscribersOptOutRequest struct {
 	ctx context.Context
 	ApiService *TextsAPIService
 	textsSubscribersOptOutRequest *TextsSubscribersOptOutRequest
+	idempotencyKey *string
 }
 
 func (r ApiTextsSubscribersOptOutRequest) TextsSubscribersOptOutRequest(textsSubscribersOptOutRequest TextsSubscribersOptOutRequest) ApiTextsSubscribersOptOutRequest {
 	r.textsSubscribersOptOutRequest = &textsSubscribersOptOutRequest
+	return r
+}
+
+// A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+func (r ApiTextsSubscribersOptOutRequest) IdempotencyKey(idempotencyKey string) ApiTextsSubscribersOptOutRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -879,6 +936,9 @@ func (a *TextsAPIService) TextsSubscribersOptOutExecute(r ApiTextsSubscribersOpt
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.textsSubscribersOptOutRequest
