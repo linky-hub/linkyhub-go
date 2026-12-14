@@ -20,38 +20,54 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsWidgets{
 // PagesThemeRequestThemeResponsiveMobileComponentsWidgets struct for PagesThemeRequestThemeResponsiveMobileComponentsWidgets
 type PagesThemeRequestThemeResponsiveMobileComponentsWidgets struct {
 	// Carousel arrow background
-	ArrowBg *string `json:"arrowBg,omitempty"`
+	ArrowBg *string `json:"arrowBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Carousel arrow icon
-	ArrowText *string `json:"arrowText,omitempty"`
+	ArrowText *string `json:"arrowText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Carousel arrow border
-	ArrowBorder *string `json:"arrowBorder,omitempty"`
-	// Carousel arrow radius (px)
+	ArrowBorder *string `json:"arrowBorder,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Carousel arrow radius (px, 0 to 32)
 	ArrowRadius *int32 `json:"arrowRadius,omitempty"`
+	// Carousel arrow size (px, 24 to 64)
+	ArrowSize *int32 `json:"arrowSize,omitempty"`
 	// Carousel dot
-	Dot *string `json:"dot,omitempty"`
+	Dot *string `json:"dot,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Carousel active dot
-	DotActive *string `json:"dotActive,omitempty"`
-	// Carousel dot size (px)
+	DotActive *string `json:"dotActive,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Carousel dot size (px, 4 to 16)
 	DotSize *int32 `json:"dotSize,omitempty"`
 	// Active tab text
-	TabActiveText *string `json:"tabActiveText,omitempty"`
+	TabActiveText *string `json:"tabActiveText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Accordion chevron
 	ChevronTurn *string `json:"chevronTurn,omitempty"`
 	// Star rating
-	Star *string `json:"star,omitempty"`
+	Star *string `json:"star,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Star rating (empty)
-	StarOff *string `json:"starOff,omitempty"`
+	StarOff *string `json:"starOff,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Progress track
-	ProgressTrack *string `json:"progressTrack,omitempty"`
+	ProgressTrack *string `json:"progressTrack,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Progress fill
-	ProgressFill *string `json:"progressFill,omitempty"`
-	// Progress height (px)
+	ProgressFill *string `json:"progressFill,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Progress height (px, 2 to 24)
 	ProgressHeight *int32 `json:"progressHeight,omitempty"`
-	// Progress radius (px)
+	// Progress radius (px, 0 to 24)
 	ProgressRadius *int32 `json:"progressRadius,omitempty"`
+	// Slider handle background
+	HandleBg *string `json:"handleBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Slider handle icon
+	HandleText *string `json:"handleText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Live badge background
+	LiveBg *string `json:"liveBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Live badge text
+	LiveText *string `json:"liveText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Device mockup frame
+	DeviceFrame *string `json:"deviceFrame,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Video play button size (unset = each player's own)
+	PlayButtonSize *string `json:"playButtonSize,omitempty"`
+	// Video play button shape
+	PlayButtonShape *string `json:"playButtonShape,omitempty"`
 	// Testimonial avatar
 	AvatarShape *string `json:"avatarShape,omitempty"`
-	// Icon size (px)
+	// Icon size (px, 12 to 48)
 	IconSize *int32 `json:"iconSize,omitempty"`
 	// Icon stroke
 	IconStroke *string `json:"iconStroke,omitempty"`
@@ -203,6 +219,38 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasArrowRadius
 // SetArrowRadius gets a reference to the given int32 and assigns it to the ArrowRadius field.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetArrowRadius(v int32) {
 	o.ArrowRadius = &v
+}
+
+// GetArrowSize returns the ArrowSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetArrowSize() int32 {
+	if o == nil || IsNil(o.ArrowSize) {
+		var ret int32
+		return ret
+	}
+	return *o.ArrowSize
+}
+
+// GetArrowSizeOk returns a tuple with the ArrowSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetArrowSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.ArrowSize) {
+		return nil, false
+	}
+	return o.ArrowSize, true
+}
+
+// HasArrowSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasArrowSize() bool {
+	if o != nil && !IsNil(o.ArrowSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetArrowSize gets a reference to the given int32 and assigns it to the ArrowSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetArrowSize(v int32) {
+	o.ArrowSize = &v
 }
 
 // GetDot returns the Dot field value if set, zero value otherwise.
@@ -557,6 +605,230 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetProgressRad
 	o.ProgressRadius = &v
 }
 
+// GetHandleBg returns the HandleBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetHandleBg() string {
+	if o == nil || IsNil(o.HandleBg) {
+		var ret string
+		return ret
+	}
+	return *o.HandleBg
+}
+
+// GetHandleBgOk returns a tuple with the HandleBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetHandleBgOk() (*string, bool) {
+	if o == nil || IsNil(o.HandleBg) {
+		return nil, false
+	}
+	return o.HandleBg, true
+}
+
+// HasHandleBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasHandleBg() bool {
+	if o != nil && !IsNil(o.HandleBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetHandleBg gets a reference to the given string and assigns it to the HandleBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetHandleBg(v string) {
+	o.HandleBg = &v
+}
+
+// GetHandleText returns the HandleText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetHandleText() string {
+	if o == nil || IsNil(o.HandleText) {
+		var ret string
+		return ret
+	}
+	return *o.HandleText
+}
+
+// GetHandleTextOk returns a tuple with the HandleText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetHandleTextOk() (*string, bool) {
+	if o == nil || IsNil(o.HandleText) {
+		return nil, false
+	}
+	return o.HandleText, true
+}
+
+// HasHandleText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasHandleText() bool {
+	if o != nil && !IsNil(o.HandleText) {
+		return true
+	}
+
+	return false
+}
+
+// SetHandleText gets a reference to the given string and assigns it to the HandleText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetHandleText(v string) {
+	o.HandleText = &v
+}
+
+// GetLiveBg returns the LiveBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetLiveBg() string {
+	if o == nil || IsNil(o.LiveBg) {
+		var ret string
+		return ret
+	}
+	return *o.LiveBg
+}
+
+// GetLiveBgOk returns a tuple with the LiveBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetLiveBgOk() (*string, bool) {
+	if o == nil || IsNil(o.LiveBg) {
+		return nil, false
+	}
+	return o.LiveBg, true
+}
+
+// HasLiveBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasLiveBg() bool {
+	if o != nil && !IsNil(o.LiveBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetLiveBg gets a reference to the given string and assigns it to the LiveBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetLiveBg(v string) {
+	o.LiveBg = &v
+}
+
+// GetLiveText returns the LiveText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetLiveText() string {
+	if o == nil || IsNil(o.LiveText) {
+		var ret string
+		return ret
+	}
+	return *o.LiveText
+}
+
+// GetLiveTextOk returns a tuple with the LiveText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetLiveTextOk() (*string, bool) {
+	if o == nil || IsNil(o.LiveText) {
+		return nil, false
+	}
+	return o.LiveText, true
+}
+
+// HasLiveText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasLiveText() bool {
+	if o != nil && !IsNil(o.LiveText) {
+		return true
+	}
+
+	return false
+}
+
+// SetLiveText gets a reference to the given string and assigns it to the LiveText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetLiveText(v string) {
+	o.LiveText = &v
+}
+
+// GetDeviceFrame returns the DeviceFrame field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetDeviceFrame() string {
+	if o == nil || IsNil(o.DeviceFrame) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceFrame
+}
+
+// GetDeviceFrameOk returns a tuple with the DeviceFrame field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetDeviceFrameOk() (*string, bool) {
+	if o == nil || IsNil(o.DeviceFrame) {
+		return nil, false
+	}
+	return o.DeviceFrame, true
+}
+
+// HasDeviceFrame returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasDeviceFrame() bool {
+	if o != nil && !IsNil(o.DeviceFrame) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceFrame gets a reference to the given string and assigns it to the DeviceFrame field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetDeviceFrame(v string) {
+	o.DeviceFrame = &v
+}
+
+// GetPlayButtonSize returns the PlayButtonSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetPlayButtonSize() string {
+	if o == nil || IsNil(o.PlayButtonSize) {
+		var ret string
+		return ret
+	}
+	return *o.PlayButtonSize
+}
+
+// GetPlayButtonSizeOk returns a tuple with the PlayButtonSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetPlayButtonSizeOk() (*string, bool) {
+	if o == nil || IsNil(o.PlayButtonSize) {
+		return nil, false
+	}
+	return o.PlayButtonSize, true
+}
+
+// HasPlayButtonSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasPlayButtonSize() bool {
+	if o != nil && !IsNil(o.PlayButtonSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlayButtonSize gets a reference to the given string and assigns it to the PlayButtonSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetPlayButtonSize(v string) {
+	o.PlayButtonSize = &v
+}
+
+// GetPlayButtonShape returns the PlayButtonShape field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetPlayButtonShape() string {
+	if o == nil || IsNil(o.PlayButtonShape) {
+		var ret string
+		return ret
+	}
+	return *o.PlayButtonShape
+}
+
+// GetPlayButtonShapeOk returns a tuple with the PlayButtonShape field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetPlayButtonShapeOk() (*string, bool) {
+	if o == nil || IsNil(o.PlayButtonShape) {
+		return nil, false
+	}
+	return o.PlayButtonShape, true
+}
+
+// HasPlayButtonShape returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) HasPlayButtonShape() bool {
+	if o != nil && !IsNil(o.PlayButtonShape) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlayButtonShape gets a reference to the given string and assigns it to the PlayButtonShape field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) SetPlayButtonShape(v string) {
+	o.PlayButtonShape = &v
+}
+
 // GetAvatarShape returns the AvatarShape field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) GetAvatarShape() string {
 	if o == nil || IsNil(o.AvatarShape) {
@@ -675,6 +947,9 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsWidgets) ToMap() (map[st
 	if !IsNil(o.ArrowRadius) {
 		toSerialize["arrowRadius"] = o.ArrowRadius
 	}
+	if !IsNil(o.ArrowSize) {
+		toSerialize["arrowSize"] = o.ArrowSize
+	}
 	if !IsNil(o.Dot) {
 		toSerialize["dot"] = o.Dot
 	}
@@ -707,6 +982,27 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsWidgets) ToMap() (map[st
 	}
 	if !IsNil(o.ProgressRadius) {
 		toSerialize["progressRadius"] = o.ProgressRadius
+	}
+	if !IsNil(o.HandleBg) {
+		toSerialize["handleBg"] = o.HandleBg
+	}
+	if !IsNil(o.HandleText) {
+		toSerialize["handleText"] = o.HandleText
+	}
+	if !IsNil(o.LiveBg) {
+		toSerialize["liveBg"] = o.LiveBg
+	}
+	if !IsNil(o.LiveText) {
+		toSerialize["liveText"] = o.LiveText
+	}
+	if !IsNil(o.DeviceFrame) {
+		toSerialize["deviceFrame"] = o.DeviceFrame
+	}
+	if !IsNil(o.PlayButtonSize) {
+		toSerialize["playButtonSize"] = o.PlayButtonSize
+	}
+	if !IsNil(o.PlayButtonShape) {
+		toSerialize["playButtonShape"] = o.PlayButtonShape
 	}
 	if !IsNil(o.AvatarShape) {
 		toSerialize["avatarShape"] = o.AvatarShape
@@ -743,6 +1039,7 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) UnmarshalJSON(
 		delete(additionalProperties, "arrowText")
 		delete(additionalProperties, "arrowBorder")
 		delete(additionalProperties, "arrowRadius")
+		delete(additionalProperties, "arrowSize")
 		delete(additionalProperties, "dot")
 		delete(additionalProperties, "dotActive")
 		delete(additionalProperties, "dotSize")
@@ -754,6 +1051,13 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsWidgets) UnmarshalJSON(
 		delete(additionalProperties, "progressFill")
 		delete(additionalProperties, "progressHeight")
 		delete(additionalProperties, "progressRadius")
+		delete(additionalProperties, "handleBg")
+		delete(additionalProperties, "handleText")
+		delete(additionalProperties, "liveBg")
+		delete(additionalProperties, "liveText")
+		delete(additionalProperties, "deviceFrame")
+		delete(additionalProperties, "playButtonSize")
+		delete(additionalProperties, "playButtonShape")
 		delete(additionalProperties, "avatarShape")
 		delete(additionalProperties, "iconSize")
 		delete(additionalProperties, "iconStroke")

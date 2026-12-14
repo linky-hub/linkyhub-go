@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **PixelId** | **string** |  | 
+**Extra** | Pointer to **map[string]string** | Provider fields (see pixels.list &#x60;fields&#x60;) and &#x60;category&#x60;: analytics | marketing. | [optional] 
 
 ## Methods
 
@@ -44,6 +45,31 @@ and a boolean to check if the value has been set.
 
 SetPixelId sets PixelId field to given value.
 
+
+### GetExtra
+
+`func (o *PixelsSetRequest) GetExtra() map[string]string`
+
+GetExtra returns the Extra field if non-nil, zero value otherwise.
+
+### GetExtraOk
+
+`func (o *PixelsSetRequest) GetExtraOk() (*map[string]string, bool)`
+
+GetExtraOk returns a tuple with the Extra field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExtra
+
+`func (o *PixelsSetRequest) SetExtra(v map[string]string)`
+
+SetExtra sets Extra field to given value.
+
+### HasExtra
+
+`func (o *PixelsSetRequest) HasExtra() bool`
+
+HasExtra returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

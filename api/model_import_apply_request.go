@@ -22,6 +22,11 @@ var _ MappedNullable = &ImportApplyRequest{}
 type ImportApplyRequest struct {
 	Links []ImportApplyRequestLinksInner `json:"links"`
 	ReplaceExisting bool `json:"replaceExisting"`
+	IncludeSocials *bool `json:"includeSocials,omitempty"`
+	Socials []ImportApplyRequestSocialsInner `json:"socials,omitempty"`
+	IncludeTheme *bool `json:"includeTheme,omitempty"`
+	Theme *ImportApplyRequestTheme `json:"theme,omitempty"`
+	HideImportedLinks *bool `json:"hideImportedLinks,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -94,6 +99,166 @@ func (o *ImportApplyRequest) SetReplaceExisting(v bool) {
 	o.ReplaceExisting = v
 }
 
+// GetIncludeSocials returns the IncludeSocials field value if set, zero value otherwise.
+func (o *ImportApplyRequest) GetIncludeSocials() bool {
+	if o == nil || IsNil(o.IncludeSocials) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeSocials
+}
+
+// GetIncludeSocialsOk returns a tuple with the IncludeSocials field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportApplyRequest) GetIncludeSocialsOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeSocials) {
+		return nil, false
+	}
+	return o.IncludeSocials, true
+}
+
+// HasIncludeSocials returns a boolean if a field has been set.
+func (o *ImportApplyRequest) HasIncludeSocials() bool {
+	if o != nil && !IsNil(o.IncludeSocials) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeSocials gets a reference to the given bool and assigns it to the IncludeSocials field.
+func (o *ImportApplyRequest) SetIncludeSocials(v bool) {
+	o.IncludeSocials = &v
+}
+
+// GetSocials returns the Socials field value if set, zero value otherwise.
+func (o *ImportApplyRequest) GetSocials() []ImportApplyRequestSocialsInner {
+	if o == nil || IsNil(o.Socials) {
+		var ret []ImportApplyRequestSocialsInner
+		return ret
+	}
+	return o.Socials
+}
+
+// GetSocialsOk returns a tuple with the Socials field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportApplyRequest) GetSocialsOk() ([]ImportApplyRequestSocialsInner, bool) {
+	if o == nil || IsNil(o.Socials) {
+		return nil, false
+	}
+	return o.Socials, true
+}
+
+// HasSocials returns a boolean if a field has been set.
+func (o *ImportApplyRequest) HasSocials() bool {
+	if o != nil && !IsNil(o.Socials) {
+		return true
+	}
+
+	return false
+}
+
+// SetSocials gets a reference to the given []ImportApplyRequestSocialsInner and assigns it to the Socials field.
+func (o *ImportApplyRequest) SetSocials(v []ImportApplyRequestSocialsInner) {
+	o.Socials = v
+}
+
+// GetIncludeTheme returns the IncludeTheme field value if set, zero value otherwise.
+func (o *ImportApplyRequest) GetIncludeTheme() bool {
+	if o == nil || IsNil(o.IncludeTheme) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeTheme
+}
+
+// GetIncludeThemeOk returns a tuple with the IncludeTheme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportApplyRequest) GetIncludeThemeOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeTheme) {
+		return nil, false
+	}
+	return o.IncludeTheme, true
+}
+
+// HasIncludeTheme returns a boolean if a field has been set.
+func (o *ImportApplyRequest) HasIncludeTheme() bool {
+	if o != nil && !IsNil(o.IncludeTheme) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeTheme gets a reference to the given bool and assigns it to the IncludeTheme field.
+func (o *ImportApplyRequest) SetIncludeTheme(v bool) {
+	o.IncludeTheme = &v
+}
+
+// GetTheme returns the Theme field value if set, zero value otherwise.
+func (o *ImportApplyRequest) GetTheme() ImportApplyRequestTheme {
+	if o == nil || IsNil(o.Theme) {
+		var ret ImportApplyRequestTheme
+		return ret
+	}
+	return *o.Theme
+}
+
+// GetThemeOk returns a tuple with the Theme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportApplyRequest) GetThemeOk() (*ImportApplyRequestTheme, bool) {
+	if o == nil || IsNil(o.Theme) {
+		return nil, false
+	}
+	return o.Theme, true
+}
+
+// HasTheme returns a boolean if a field has been set.
+func (o *ImportApplyRequest) HasTheme() bool {
+	if o != nil && !IsNil(o.Theme) {
+		return true
+	}
+
+	return false
+}
+
+// SetTheme gets a reference to the given ImportApplyRequestTheme and assigns it to the Theme field.
+func (o *ImportApplyRequest) SetTheme(v ImportApplyRequestTheme) {
+	o.Theme = &v
+}
+
+// GetHideImportedLinks returns the HideImportedLinks field value if set, zero value otherwise.
+func (o *ImportApplyRequest) GetHideImportedLinks() bool {
+	if o == nil || IsNil(o.HideImportedLinks) {
+		var ret bool
+		return ret
+	}
+	return *o.HideImportedLinks
+}
+
+// GetHideImportedLinksOk returns a tuple with the HideImportedLinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportApplyRequest) GetHideImportedLinksOk() (*bool, bool) {
+	if o == nil || IsNil(o.HideImportedLinks) {
+		return nil, false
+	}
+	return o.HideImportedLinks, true
+}
+
+// HasHideImportedLinks returns a boolean if a field has been set.
+func (o *ImportApplyRequest) HasHideImportedLinks() bool {
+	if o != nil && !IsNil(o.HideImportedLinks) {
+		return true
+	}
+
+	return false
+}
+
+// SetHideImportedLinks gets a reference to the given bool and assigns it to the HideImportedLinks field.
+func (o *ImportApplyRequest) SetHideImportedLinks(v bool) {
+	o.HideImportedLinks = &v
+}
+
 func (o ImportApplyRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,6 +271,21 @@ func (o ImportApplyRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["links"] = o.Links
 	toSerialize["replaceExisting"] = o.ReplaceExisting
+	if !IsNil(o.IncludeSocials) {
+		toSerialize["includeSocials"] = o.IncludeSocials
+	}
+	if !IsNil(o.Socials) {
+		toSerialize["socials"] = o.Socials
+	}
+	if !IsNil(o.IncludeTheme) {
+		toSerialize["includeTheme"] = o.IncludeTheme
+	}
+	if !IsNil(o.Theme) {
+		toSerialize["theme"] = o.Theme
+	}
+	if !IsNil(o.HideImportedLinks) {
+		toSerialize["hideImportedLinks"] = o.HideImportedLinks
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -152,6 +332,11 @@ func (o *ImportApplyRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "links")
 		delete(additionalProperties, "replaceExisting")
+		delete(additionalProperties, "includeSocials")
+		delete(additionalProperties, "socials")
+		delete(additionalProperties, "includeTheme")
+		delete(additionalProperties, "theme")
+		delete(additionalProperties, "hideImportedLinks")
 		o.AdditionalProperties = additionalProperties
 	}
 

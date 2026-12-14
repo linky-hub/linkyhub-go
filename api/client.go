@@ -72,6 +72,8 @@ type APIClient struct {
 
 	DealsAPI *DealsAPIService
 
+	DefaultAPI *DefaultAPIService
+
 	DiscountsAPI *DiscountsAPIService
 
 	DomainsAPI *DomainsAPIService
@@ -86,6 +88,8 @@ type APIClient struct {
 
 	HomeAPI *HomeAPIService
 
+	HooksAPI *HooksAPIService
+
 	ImportAPI *ImportAPIService
 
 	InstallationsAPI *InstallationsAPIService
@@ -97,6 +101,8 @@ type APIClient struct {
 	InvoicesAPI *InvoicesAPIService
 
 	LessonsAPI *LessonsAPIService
+
+	LicensesAPI *LicensesAPIService
 
 	LinksAPI *LinksAPIService
 
@@ -127,6 +133,8 @@ type APIClient struct {
 	ReferralsAPI *ReferralsAPIService
 
 	RegistrationsAPI *RegistrationsAPIService
+
+	ReviewsAPI *ReviewsAPIService
 
 	RevisionsAPI *RevisionsAPIService
 
@@ -180,6 +188,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.BroadcastsAPI = (*BroadcastsAPIService)(&c.common)
 	c.BumpsAPI = (*BumpsAPIService)(&c.common)
 	c.DealsAPI = (*DealsAPIService)(&c.common)
+	c.DefaultAPI = (*DefaultAPIService)(&c.common)
 	c.DiscountsAPI = (*DiscountsAPIService)(&c.common)
 	c.DomainsAPI = (*DomainsAPIService)(&c.common)
 	c.DraftsAPI = (*DraftsAPIService)(&c.common)
@@ -187,12 +196,14 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ExperimentsAPI = (*ExperimentsAPIService)(&c.common)
 	c.FormsAPI = (*FormsAPIService)(&c.common)
 	c.HomeAPI = (*HomeAPIService)(&c.common)
+	c.HooksAPI = (*HooksAPIService)(&c.common)
 	c.ImportAPI = (*ImportAPIService)(&c.common)
 	c.InstallationsAPI = (*InstallationsAPIService)(&c.common)
 	c.IntegrationsAPI = (*IntegrationsAPIService)(&c.common)
 	c.InventoryAPI = (*InventoryAPIService)(&c.common)
 	c.InvoicesAPI = (*InvoicesAPIService)(&c.common)
 	c.LessonsAPI = (*LessonsAPIService)(&c.common)
+	c.LicensesAPI = (*LicensesAPIService)(&c.common)
 	c.LinksAPI = (*LinksAPIService)(&c.common)
 	c.MailAPI = (*MailAPIService)(&c.common)
 	c.MediaAPI = (*MediaAPIService)(&c.common)
@@ -208,6 +219,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.QrAPI = (*QrAPIService)(&c.common)
 	c.ReferralsAPI = (*ReferralsAPIService)(&c.common)
 	c.RegistrationsAPI = (*RegistrationsAPIService)(&c.common)
+	c.ReviewsAPI = (*ReviewsAPIService)(&c.common)
 	c.RevisionsAPI = (*RevisionsAPIService)(&c.common)
 	c.ShopifyAPI = (*ShopifyAPIService)(&c.common)
 	c.SiteAPI = (*SiteAPIService)(&c.common)

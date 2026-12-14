@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **SponsoredDomains** | Pointer to **[]string** |  | [optional] 
 **FollowDomains** | Pointer to **[]string** |  | [optional] 
 **NofollowDomains** | Pointer to **[]string** |  | [optional] 
+**DefaultGate** | Pointer to **string** | Mark every link on the page as sensitive or age-restricted (links can override). | [optional] 
+**AttributionDays** | Pointer to **int32** | Credit a sale to the last link clicked within this many days (0 &#x3D; off). | [optional] 
 
 ## Methods
 
@@ -283,6 +285,56 @@ SetNofollowDomains sets NofollowDomains field to given value.
 `func (o *PagesUpdateRequestLinkSettings) HasNofollowDomains() bool`
 
 HasNofollowDomains returns a boolean if a field has been set.
+
+### GetDefaultGate
+
+`func (o *PagesUpdateRequestLinkSettings) GetDefaultGate() string`
+
+GetDefaultGate returns the DefaultGate field if non-nil, zero value otherwise.
+
+### GetDefaultGateOk
+
+`func (o *PagesUpdateRequestLinkSettings) GetDefaultGateOk() (*string, bool)`
+
+GetDefaultGateOk returns a tuple with the DefaultGate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefaultGate
+
+`func (o *PagesUpdateRequestLinkSettings) SetDefaultGate(v string)`
+
+SetDefaultGate sets DefaultGate field to given value.
+
+### HasDefaultGate
+
+`func (o *PagesUpdateRequestLinkSettings) HasDefaultGate() bool`
+
+HasDefaultGate returns a boolean if a field has been set.
+
+### GetAttributionDays
+
+`func (o *PagesUpdateRequestLinkSettings) GetAttributionDays() int32`
+
+GetAttributionDays returns the AttributionDays field if non-nil, zero value otherwise.
+
+### GetAttributionDaysOk
+
+`func (o *PagesUpdateRequestLinkSettings) GetAttributionDaysOk() (*int32, bool)`
+
+GetAttributionDaysOk returns a tuple with the AttributionDays field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAttributionDays
+
+`func (o *PagesUpdateRequestLinkSettings) SetAttributionDays(v int32)`
+
+SetAttributionDays sets AttributionDays field to given value.
+
+### HasAttributionDays
+
+`func (o *PagesUpdateRequestLinkSettings) HasAttributionDays() bool`
+
+HasAttributionDays returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

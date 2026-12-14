@@ -7,10 +7,11 @@ Name | Type | Description | Notes
 **PrimaryBg** | Pointer to **string** | Primary background | [optional] 
 **PrimaryText** | Pointer to **string** | Primary text | [optional] 
 **PrimaryBorder** | Pointer to **string** | Primary border | [optional] 
-**BorderWidth** | Pointer to **int32** | Border width (px) | [optional] 
-**Radius** | Pointer to **int32** | Radius (px) | [optional] 
-**PaddingY** | Pointer to **int32** | Padding (vertical) (px) | [optional] 
-**PaddingX** | Pointer to **int32** | Padding (horizontal) (px) | [optional] 
+**BorderWidth** | Pointer to **int32** | Border width (px, 0 to 6) | [optional] 
+**Radius** | Pointer to **int32** | Radius (px, 0 to 40) | [optional] 
+**PaddingY** | Pointer to **int32** | Padding (vertical) (px, 0 to 32) | [optional] 
+**PaddingX** | Pointer to **int32** | Padding (horizontal) (px, 0 to 48) | [optional] 
+**LinkPadding** | Pointer to **string** | Link blocks use this padding | [optional] 
 **Shadow** | Pointer to **string** | Shadow | [optional] 
 **Weight** | Pointer to **string** | Weight | [optional] 
 **TextCase** | Pointer to **string** | Text case | [optional] 
@@ -18,6 +19,21 @@ Name | Type | Description | Notes
 **SecondaryText** | Pointer to **string** | Secondary text | [optional] 
 **SecondaryBorder** | Pointer to **string** | Secondary border | [optional] 
 **GhostText** | Pointer to **string** | Ghost text | [optional] 
+**AutoText** | Pointer to **string** | Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text) | [optional] 
+**Hover** | Pointer to **string** | Hover | [optional] 
+**HoverAmount** | Pointer to **int32** | Hover amount (%, 0 to 30) | [optional] 
+**HoverBg** | Pointer to **string** | Primary background on hover | [optional] 
+**HoverText** | Pointer to **string** | Primary text on hover | [optional] 
+**LinkHover** | Pointer to **string** | Link blocks use this hover/press too | [optional] 
+**FeedbackStyle** | Pointer to **string** | Link \&quot;Copied\&quot; feedback | [optional] 
+**PressScale** | Pointer to **int32** | Size while pressed (%, 90 to 100) | [optional] 
+**TransitionMs** | Pointer to **int32** | Hover/press transition (ms, 0 to 600) | [optional] 
+**TransitionEase** | Pointer to **string** | Hover/press easing | [optional] 
+**LoadingStyle** | Pointer to **string** | While submitting | [optional] 
+**FontSize** | Pointer to **int32** | Text size (px, 11 to 22) | [optional] 
+**Gap** | Pointer to **int32** | Gap between icon and text (px, 0 to 24) | [optional] 
+**SecondaryBorderWidth** | Pointer to **int32** | Secondary border width (px, 0 to 6) | [optional] 
+**GhostHoverTint** | Pointer to **int32** | Ghost hover tint (%, 0 to 30) | [optional] 
 
 ## Methods
 
@@ -213,6 +229,31 @@ SetPaddingX sets PaddingX field to given value.
 
 HasPaddingX returns a boolean if a field has been set.
 
+### GetLinkPadding
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkPadding() string`
+
+GetLinkPadding returns the LinkPadding field if non-nil, zero value otherwise.
+
+### GetLinkPaddingOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkPaddingOk() (*string, bool)`
+
+GetLinkPaddingOk returns a tuple with the LinkPadding field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinkPadding
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetLinkPadding(v string)`
+
+SetLinkPadding sets LinkPadding field to given value.
+
+### HasLinkPadding
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasLinkPadding() bool`
+
+HasLinkPadding returns a boolean if a field has been set.
+
 ### GetShadow
 
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetShadow() string`
@@ -387,6 +428,381 @@ SetGhostText sets GhostText field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasGhostText() bool`
 
 HasGhostText returns a boolean if a field has been set.
+
+### GetAutoText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetAutoText() string`
+
+GetAutoText returns the AutoText field if non-nil, zero value otherwise.
+
+### GetAutoTextOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetAutoTextOk() (*string, bool)`
+
+GetAutoTextOk returns a tuple with the AutoText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetAutoText(v string)`
+
+SetAutoText sets AutoText field to given value.
+
+### HasAutoText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasAutoText() bool`
+
+HasAutoText returns a boolean if a field has been set.
+
+### GetHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHover() string`
+
+GetHover returns the Hover field if non-nil, zero value otherwise.
+
+### GetHoverOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverOk() (*string, bool)`
+
+GetHoverOk returns a tuple with the Hover field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHover(v string)`
+
+SetHover sets Hover field to given value.
+
+### HasHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHover() bool`
+
+HasHover returns a boolean if a field has been set.
+
+### GetHoverAmount
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverAmount() int32`
+
+GetHoverAmount returns the HoverAmount field if non-nil, zero value otherwise.
+
+### GetHoverAmountOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverAmountOk() (*int32, bool)`
+
+GetHoverAmountOk returns a tuple with the HoverAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHoverAmount
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHoverAmount(v int32)`
+
+SetHoverAmount sets HoverAmount field to given value.
+
+### HasHoverAmount
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHoverAmount() bool`
+
+HasHoverAmount returns a boolean if a field has been set.
+
+### GetHoverBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverBg() string`
+
+GetHoverBg returns the HoverBg field if non-nil, zero value otherwise.
+
+### GetHoverBgOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverBgOk() (*string, bool)`
+
+GetHoverBgOk returns a tuple with the HoverBg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHoverBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHoverBg(v string)`
+
+SetHoverBg sets HoverBg field to given value.
+
+### HasHoverBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHoverBg() bool`
+
+HasHoverBg returns a boolean if a field has been set.
+
+### GetHoverText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverText() string`
+
+GetHoverText returns the HoverText field if non-nil, zero value otherwise.
+
+### GetHoverTextOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverTextOk() (*string, bool)`
+
+GetHoverTextOk returns a tuple with the HoverText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHoverText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHoverText(v string)`
+
+SetHoverText sets HoverText field to given value.
+
+### HasHoverText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHoverText() bool`
+
+HasHoverText returns a boolean if a field has been set.
+
+### GetLinkHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkHover() string`
+
+GetLinkHover returns the LinkHover field if non-nil, zero value otherwise.
+
+### GetLinkHoverOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkHoverOk() (*string, bool)`
+
+GetLinkHoverOk returns a tuple with the LinkHover field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinkHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetLinkHover(v string)`
+
+SetLinkHover sets LinkHover field to given value.
+
+### HasLinkHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasLinkHover() bool`
+
+HasLinkHover returns a boolean if a field has been set.
+
+### GetFeedbackStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFeedbackStyle() string`
+
+GetFeedbackStyle returns the FeedbackStyle field if non-nil, zero value otherwise.
+
+### GetFeedbackStyleOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFeedbackStyleOk() (*string, bool)`
+
+GetFeedbackStyleOk returns a tuple with the FeedbackStyle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFeedbackStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetFeedbackStyle(v string)`
+
+SetFeedbackStyle sets FeedbackStyle field to given value.
+
+### HasFeedbackStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasFeedbackStyle() bool`
+
+HasFeedbackStyle returns a boolean if a field has been set.
+
+### GetPressScale
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetPressScale() int32`
+
+GetPressScale returns the PressScale field if non-nil, zero value otherwise.
+
+### GetPressScaleOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetPressScaleOk() (*int32, bool)`
+
+GetPressScaleOk returns a tuple with the PressScale field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPressScale
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetPressScale(v int32)`
+
+SetPressScale sets PressScale field to given value.
+
+### HasPressScale
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasPressScale() bool`
+
+HasPressScale returns a boolean if a field has been set.
+
+### GetTransitionMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionMs() int32`
+
+GetTransitionMs returns the TransitionMs field if non-nil, zero value otherwise.
+
+### GetTransitionMsOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionMsOk() (*int32, bool)`
+
+GetTransitionMsOk returns a tuple with the TransitionMs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTransitionMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetTransitionMs(v int32)`
+
+SetTransitionMs sets TransitionMs field to given value.
+
+### HasTransitionMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasTransitionMs() bool`
+
+HasTransitionMs returns a boolean if a field has been set.
+
+### GetTransitionEase
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionEase() string`
+
+GetTransitionEase returns the TransitionEase field if non-nil, zero value otherwise.
+
+### GetTransitionEaseOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionEaseOk() (*string, bool)`
+
+GetTransitionEaseOk returns a tuple with the TransitionEase field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTransitionEase
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetTransitionEase(v string)`
+
+SetTransitionEase sets TransitionEase field to given value.
+
+### HasTransitionEase
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasTransitionEase() bool`
+
+HasTransitionEase returns a boolean if a field has been set.
+
+### GetLoadingStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLoadingStyle() string`
+
+GetLoadingStyle returns the LoadingStyle field if non-nil, zero value otherwise.
+
+### GetLoadingStyleOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLoadingStyleOk() (*string, bool)`
+
+GetLoadingStyleOk returns a tuple with the LoadingStyle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLoadingStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetLoadingStyle(v string)`
+
+SetLoadingStyle sets LoadingStyle field to given value.
+
+### HasLoadingStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasLoadingStyle() bool`
+
+HasLoadingStyle returns a boolean if a field has been set.
+
+### GetFontSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFontSize() int32`
+
+GetFontSize returns the FontSize field if non-nil, zero value otherwise.
+
+### GetFontSizeOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFontSizeOk() (*int32, bool)`
+
+GetFontSizeOk returns a tuple with the FontSize field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFontSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetFontSize(v int32)`
+
+SetFontSize sets FontSize field to given value.
+
+### HasFontSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasFontSize() bool`
+
+HasFontSize returns a boolean if a field has been set.
+
+### GetGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGap() int32`
+
+GetGap returns the Gap field if non-nil, zero value otherwise.
+
+### GetGapOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGapOk() (*int32, bool)`
+
+GetGapOk returns a tuple with the Gap field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetGap(v int32)`
+
+SetGap sets Gap field to given value.
+
+### HasGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasGap() bool`
+
+HasGap returns a boolean if a field has been set.
+
+### GetSecondaryBorderWidth
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetSecondaryBorderWidth() int32`
+
+GetSecondaryBorderWidth returns the SecondaryBorderWidth field if non-nil, zero value otherwise.
+
+### GetSecondaryBorderWidthOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetSecondaryBorderWidthOk() (*int32, bool)`
+
+GetSecondaryBorderWidthOk returns a tuple with the SecondaryBorderWidth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecondaryBorderWidth
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetSecondaryBorderWidth(v int32)`
+
+SetSecondaryBorderWidth sets SecondaryBorderWidth field to given value.
+
+### HasSecondaryBorderWidth
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasSecondaryBorderWidth() bool`
+
+HasSecondaryBorderWidth returns a boolean if a field has been set.
+
+### GetGhostHoverTint
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGhostHoverTint() int32`
+
+GetGhostHoverTint returns the GhostHoverTint field if non-nil, zero value otherwise.
+
+### GetGhostHoverTintOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGhostHoverTintOk() (*int32, bool)`
+
+GetGhostHoverTintOk returns a tuple with the GhostHoverTint field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGhostHoverTint
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetGhostHoverTint(v int32)`
+
+SetGhostHoverTint sets GhostHoverTint field to given value.
+
+### HasGhostHoverTint
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasGhostHoverTint() bool`
+
+HasGhostHoverTint returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

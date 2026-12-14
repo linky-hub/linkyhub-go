@@ -19,24 +19,44 @@ var _ MappedNullable = &PagesPlanRequestBlocksInnerStyle{}
 
 // PagesPlanRequestBlocksInnerStyle Look overrides; omitted keeps the existing style. null on a field clears it.
 type PagesPlanRequestBlocksInnerStyle struct {
-	TextColor *string `json:"textColor,omitempty"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	TextColor NullableString `json:"textColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Fills the block wrapper.
-	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	BackgroundColor *string `json:"backgroundColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Overrides the theme button colour inside this block.
-	ButtonColor *string `json:"buttonColor,omitempty"`
-	AccentColor *string `json:"accentColor,omitempty"`
-	BorderColor *string `json:"borderColor,omitempty"`
-	// Corner radius in px, for the wrapper and the buttons in it.
+	ButtonColor *string `json:"buttonColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	AccentColor NullableString `json:"accentColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	BorderColor NullableString `json:"borderColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
 	Radius *int32 `json:"radius,omitempty"`
 	// Inner padding in px.
 	Padding *int32 `json:"padding,omitempty"`
-	FontFamily *string `json:"fontFamily,omitempty"`
+	// Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+	SpaceAbove *int32 `json:"spaceAbove,omitempty"`
+	// Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+	SpaceBelow *int32 `json:"spaceBelow,omitempty"`
+	FontFamily *BlocksCreateRequestStyleFontFamily `json:"fontFamily,omitempty"`
 	// Content alignment; overrides the theme default (components.spacing.align).
 	Align *string `json:"align,omitempty"`
+	Look *BlocksCreateRequestStyleLook `json:"look,omitempty"`
+	MediaLoad *BlocksCreateRequestStyleMediaLoad `json:"mediaLoad,omitempty"`
+	Surface *BlocksUpdateRequestStyleSurface `json:"surface,omitempty"`
 	Animation *string `json:"animation,omitempty"`
+	AnimationOptions *BlocksCreateRequestStyleAnimationOptions `json:"animationOptions,omitempty"`
+	// How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+	Reveal *string `json:"reveal,omitempty"`
+	// Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together.
+	ItemStagger *int32 `json:"itemStagger,omitempty"`
+	Effects *BlocksCreateRequestStyleEffects `json:"effects,omitempty"`
+	// Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above.
+	ItemEffects []BlocksCreateRequestStyleItemEffectsInner `json:"itemEffects,omitempty"`
 	// Show the block only on this device (CSS, breakpoint 768px). Absent = both.
 	Device *string `json:"device,omitempty"`
 	Responsive *BlocksCreateRequestStyleResponsive `json:"responsive,omitempty"`
+	ResponsiveStyle *BlocksCreateRequestStyleResponsiveStyle `json:"responsiveStyle,omitempty"`
+	Order *BlocksCreateRequestStyleOrder `json:"order,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -59,36 +79,46 @@ func NewPagesPlanRequestBlocksInnerStyleWithDefaults() *PagesPlanRequestBlocksIn
 	return &this
 }
 
-// GetTextColor returns the TextColor field value if set, zero value otherwise.
+// GetTextColor returns the TextColor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PagesPlanRequestBlocksInnerStyle) GetTextColor() string {
-	if o == nil || IsNil(o.TextColor) {
+	if o == nil || IsNil(o.TextColor.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TextColor
+	return *o.TextColor.Get()
 }
 
 // GetTextColorOk returns a tuple with the TextColor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesPlanRequestBlocksInnerStyle) GetTextColorOk() (*string, bool) {
-	if o == nil || IsNil(o.TextColor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TextColor, true
+	return o.TextColor.Get(), o.TextColor.IsSet()
 }
 
 // HasTextColor returns a boolean if a field has been set.
 func (o *PagesPlanRequestBlocksInnerStyle) HasTextColor() bool {
-	if o != nil && !IsNil(o.TextColor) {
+	if o != nil && o.TextColor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTextColor gets a reference to the given string and assigns it to the TextColor field.
+// SetTextColor gets a reference to the given NullableString and assigns it to the TextColor field.
 func (o *PagesPlanRequestBlocksInnerStyle) SetTextColor(v string) {
-	o.TextColor = &v
+	o.TextColor.Set(&v)
+}
+// SetTextColorNil sets the value for TextColor to be an explicit nil
+func (o *PagesPlanRequestBlocksInnerStyle) SetTextColorNil() {
+	o.TextColor.Set(nil)
+}
+
+// UnsetTextColor ensures that no value is present for TextColor, not even an explicit nil
+func (o *PagesPlanRequestBlocksInnerStyle) UnsetTextColor() {
+	o.TextColor.Unset()
 }
 
 // GetBackgroundColor returns the BackgroundColor field value if set, zero value otherwise.
@@ -155,68 +185,88 @@ func (o *PagesPlanRequestBlocksInnerStyle) SetButtonColor(v string) {
 	o.ButtonColor = &v
 }
 
-// GetAccentColor returns the AccentColor field value if set, zero value otherwise.
+// GetAccentColor returns the AccentColor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PagesPlanRequestBlocksInnerStyle) GetAccentColor() string {
-	if o == nil || IsNil(o.AccentColor) {
+	if o == nil || IsNil(o.AccentColor.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.AccentColor
+	return *o.AccentColor.Get()
 }
 
 // GetAccentColorOk returns a tuple with the AccentColor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesPlanRequestBlocksInnerStyle) GetAccentColorOk() (*string, bool) {
-	if o == nil || IsNil(o.AccentColor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AccentColor, true
+	return o.AccentColor.Get(), o.AccentColor.IsSet()
 }
 
 // HasAccentColor returns a boolean if a field has been set.
 func (o *PagesPlanRequestBlocksInnerStyle) HasAccentColor() bool {
-	if o != nil && !IsNil(o.AccentColor) {
+	if o != nil && o.AccentColor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAccentColor gets a reference to the given string and assigns it to the AccentColor field.
+// SetAccentColor gets a reference to the given NullableString and assigns it to the AccentColor field.
 func (o *PagesPlanRequestBlocksInnerStyle) SetAccentColor(v string) {
-	o.AccentColor = &v
+	o.AccentColor.Set(&v)
+}
+// SetAccentColorNil sets the value for AccentColor to be an explicit nil
+func (o *PagesPlanRequestBlocksInnerStyle) SetAccentColorNil() {
+	o.AccentColor.Set(nil)
 }
 
-// GetBorderColor returns the BorderColor field value if set, zero value otherwise.
+// UnsetAccentColor ensures that no value is present for AccentColor, not even an explicit nil
+func (o *PagesPlanRequestBlocksInnerStyle) UnsetAccentColor() {
+	o.AccentColor.Unset()
+}
+
+// GetBorderColor returns the BorderColor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PagesPlanRequestBlocksInnerStyle) GetBorderColor() string {
-	if o == nil || IsNil(o.BorderColor) {
+	if o == nil || IsNil(o.BorderColor.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.BorderColor
+	return *o.BorderColor.Get()
 }
 
 // GetBorderColorOk returns a tuple with the BorderColor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesPlanRequestBlocksInnerStyle) GetBorderColorOk() (*string, bool) {
-	if o == nil || IsNil(o.BorderColor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.BorderColor, true
+	return o.BorderColor.Get(), o.BorderColor.IsSet()
 }
 
 // HasBorderColor returns a boolean if a field has been set.
 func (o *PagesPlanRequestBlocksInnerStyle) HasBorderColor() bool {
-	if o != nil && !IsNil(o.BorderColor) {
+	if o != nil && o.BorderColor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetBorderColor gets a reference to the given string and assigns it to the BorderColor field.
+// SetBorderColor gets a reference to the given NullableString and assigns it to the BorderColor field.
 func (o *PagesPlanRequestBlocksInnerStyle) SetBorderColor(v string) {
-	o.BorderColor = &v
+	o.BorderColor.Set(&v)
+}
+// SetBorderColorNil sets the value for BorderColor to be an explicit nil
+func (o *PagesPlanRequestBlocksInnerStyle) SetBorderColorNil() {
+	o.BorderColor.Set(nil)
+}
+
+// UnsetBorderColor ensures that no value is present for BorderColor, not even an explicit nil
+func (o *PagesPlanRequestBlocksInnerStyle) UnsetBorderColor() {
+	o.BorderColor.Unset()
 }
 
 // GetRadius returns the Radius field value if set, zero value otherwise.
@@ -283,10 +333,74 @@ func (o *PagesPlanRequestBlocksInnerStyle) SetPadding(v int32) {
 	o.Padding = &v
 }
 
+// GetSpaceAbove returns the SpaceAbove field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetSpaceAbove() int32 {
+	if o == nil || IsNil(o.SpaceAbove) {
+		var ret int32
+		return ret
+	}
+	return *o.SpaceAbove
+}
+
+// GetSpaceAboveOk returns a tuple with the SpaceAbove field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetSpaceAboveOk() (*int32, bool) {
+	if o == nil || IsNil(o.SpaceAbove) {
+		return nil, false
+	}
+	return o.SpaceAbove, true
+}
+
+// HasSpaceAbove returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasSpaceAbove() bool {
+	if o != nil && !IsNil(o.SpaceAbove) {
+		return true
+	}
+
+	return false
+}
+
+// SetSpaceAbove gets a reference to the given int32 and assigns it to the SpaceAbove field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetSpaceAbove(v int32) {
+	o.SpaceAbove = &v
+}
+
+// GetSpaceBelow returns the SpaceBelow field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetSpaceBelow() int32 {
+	if o == nil || IsNil(o.SpaceBelow) {
+		var ret int32
+		return ret
+	}
+	return *o.SpaceBelow
+}
+
+// GetSpaceBelowOk returns a tuple with the SpaceBelow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetSpaceBelowOk() (*int32, bool) {
+	if o == nil || IsNil(o.SpaceBelow) {
+		return nil, false
+	}
+	return o.SpaceBelow, true
+}
+
+// HasSpaceBelow returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasSpaceBelow() bool {
+	if o != nil && !IsNil(o.SpaceBelow) {
+		return true
+	}
+
+	return false
+}
+
+// SetSpaceBelow gets a reference to the given int32 and assigns it to the SpaceBelow field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetSpaceBelow(v int32) {
+	o.SpaceBelow = &v
+}
+
 // GetFontFamily returns the FontFamily field value if set, zero value otherwise.
-func (o *PagesPlanRequestBlocksInnerStyle) GetFontFamily() string {
+func (o *PagesPlanRequestBlocksInnerStyle) GetFontFamily() BlocksCreateRequestStyleFontFamily {
 	if o == nil || IsNil(o.FontFamily) {
-		var ret string
+		var ret BlocksCreateRequestStyleFontFamily
 		return ret
 	}
 	return *o.FontFamily
@@ -294,7 +408,7 @@ func (o *PagesPlanRequestBlocksInnerStyle) GetFontFamily() string {
 
 // GetFontFamilyOk returns a tuple with the FontFamily field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PagesPlanRequestBlocksInnerStyle) GetFontFamilyOk() (*string, bool) {
+func (o *PagesPlanRequestBlocksInnerStyle) GetFontFamilyOk() (*BlocksCreateRequestStyleFontFamily, bool) {
 	if o == nil || IsNil(o.FontFamily) {
 		return nil, false
 	}
@@ -310,8 +424,8 @@ func (o *PagesPlanRequestBlocksInnerStyle) HasFontFamily() bool {
 	return false
 }
 
-// SetFontFamily gets a reference to the given string and assigns it to the FontFamily field.
-func (o *PagesPlanRequestBlocksInnerStyle) SetFontFamily(v string) {
+// SetFontFamily gets a reference to the given BlocksCreateRequestStyleFontFamily and assigns it to the FontFamily field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetFontFamily(v BlocksCreateRequestStyleFontFamily) {
 	o.FontFamily = &v
 }
 
@@ -347,6 +461,102 @@ func (o *PagesPlanRequestBlocksInnerStyle) SetAlign(v string) {
 	o.Align = &v
 }
 
+// GetLook returns the Look field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetLook() BlocksCreateRequestStyleLook {
+	if o == nil || IsNil(o.Look) {
+		var ret BlocksCreateRequestStyleLook
+		return ret
+	}
+	return *o.Look
+}
+
+// GetLookOk returns a tuple with the Look field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetLookOk() (*BlocksCreateRequestStyleLook, bool) {
+	if o == nil || IsNil(o.Look) {
+		return nil, false
+	}
+	return o.Look, true
+}
+
+// HasLook returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasLook() bool {
+	if o != nil && !IsNil(o.Look) {
+		return true
+	}
+
+	return false
+}
+
+// SetLook gets a reference to the given BlocksCreateRequestStyleLook and assigns it to the Look field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetLook(v BlocksCreateRequestStyleLook) {
+	o.Look = &v
+}
+
+// GetMediaLoad returns the MediaLoad field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetMediaLoad() BlocksCreateRequestStyleMediaLoad {
+	if o == nil || IsNil(o.MediaLoad) {
+		var ret BlocksCreateRequestStyleMediaLoad
+		return ret
+	}
+	return *o.MediaLoad
+}
+
+// GetMediaLoadOk returns a tuple with the MediaLoad field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetMediaLoadOk() (*BlocksCreateRequestStyleMediaLoad, bool) {
+	if o == nil || IsNil(o.MediaLoad) {
+		return nil, false
+	}
+	return o.MediaLoad, true
+}
+
+// HasMediaLoad returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasMediaLoad() bool {
+	if o != nil && !IsNil(o.MediaLoad) {
+		return true
+	}
+
+	return false
+}
+
+// SetMediaLoad gets a reference to the given BlocksCreateRequestStyleMediaLoad and assigns it to the MediaLoad field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetMediaLoad(v BlocksCreateRequestStyleMediaLoad) {
+	o.MediaLoad = &v
+}
+
+// GetSurface returns the Surface field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetSurface() BlocksUpdateRequestStyleSurface {
+	if o == nil || IsNil(o.Surface) {
+		var ret BlocksUpdateRequestStyleSurface
+		return ret
+	}
+	return *o.Surface
+}
+
+// GetSurfaceOk returns a tuple with the Surface field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetSurfaceOk() (*BlocksUpdateRequestStyleSurface, bool) {
+	if o == nil || IsNil(o.Surface) {
+		return nil, false
+	}
+	return o.Surface, true
+}
+
+// HasSurface returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasSurface() bool {
+	if o != nil && !IsNil(o.Surface) {
+		return true
+	}
+
+	return false
+}
+
+// SetSurface gets a reference to the given BlocksUpdateRequestStyleSurface and assigns it to the Surface field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetSurface(v BlocksUpdateRequestStyleSurface) {
+	o.Surface = &v
+}
+
 // GetAnimation returns the Animation field value if set, zero value otherwise.
 func (o *PagesPlanRequestBlocksInnerStyle) GetAnimation() string {
 	if o == nil || IsNil(o.Animation) {
@@ -377,6 +587,166 @@ func (o *PagesPlanRequestBlocksInnerStyle) HasAnimation() bool {
 // SetAnimation gets a reference to the given string and assigns it to the Animation field.
 func (o *PagesPlanRequestBlocksInnerStyle) SetAnimation(v string) {
 	o.Animation = &v
+}
+
+// GetAnimationOptions returns the AnimationOptions field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetAnimationOptions() BlocksCreateRequestStyleAnimationOptions {
+	if o == nil || IsNil(o.AnimationOptions) {
+		var ret BlocksCreateRequestStyleAnimationOptions
+		return ret
+	}
+	return *o.AnimationOptions
+}
+
+// GetAnimationOptionsOk returns a tuple with the AnimationOptions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetAnimationOptionsOk() (*BlocksCreateRequestStyleAnimationOptions, bool) {
+	if o == nil || IsNil(o.AnimationOptions) {
+		return nil, false
+	}
+	return o.AnimationOptions, true
+}
+
+// HasAnimationOptions returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasAnimationOptions() bool {
+	if o != nil && !IsNil(o.AnimationOptions) {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimationOptions gets a reference to the given BlocksCreateRequestStyleAnimationOptions and assigns it to the AnimationOptions field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetAnimationOptions(v BlocksCreateRequestStyleAnimationOptions) {
+	o.AnimationOptions = &v
+}
+
+// GetReveal returns the Reveal field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetReveal() string {
+	if o == nil || IsNil(o.Reveal) {
+		var ret string
+		return ret
+	}
+	return *o.Reveal
+}
+
+// GetRevealOk returns a tuple with the Reveal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetRevealOk() (*string, bool) {
+	if o == nil || IsNil(o.Reveal) {
+		return nil, false
+	}
+	return o.Reveal, true
+}
+
+// HasReveal returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasReveal() bool {
+	if o != nil && !IsNil(o.Reveal) {
+		return true
+	}
+
+	return false
+}
+
+// SetReveal gets a reference to the given string and assigns it to the Reveal field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetReveal(v string) {
+	o.Reveal = &v
+}
+
+// GetItemStagger returns the ItemStagger field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetItemStagger() int32 {
+	if o == nil || IsNil(o.ItemStagger) {
+		var ret int32
+		return ret
+	}
+	return *o.ItemStagger
+}
+
+// GetItemStaggerOk returns a tuple with the ItemStagger field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetItemStaggerOk() (*int32, bool) {
+	if o == nil || IsNil(o.ItemStagger) {
+		return nil, false
+	}
+	return o.ItemStagger, true
+}
+
+// HasItemStagger returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasItemStagger() bool {
+	if o != nil && !IsNil(o.ItemStagger) {
+		return true
+	}
+
+	return false
+}
+
+// SetItemStagger gets a reference to the given int32 and assigns it to the ItemStagger field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetItemStagger(v int32) {
+	o.ItemStagger = &v
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetEffects() BlocksCreateRequestStyleEffects {
+	if o == nil || IsNil(o.Effects) {
+		var ret BlocksCreateRequestStyleEffects
+		return ret
+	}
+	return *o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetEffectsOk() (*BlocksCreateRequestStyleEffects, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given BlocksCreateRequestStyleEffects and assigns it to the Effects field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetEffects(v BlocksCreateRequestStyleEffects) {
+	o.Effects = &v
+}
+
+// GetItemEffects returns the ItemEffects field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetItemEffects() []BlocksCreateRequestStyleItemEffectsInner {
+	if o == nil || IsNil(o.ItemEffects) {
+		var ret []BlocksCreateRequestStyleItemEffectsInner
+		return ret
+	}
+	return o.ItemEffects
+}
+
+// GetItemEffectsOk returns a tuple with the ItemEffects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetItemEffectsOk() ([]BlocksCreateRequestStyleItemEffectsInner, bool) {
+	if o == nil || IsNil(o.ItemEffects) {
+		return nil, false
+	}
+	return o.ItemEffects, true
+}
+
+// HasItemEffects returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasItemEffects() bool {
+	if o != nil && !IsNil(o.ItemEffects) {
+		return true
+	}
+
+	return false
+}
+
+// SetItemEffects gets a reference to the given []BlocksCreateRequestStyleItemEffectsInner and assigns it to the ItemEffects field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetItemEffects(v []BlocksCreateRequestStyleItemEffectsInner) {
+	o.ItemEffects = v
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise.
@@ -443,6 +813,70 @@ func (o *PagesPlanRequestBlocksInnerStyle) SetResponsive(v BlocksCreateRequestSt
 	o.Responsive = &v
 }
 
+// GetResponsiveStyle returns the ResponsiveStyle field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetResponsiveStyle() BlocksCreateRequestStyleResponsiveStyle {
+	if o == nil || IsNil(o.ResponsiveStyle) {
+		var ret BlocksCreateRequestStyleResponsiveStyle
+		return ret
+	}
+	return *o.ResponsiveStyle
+}
+
+// GetResponsiveStyleOk returns a tuple with the ResponsiveStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetResponsiveStyleOk() (*BlocksCreateRequestStyleResponsiveStyle, bool) {
+	if o == nil || IsNil(o.ResponsiveStyle) {
+		return nil, false
+	}
+	return o.ResponsiveStyle, true
+}
+
+// HasResponsiveStyle returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasResponsiveStyle() bool {
+	if o != nil && !IsNil(o.ResponsiveStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetResponsiveStyle gets a reference to the given BlocksCreateRequestStyleResponsiveStyle and assigns it to the ResponsiveStyle field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetResponsiveStyle(v BlocksCreateRequestStyleResponsiveStyle) {
+	o.ResponsiveStyle = &v
+}
+
+// GetOrder returns the Order field value if set, zero value otherwise.
+func (o *PagesPlanRequestBlocksInnerStyle) GetOrder() BlocksCreateRequestStyleOrder {
+	if o == nil || IsNil(o.Order) {
+		var ret BlocksCreateRequestStyleOrder
+		return ret
+	}
+	return *o.Order
+}
+
+// GetOrderOk returns a tuple with the Order field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) GetOrderOk() (*BlocksCreateRequestStyleOrder, bool) {
+	if o == nil || IsNil(o.Order) {
+		return nil, false
+	}
+	return o.Order, true
+}
+
+// HasOrder returns a boolean if a field has been set.
+func (o *PagesPlanRequestBlocksInnerStyle) HasOrder() bool {
+	if o != nil && !IsNil(o.Order) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrder gets a reference to the given BlocksCreateRequestStyleOrder and assigns it to the Order field.
+func (o *PagesPlanRequestBlocksInnerStyle) SetOrder(v BlocksCreateRequestStyleOrder) {
+	o.Order = &v
+}
+
 func (o PagesPlanRequestBlocksInnerStyle) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -453,8 +887,8 @@ func (o PagesPlanRequestBlocksInnerStyle) MarshalJSON() ([]byte, error) {
 
 func (o PagesPlanRequestBlocksInnerStyle) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TextColor) {
-		toSerialize["textColor"] = o.TextColor
+	if o.TextColor.IsSet() {
+		toSerialize["textColor"] = o.TextColor.Get()
 	}
 	if !IsNil(o.BackgroundColor) {
 		toSerialize["backgroundColor"] = o.BackgroundColor
@@ -462,11 +896,11 @@ func (o PagesPlanRequestBlocksInnerStyle) ToMap() (map[string]interface{}, error
 	if !IsNil(o.ButtonColor) {
 		toSerialize["buttonColor"] = o.ButtonColor
 	}
-	if !IsNil(o.AccentColor) {
-		toSerialize["accentColor"] = o.AccentColor
+	if o.AccentColor.IsSet() {
+		toSerialize["accentColor"] = o.AccentColor.Get()
 	}
-	if !IsNil(o.BorderColor) {
-		toSerialize["borderColor"] = o.BorderColor
+	if o.BorderColor.IsSet() {
+		toSerialize["borderColor"] = o.BorderColor.Get()
 	}
 	if !IsNil(o.Radius) {
 		toSerialize["radius"] = o.Radius
@@ -474,20 +908,56 @@ func (o PagesPlanRequestBlocksInnerStyle) ToMap() (map[string]interface{}, error
 	if !IsNil(o.Padding) {
 		toSerialize["padding"] = o.Padding
 	}
+	if !IsNil(o.SpaceAbove) {
+		toSerialize["spaceAbove"] = o.SpaceAbove
+	}
+	if !IsNil(o.SpaceBelow) {
+		toSerialize["spaceBelow"] = o.SpaceBelow
+	}
 	if !IsNil(o.FontFamily) {
 		toSerialize["fontFamily"] = o.FontFamily
 	}
 	if !IsNil(o.Align) {
 		toSerialize["align"] = o.Align
 	}
+	if !IsNil(o.Look) {
+		toSerialize["look"] = o.Look
+	}
+	if !IsNil(o.MediaLoad) {
+		toSerialize["mediaLoad"] = o.MediaLoad
+	}
+	if !IsNil(o.Surface) {
+		toSerialize["surface"] = o.Surface
+	}
 	if !IsNil(o.Animation) {
 		toSerialize["animation"] = o.Animation
+	}
+	if !IsNil(o.AnimationOptions) {
+		toSerialize["animationOptions"] = o.AnimationOptions
+	}
+	if !IsNil(o.Reveal) {
+		toSerialize["reveal"] = o.Reveal
+	}
+	if !IsNil(o.ItemStagger) {
+		toSerialize["itemStagger"] = o.ItemStagger
+	}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
+	}
+	if !IsNil(o.ItemEffects) {
+		toSerialize["itemEffects"] = o.ItemEffects
 	}
 	if !IsNil(o.Device) {
 		toSerialize["device"] = o.Device
 	}
 	if !IsNil(o.Responsive) {
 		toSerialize["responsive"] = o.Responsive
+	}
+	if !IsNil(o.ResponsiveStyle) {
+		toSerialize["responsiveStyle"] = o.ResponsiveStyle
+	}
+	if !IsNil(o.Order) {
+		toSerialize["order"] = o.Order
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -518,11 +988,23 @@ func (o *PagesPlanRequestBlocksInnerStyle) UnmarshalJSON(data []byte) (err error
 		delete(additionalProperties, "borderColor")
 		delete(additionalProperties, "radius")
 		delete(additionalProperties, "padding")
+		delete(additionalProperties, "spaceAbove")
+		delete(additionalProperties, "spaceBelow")
 		delete(additionalProperties, "fontFamily")
 		delete(additionalProperties, "align")
+		delete(additionalProperties, "look")
+		delete(additionalProperties, "mediaLoad")
+		delete(additionalProperties, "surface")
 		delete(additionalProperties, "animation")
+		delete(additionalProperties, "animationOptions")
+		delete(additionalProperties, "reveal")
+		delete(additionalProperties, "itemStagger")
+		delete(additionalProperties, "effects")
+		delete(additionalProperties, "itemEffects")
 		delete(additionalProperties, "device")
 		delete(additionalProperties, "responsive")
+		delete(additionalProperties, "responsiveStyle")
+		delete(additionalProperties, "order")
 		o.AdditionalProperties = additionalProperties
 	}
 

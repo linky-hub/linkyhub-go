@@ -21,6 +21,8 @@ var _ MappedNullable = &PixelsSetRequest{}
 // PixelsSetRequest struct for PixelsSetRequest
 type PixelsSetRequest struct {
 	PixelId string `json:"pixelId"`
+	// Provider fields (see pixels.list `fields`) and `category`: analytics | marketing.
+	Extra map[string]string `json:"extra,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -68,6 +70,38 @@ func (o *PixelsSetRequest) SetPixelId(v string) {
 	o.PixelId = v
 }
 
+// GetExtra returns the Extra field value if set, zero value otherwise.
+func (o *PixelsSetRequest) GetExtra() map[string]string {
+	if o == nil || IsNil(o.Extra) {
+		var ret map[string]string
+		return ret
+	}
+	return o.Extra
+}
+
+// GetExtraOk returns a tuple with the Extra field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PixelsSetRequest) GetExtraOk() (map[string]string, bool) {
+	if o == nil || IsNil(o.Extra) {
+		return map[string]string{}, false
+	}
+	return o.Extra, true
+}
+
+// HasExtra returns a boolean if a field has been set.
+func (o *PixelsSetRequest) HasExtra() bool {
+	if o != nil && !IsNil(o.Extra) {
+		return true
+	}
+
+	return false
+}
+
+// SetExtra gets a reference to the given map[string]string and assigns it to the Extra field.
+func (o *PixelsSetRequest) SetExtra(v map[string]string) {
+	o.Extra = v
+}
+
 func (o PixelsSetRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -79,6 +113,9 @@ func (o PixelsSetRequest) MarshalJSON() ([]byte, error) {
 func (o PixelsSetRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["pixelId"] = o.PixelId
+	if !IsNil(o.Extra) {
+		toSerialize["extra"] = o.Extra
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -123,6 +160,7 @@ func (o *PixelsSetRequest) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "pixelId")
+		delete(additionalProperties, "extra")
 		o.AdditionalProperties = additionalProperties
 	}
 

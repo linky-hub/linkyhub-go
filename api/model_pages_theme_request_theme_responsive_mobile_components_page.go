@@ -20,31 +20,35 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsPage{}
 // PagesThemeRequestThemeResponsiveMobileComponentsPage struct for PagesThemeRequestThemeResponsiveMobileComponentsPage
 type PagesThemeRequestThemeResponsiveMobileComponentsPage struct {
 	// Focus ring colour
-	FocusColor *string `json:"focusColor,omitempty"`
-	// Focus ring width (px)
+	FocusColor *string `json:"focusColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Focus ring width (px, 0 to 6)
 	FocusWidth *int32 `json:"focusWidth,omitempty"`
-	// Focus ring offset (px)
+	// Focus ring offset (px, -2 to 8)
 	FocusOffset *int32 `json:"focusOffset,omitempty"`
+	// Focus ring style (app = the built-in indigo)
+	FocusStyle *string `json:"focusStyle,omitempty"`
+	// Show the focus ring on click too (not only keyboard)
+	FocusOnClick *string `json:"focusOnClick,omitempty"`
 	// Selection background
-	SelectionBg *string `json:"selectionBg,omitempty"`
+	SelectionBg *string `json:"selectionBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Selection text
-	SelectionText *string `json:"selectionText,omitempty"`
+	SelectionText *string `json:"selectionText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Caret
-	Caret *string `json:"caret,omitempty"`
-	// Scrollbar
+	Caret *string `json:"caret,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Page scrollbar
 	Scrollbar *string `json:"scrollbar,omitempty"`
-	// Scrollbar width (px)
+	// Page scrollbar width (px, 2 to 20)
 	ScrollbarWidth *int32 `json:"scrollbarWidth,omitempty"`
-	// Scrollbar track
-	ScrollbarTrack *string `json:"scrollbarTrack,omitempty"`
-	// Scrollbar thumb
-	ScrollbarThumb *string `json:"scrollbarThumb,omitempty"`
-	// Scrollbar radius (px)
+	// Page scrollbar track
+	ScrollbarTrack *string `json:"scrollbarTrack,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Page scrollbar thumb
+	ScrollbarThumb *string `json:"scrollbarThumb,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Page scrollbar radius (px, 0 to 12)
 	ScrollbarRadius *int32 `json:"scrollbarRadius,omitempty"`
 	// Link colour
-	LinkColor *string `json:"linkColor,omitempty"`
+	LinkColor *string `json:"linkColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Link hover colour
-	LinkHoverColor *string `json:"linkHoverColor,omitempty"`
+	LinkHoverColor *string `json:"linkHoverColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Link underline
 	LinkUnderline *string `json:"linkUnderline,omitempty"`
 	// Cursor
@@ -165,6 +169,70 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) HasFocusOffset() 
 // SetFocusOffset gets a reference to the given int32 and assigns it to the FocusOffset field.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) SetFocusOffset(v int32) {
 	o.FocusOffset = &v
+}
+
+// GetFocusStyle returns the FocusStyle field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusStyle() string {
+	if o == nil || IsNil(o.FocusStyle) {
+		var ret string
+		return ret
+	}
+	return *o.FocusStyle
+}
+
+// GetFocusStyleOk returns a tuple with the FocusStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusStyleOk() (*string, bool) {
+	if o == nil || IsNil(o.FocusStyle) {
+		return nil, false
+	}
+	return o.FocusStyle, true
+}
+
+// HasFocusStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) HasFocusStyle() bool {
+	if o != nil && !IsNil(o.FocusStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetFocusStyle gets a reference to the given string and assigns it to the FocusStyle field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) SetFocusStyle(v string) {
+	o.FocusStyle = &v
+}
+
+// GetFocusOnClick returns the FocusOnClick field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusOnClick() string {
+	if o == nil || IsNil(o.FocusOnClick) {
+		var ret string
+		return ret
+	}
+	return *o.FocusOnClick
+}
+
+// GetFocusOnClickOk returns a tuple with the FocusOnClick field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusOnClickOk() (*string, bool) {
+	if o == nil || IsNil(o.FocusOnClick) {
+		return nil, false
+	}
+	return o.FocusOnClick, true
+}
+
+// HasFocusOnClick returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) HasFocusOnClick() bool {
+	if o != nil && !IsNil(o.FocusOnClick) {
+		return true
+	}
+
+	return false
+}
+
+// SetFocusOnClick gets a reference to the given string and assigns it to the FocusOnClick field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) SetFocusOnClick(v string) {
+	o.FocusOnClick = &v
 }
 
 // GetSelectionBg returns the SelectionBg field value if set, zero value otherwise.
@@ -570,6 +638,12 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsPage) ToMap() (map[strin
 	if !IsNil(o.FocusOffset) {
 		toSerialize["focusOffset"] = o.FocusOffset
 	}
+	if !IsNil(o.FocusStyle) {
+		toSerialize["focusStyle"] = o.FocusStyle
+	}
+	if !IsNil(o.FocusOnClick) {
+		toSerialize["focusOnClick"] = o.FocusOnClick
+	}
 	if !IsNil(o.SelectionBg) {
 		toSerialize["selectionBg"] = o.SelectionBg
 	}
@@ -631,6 +705,8 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) UnmarshalJSON(dat
 		delete(additionalProperties, "focusColor")
 		delete(additionalProperties, "focusWidth")
 		delete(additionalProperties, "focusOffset")
+		delete(additionalProperties, "focusStyle")
+		delete(additionalProperties, "focusOnClick")
 		delete(additionalProperties, "selectionBg")
 		delete(additionalProperties, "selectionText")
 		delete(additionalProperties, "caret")

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Locale** | **string** |  | 
-**ProfileOverrides** | Pointer to [**TranslationsSaveRequestProfileOverrides**](TranslationsSaveRequestProfileOverrides.md) |  | [optional] 
+**ProfileOverrides** | Pointer to [**DraftsSaveRequestTranslationsInnerProfileOverrides**](DraftsSaveRequestTranslationsInnerProfileOverrides.md) |  | [optional] 
 **SeoTitle** | Pointer to **NullableString** |  | [optional] 
 **SeoDescription** | Pointer to **NullableString** |  | [optional] 
 **IsPublished** | Pointer to **bool** |  | [optional] 
@@ -51,20 +51,20 @@ SetLocale sets Locale field to given value.
 
 ### GetProfileOverrides
 
-`func (o *DraftsSaveRequestTranslationsInner) GetProfileOverrides() TranslationsSaveRequestProfileOverrides`
+`func (o *DraftsSaveRequestTranslationsInner) GetProfileOverrides() DraftsSaveRequestTranslationsInnerProfileOverrides`
 
 GetProfileOverrides returns the ProfileOverrides field if non-nil, zero value otherwise.
 
 ### GetProfileOverridesOk
 
-`func (o *DraftsSaveRequestTranslationsInner) GetProfileOverridesOk() (*TranslationsSaveRequestProfileOverrides, bool)`
+`func (o *DraftsSaveRequestTranslationsInner) GetProfileOverridesOk() (*DraftsSaveRequestTranslationsInnerProfileOverrides, bool)`
 
 GetProfileOverridesOk returns a tuple with the ProfileOverrides field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProfileOverrides
 
-`func (o *DraftsSaveRequestTranslationsInner) SetProfileOverrides(v TranslationsSaveRequestProfileOverrides)`
+`func (o *DraftsSaveRequestTranslationsInner) SetProfileOverrides(v DraftsSaveRequestTranslationsInnerProfileOverrides)`
 
 SetProfileOverrides sets ProfileOverrides field to given value.
 

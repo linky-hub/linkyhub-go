@@ -140,10 +140,16 @@ type ApiSiteGetRequest struct {
 	ctx context.Context
 	ApiService *SiteAPIService
 	path *string
+	subpages *bool
 }
 
 func (r ApiSiteGetRequest) Path(path string) ApiSiteGetRequest {
 	r.path = &path
+	return r
+}
+
+func (r ApiSiteGetRequest) Subpages(subpages bool) ApiSiteGetRequest {
+	r.subpages = &subpages
 	return r
 }
 
@@ -187,6 +193,9 @@ func (a *SiteAPIService) SiteGetExecute(r ApiSiteGetRequest) (map[string]interfa
 
 	if r.path != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "path", r.path, "form", "")
+	}
+	if r.subpages != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "subpages", r.subpages, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -256,6 +265,7 @@ type ApiSiteProxySnippetRequest struct {
 	platform *string
 	path *string
 	host *string
+	subpages *bool
 }
 
 func (r ApiSiteProxySnippetRequest) Platform(platform string) ApiSiteProxySnippetRequest {
@@ -270,6 +280,11 @@ func (r ApiSiteProxySnippetRequest) Path(path string) ApiSiteProxySnippetRequest
 
 func (r ApiSiteProxySnippetRequest) Host(host string) ApiSiteProxySnippetRequest {
 	r.host = &host
+	return r
+}
+
+func (r ApiSiteProxySnippetRequest) Subpages(subpages bool) ApiSiteProxySnippetRequest {
+	r.subpages = &subpages
 	return r
 }
 
@@ -320,6 +335,9 @@ func (a *SiteAPIService) SiteProxySnippetExecute(r ApiSiteProxySnippetRequest) (
 	}
 	if r.host != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "host", r.host, "form", "")
+	}
+	if r.subpages != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "subpages", r.subpages, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

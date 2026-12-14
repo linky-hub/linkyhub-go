@@ -21,7 +21,7 @@ var _ MappedNullable = &DraftsSaveRequestTranslationsInner{}
 // DraftsSaveRequestTranslationsInner struct for DraftsSaveRequestTranslationsInner
 type DraftsSaveRequestTranslationsInner struct {
 	Locale string `json:"locale"`
-	ProfileOverrides *TranslationsSaveRequestProfileOverrides `json:"profileOverrides,omitempty"`
+	ProfileOverrides *DraftsSaveRequestTranslationsInnerProfileOverrides `json:"profileOverrides,omitempty"`
 	SeoTitle NullableString `json:"seoTitle,omitempty"`
 	SeoDescription NullableString `json:"seoDescription,omitempty"`
 	IsPublished *bool `json:"isPublished,omitempty"`
@@ -73,9 +73,9 @@ func (o *DraftsSaveRequestTranslationsInner) SetLocale(v string) {
 }
 
 // GetProfileOverrides returns the ProfileOverrides field value if set, zero value otherwise.
-func (o *DraftsSaveRequestTranslationsInner) GetProfileOverrides() TranslationsSaveRequestProfileOverrides {
+func (o *DraftsSaveRequestTranslationsInner) GetProfileOverrides() DraftsSaveRequestTranslationsInnerProfileOverrides {
 	if o == nil || IsNil(o.ProfileOverrides) {
-		var ret TranslationsSaveRequestProfileOverrides
+		var ret DraftsSaveRequestTranslationsInnerProfileOverrides
 		return ret
 	}
 	return *o.ProfileOverrides
@@ -83,7 +83,7 @@ func (o *DraftsSaveRequestTranslationsInner) GetProfileOverrides() TranslationsS
 
 // GetProfileOverridesOk returns a tuple with the ProfileOverrides field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DraftsSaveRequestTranslationsInner) GetProfileOverridesOk() (*TranslationsSaveRequestProfileOverrides, bool) {
+func (o *DraftsSaveRequestTranslationsInner) GetProfileOverridesOk() (*DraftsSaveRequestTranslationsInnerProfileOverrides, bool) {
 	if o == nil || IsNil(o.ProfileOverrides) {
 		return nil, false
 	}
@@ -99,8 +99,8 @@ func (o *DraftsSaveRequestTranslationsInner) HasProfileOverrides() bool {
 	return false
 }
 
-// SetProfileOverrides gets a reference to the given TranslationsSaveRequestProfileOverrides and assigns it to the ProfileOverrides field.
-func (o *DraftsSaveRequestTranslationsInner) SetProfileOverrides(v TranslationsSaveRequestProfileOverrides) {
+// SetProfileOverrides gets a reference to the given DraftsSaveRequestTranslationsInnerProfileOverrides and assigns it to the ProfileOverrides field.
+func (o *DraftsSaveRequestTranslationsInner) SetProfileOverrides(v DraftsSaveRequestTranslationsInnerProfileOverrides) {
 	o.ProfileOverrides = &v
 }
 

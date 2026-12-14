@@ -22,6 +22,10 @@ var _ MappedNullable = &PagesThemeRequestThemeTypographyCustomFontsInner{}
 type PagesThemeRequestThemeTypographyCustomFontsInner struct {
 	Family string `json:"family"`
 	Url string `json:"url"`
+	// The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400.
+	Weight *int32 `json:"weight,omitempty"`
+	// Absent = normal.
+	Style *string `json:"style,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -94,6 +98,70 @@ func (o *PagesThemeRequestThemeTypographyCustomFontsInner) SetUrl(v string) {
 	o.Url = v
 }
 
+// GetWeight returns the Weight field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) GetWeight() int32 {
+	if o == nil || IsNil(o.Weight) {
+		var ret int32
+		return ret
+	}
+	return *o.Weight
+}
+
+// GetWeightOk returns a tuple with the Weight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) GetWeightOk() (*int32, bool) {
+	if o == nil || IsNil(o.Weight) {
+		return nil, false
+	}
+	return o.Weight, true
+}
+
+// HasWeight returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) HasWeight() bool {
+	if o != nil && !IsNil(o.Weight) {
+		return true
+	}
+
+	return false
+}
+
+// SetWeight gets a reference to the given int32 and assigns it to the Weight field.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) SetWeight(v int32) {
+	o.Weight = &v
+}
+
+// GetStyle returns the Style field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) GetStyle() string {
+	if o == nil || IsNil(o.Style) {
+		var ret string
+		return ret
+	}
+	return *o.Style
+}
+
+// GetStyleOk returns a tuple with the Style field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) GetStyleOk() (*string, bool) {
+	if o == nil || IsNil(o.Style) {
+		return nil, false
+	}
+	return o.Style, true
+}
+
+// HasStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) HasStyle() bool {
+	if o != nil && !IsNil(o.Style) {
+		return true
+	}
+
+	return false
+}
+
+// SetStyle gets a reference to the given string and assigns it to the Style field.
+func (o *PagesThemeRequestThemeTypographyCustomFontsInner) SetStyle(v string) {
+	o.Style = &v
+}
+
 func (o PagesThemeRequestThemeTypographyCustomFontsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,6 +174,12 @@ func (o PagesThemeRequestThemeTypographyCustomFontsInner) ToMap() (map[string]in
 	toSerialize := map[string]interface{}{}
 	toSerialize["family"] = o.Family
 	toSerialize["url"] = o.Url
+	if !IsNil(o.Weight) {
+		toSerialize["weight"] = o.Weight
+	}
+	if !IsNil(o.Style) {
+		toSerialize["style"] = o.Style
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -152,6 +226,8 @@ func (o *PagesThemeRequestThemeTypographyCustomFontsInner) UnmarshalJSON(data []
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "family")
 		delete(additionalProperties, "url")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "style")
 		o.AdditionalProperties = additionalProperties
 	}
 

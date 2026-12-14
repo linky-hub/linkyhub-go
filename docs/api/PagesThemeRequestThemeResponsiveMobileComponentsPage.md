@@ -5,16 +5,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FocusColor** | Pointer to **string** | Focus ring colour | [optional] 
-**FocusWidth** | Pointer to **int32** | Focus ring width (px) | [optional] 
-**FocusOffset** | Pointer to **int32** | Focus ring offset (px) | [optional] 
+**FocusWidth** | Pointer to **int32** | Focus ring width (px, 0 to 6) | [optional] 
+**FocusOffset** | Pointer to **int32** | Focus ring offset (px, -2 to 8) | [optional] 
+**FocusStyle** | Pointer to **string** | Focus ring style (app &#x3D; the built-in indigo) | [optional] 
+**FocusOnClick** | Pointer to **string** | Show the focus ring on click too (not only keyboard) | [optional] 
 **SelectionBg** | Pointer to **string** | Selection background | [optional] 
 **SelectionText** | Pointer to **string** | Selection text | [optional] 
 **Caret** | Pointer to **string** | Caret | [optional] 
-**Scrollbar** | Pointer to **string** | Scrollbar | [optional] 
-**ScrollbarWidth** | Pointer to **int32** | Scrollbar width (px) | [optional] 
-**ScrollbarTrack** | Pointer to **string** | Scrollbar track | [optional] 
-**ScrollbarThumb** | Pointer to **string** | Scrollbar thumb | [optional] 
-**ScrollbarRadius** | Pointer to **int32** | Scrollbar radius (px) | [optional] 
+**Scrollbar** | Pointer to **string** | Page scrollbar | [optional] 
+**ScrollbarWidth** | Pointer to **int32** | Page scrollbar width (px, 2 to 20) | [optional] 
+**ScrollbarTrack** | Pointer to **string** | Page scrollbar track | [optional] 
+**ScrollbarThumb** | Pointer to **string** | Page scrollbar thumb | [optional] 
+**ScrollbarRadius** | Pointer to **int32** | Page scrollbar radius (px, 0 to 12) | [optional] 
 **LinkColor** | Pointer to **string** | Link colour | [optional] 
 **LinkHoverColor** | Pointer to **string** | Link hover colour | [optional] 
 **LinkUnderline** | Pointer to **string** | Link underline | [optional] 
@@ -113,6 +115,56 @@ SetFocusOffset sets FocusOffset field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) HasFocusOffset() bool`
 
 HasFocusOffset returns a boolean if a field has been set.
+
+### GetFocusStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusStyle() string`
+
+GetFocusStyle returns the FocusStyle field if non-nil, zero value otherwise.
+
+### GetFocusStyleOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusStyleOk() (*string, bool)`
+
+GetFocusStyleOk returns a tuple with the FocusStyle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFocusStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) SetFocusStyle(v string)`
+
+SetFocusStyle sets FocusStyle field to given value.
+
+### HasFocusStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) HasFocusStyle() bool`
+
+HasFocusStyle returns a boolean if a field has been set.
+
+### GetFocusOnClick
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusOnClick() string`
+
+GetFocusOnClick returns the FocusOnClick field if non-nil, zero value otherwise.
+
+### GetFocusOnClickOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) GetFocusOnClickOk() (*string, bool)`
+
+GetFocusOnClickOk returns a tuple with the FocusOnClick field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFocusOnClick
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) SetFocusOnClick(v string)`
+
+SetFocusOnClick sets FocusOnClick field to given value.
+
+### HasFocusOnClick
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsPage) HasFocusOnClick() bool`
+
+HasFocusOnClick returns a boolean if a field has been set.
 
 ### GetSelectionBg
 

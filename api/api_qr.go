@@ -30,6 +30,9 @@ type ApiQrGetRequest struct {
 	size *int32
 	logo *bool
 	margin *int32
+	track *bool
+	utmMedium *string
+	shortLinkId *string
 }
 
 func (r ApiQrGetRequest) Foreground(foreground string) ApiQrGetRequest {
@@ -54,6 +57,21 @@ func (r ApiQrGetRequest) Logo(logo bool) ApiQrGetRequest {
 
 func (r ApiQrGetRequest) Margin(margin int32) ApiQrGetRequest {
 	r.margin = &margin
+	return r
+}
+
+func (r ApiQrGetRequest) Track(track bool) ApiQrGetRequest {
+	r.track = &track
+	return r
+}
+
+func (r ApiQrGetRequest) UtmMedium(utmMedium string) ApiQrGetRequest {
+	r.utmMedium = &utmMedium
+	return r
+}
+
+func (r ApiQrGetRequest) ShortLinkId(shortLinkId string) ApiQrGetRequest {
+	r.shortLinkId = &shortLinkId
 	return r
 }
 
@@ -109,6 +127,15 @@ func (a *QrAPIService) QrGetExecute(r ApiQrGetRequest) (map[string]interface{}, 
 	}
 	if r.margin != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "margin", r.margin, "form", "")
+	}
+	if r.track != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "track", r.track, "form", "")
+	}
+	if r.utmMedium != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "utmMedium", r.utmMedium, "form", "")
+	}
+	if r.shortLinkId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "shortLinkId", r.shortLinkId, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

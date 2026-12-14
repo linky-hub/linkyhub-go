@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BackgroundColor** | **string** |  | 
-**TextColor** | **string** |  | 
-**ButtonColor** | **string** |  | 
-**AccentColor** | **string** |  | 
-**SecondaryColor** | **string** |  | 
+**BackgroundColor** | **NullableString** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. | 
+**TextColor** | **NullableString** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. | 
+**ButtonColor** | **NullableString** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. | 
+**AccentColor** | **NullableString** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. | 
+**SecondaryColor** | **NullableString** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. | 
 **FontFamily** | **string** |  | 
 **FontSource** | **string** |  | 
 **Typography** | Pointer to [**PagesThemeRequestThemeTypography**](PagesThemeRequestThemeTypography.md) |  | [optional] 
@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewPagesPlanRequestTheme
 
-`func NewPagesPlanRequestTheme(backgroundColor string, textColor string, buttonColor string, accentColor string, secondaryColor string, fontFamily string, fontSource string, layout string, buttonStyle string, buttonRadius int32, backgroundType string, ) *PagesPlanRequestTheme`
+`func NewPagesPlanRequestTheme(backgroundColor NullableString, textColor NullableString, buttonColor NullableString, accentColor NullableString, secondaryColor NullableString, fontFamily string, fontSource string, layout string, buttonStyle string, buttonRadius int32, backgroundType string, ) *PagesPlanRequestTheme`
 
 NewPagesPlanRequestTheme instantiates a new PagesPlanRequestTheme object
 This constructor will assign default values to properties that have it defined,
@@ -62,6 +62,16 @@ and a boolean to check if the value has been set.
 SetBackgroundColor sets BackgroundColor field to given value.
 
 
+### SetBackgroundColorNil
+
+`func (o *PagesPlanRequestTheme) SetBackgroundColorNil(b bool)`
+
+ SetBackgroundColorNil sets the value for BackgroundColor to be an explicit nil
+
+### UnsetBackgroundColor
+`func (o *PagesPlanRequestTheme) UnsetBackgroundColor()`
+
+UnsetBackgroundColor ensures that no value is present for BackgroundColor, not even an explicit nil
 ### GetTextColor
 
 `func (o *PagesPlanRequestTheme) GetTextColor() string`
@@ -82,6 +92,16 @@ and a boolean to check if the value has been set.
 SetTextColor sets TextColor field to given value.
 
 
+### SetTextColorNil
+
+`func (o *PagesPlanRequestTheme) SetTextColorNil(b bool)`
+
+ SetTextColorNil sets the value for TextColor to be an explicit nil
+
+### UnsetTextColor
+`func (o *PagesPlanRequestTheme) UnsetTextColor()`
+
+UnsetTextColor ensures that no value is present for TextColor, not even an explicit nil
 ### GetButtonColor
 
 `func (o *PagesPlanRequestTheme) GetButtonColor() string`
@@ -102,6 +122,16 @@ and a boolean to check if the value has been set.
 SetButtonColor sets ButtonColor field to given value.
 
 
+### SetButtonColorNil
+
+`func (o *PagesPlanRequestTheme) SetButtonColorNil(b bool)`
+
+ SetButtonColorNil sets the value for ButtonColor to be an explicit nil
+
+### UnsetButtonColor
+`func (o *PagesPlanRequestTheme) UnsetButtonColor()`
+
+UnsetButtonColor ensures that no value is present for ButtonColor, not even an explicit nil
 ### GetAccentColor
 
 `func (o *PagesPlanRequestTheme) GetAccentColor() string`
@@ -122,6 +152,16 @@ and a boolean to check if the value has been set.
 SetAccentColor sets AccentColor field to given value.
 
 
+### SetAccentColorNil
+
+`func (o *PagesPlanRequestTheme) SetAccentColorNil(b bool)`
+
+ SetAccentColorNil sets the value for AccentColor to be an explicit nil
+
+### UnsetAccentColor
+`func (o *PagesPlanRequestTheme) UnsetAccentColor()`
+
+UnsetAccentColor ensures that no value is present for AccentColor, not even an explicit nil
 ### GetSecondaryColor
 
 `func (o *PagesPlanRequestTheme) GetSecondaryColor() string`
@@ -142,6 +182,16 @@ and a boolean to check if the value has been set.
 SetSecondaryColor sets SecondaryColor field to given value.
 
 
+### SetSecondaryColorNil
+
+`func (o *PagesPlanRequestTheme) SetSecondaryColorNil(b bool)`
+
+ SetSecondaryColorNil sets the value for SecondaryColor to be an explicit nil
+
+### UnsetSecondaryColor
+`func (o *PagesPlanRequestTheme) UnsetSecondaryColor()`
+
+UnsetSecondaryColor ensures that no value is present for SecondaryColor, not even an explicit nil
 ### GetFontFamily
 
 `func (o *PagesPlanRequestTheme) GetFontFamily() string`

@@ -20,37 +20,45 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsInputs{}
 // PagesThemeRequestThemeResponsiveMobileComponentsInputs struct for PagesThemeRequestThemeResponsiveMobileComponentsInputs
 type PagesThemeRequestThemeResponsiveMobileComponentsInputs struct {
 	// Background
-	Bg *string `json:"bg,omitempty"`
+	Bg *string `json:"bg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Text
-	Text *string `json:"text,omitempty"`
+	Text *string `json:"text,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Placeholder
-	Placeholder *string `json:"placeholder,omitempty"`
+	Placeholder *string `json:"placeholder,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Border colour
-	BorderColor *string `json:"borderColor,omitempty"`
-	// Border width (px)
+	BorderColor *string `json:"borderColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Border width (px, 0 to 8)
 	BorderWidth *int32 `json:"borderWidth,omitempty"`
 	// Border style
 	BorderStyle *string `json:"borderStyle,omitempty"`
-	// Radius (px)
+	// Radius (px, 0 to 40)
 	Radius *int32 `json:"radius,omitempty"`
-	// Padding (vertical) (px)
+	// Padding (vertical) (px, 0 to 32)
 	PaddingY *int32 `json:"paddingY,omitempty"`
-	// Padding (horizontal) (px)
+	// Padding (horizontal) (px, 0 to 40)
 	PaddingX *int32 `json:"paddingX,omitempty"`
 	// Focus ring colour
-	FocusColor *string `json:"focusColor,omitempty"`
-	// Focus ring width (px)
+	FocusColor *string `json:"focusColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Focus ring width (px, 0 to 8)
 	FocusWidth *int32 `json:"focusWidth,omitempty"`
-	// Focus ring offset (px)
+	// Focus ring offset (px, -4 to 8)
 	FocusOffset *int32 `json:"focusOffset,omitempty"`
 	// Shadow
 	Shadow *string `json:"shadow,omitempty"`
-	// Glass blur (px)
+	// Glass blur (px, 0 to 40)
 	Blur *int32 `json:"blur,omitempty"`
 	// Error colour
-	ErrorColor *string `json:"errorColor,omitempty"`
+	ErrorColor *string `json:"errorColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Date/time picker scheme
 	Scheme *string `json:"scheme,omitempty"`
+	// Text size (px, 12 to 20)
+	FontSize *int32 `json:"fontSize,omitempty"`
+	// Border colour on hover
+	HoverBorderColor *string `json:"hoverBorderColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Label colour
+	LabelColor *string `json:"labelColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Label size (px, 10 to 18)
+	LabelSize *int32 `json:"labelSize,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -585,6 +593,134 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetScheme(v str
 	o.Scheme = &v
 }
 
+// GetFontSize returns the FontSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetFontSize() int32 {
+	if o == nil || IsNil(o.FontSize) {
+		var ret int32
+		return ret
+	}
+	return *o.FontSize
+}
+
+// GetFontSizeOk returns a tuple with the FontSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetFontSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.FontSize) {
+		return nil, false
+	}
+	return o.FontSize, true
+}
+
+// HasFontSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasFontSize() bool {
+	if o != nil && !IsNil(o.FontSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetFontSize gets a reference to the given int32 and assigns it to the FontSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetFontSize(v int32) {
+	o.FontSize = &v
+}
+
+// GetHoverBorderColor returns the HoverBorderColor field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetHoverBorderColor() string {
+	if o == nil || IsNil(o.HoverBorderColor) {
+		var ret string
+		return ret
+	}
+	return *o.HoverBorderColor
+}
+
+// GetHoverBorderColorOk returns a tuple with the HoverBorderColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetHoverBorderColorOk() (*string, bool) {
+	if o == nil || IsNil(o.HoverBorderColor) {
+		return nil, false
+	}
+	return o.HoverBorderColor, true
+}
+
+// HasHoverBorderColor returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasHoverBorderColor() bool {
+	if o != nil && !IsNil(o.HoverBorderColor) {
+		return true
+	}
+
+	return false
+}
+
+// SetHoverBorderColor gets a reference to the given string and assigns it to the HoverBorderColor field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetHoverBorderColor(v string) {
+	o.HoverBorderColor = &v
+}
+
+// GetLabelColor returns the LabelColor field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelColor() string {
+	if o == nil || IsNil(o.LabelColor) {
+		var ret string
+		return ret
+	}
+	return *o.LabelColor
+}
+
+// GetLabelColorOk returns a tuple with the LabelColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelColorOk() (*string, bool) {
+	if o == nil || IsNil(o.LabelColor) {
+		return nil, false
+	}
+	return o.LabelColor, true
+}
+
+// HasLabelColor returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasLabelColor() bool {
+	if o != nil && !IsNil(o.LabelColor) {
+		return true
+	}
+
+	return false
+}
+
+// SetLabelColor gets a reference to the given string and assigns it to the LabelColor field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetLabelColor(v string) {
+	o.LabelColor = &v
+}
+
+// GetLabelSize returns the LabelSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelSize() int32 {
+	if o == nil || IsNil(o.LabelSize) {
+		var ret int32
+		return ret
+	}
+	return *o.LabelSize
+}
+
+// GetLabelSizeOk returns a tuple with the LabelSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.LabelSize) {
+		return nil, false
+	}
+	return o.LabelSize, true
+}
+
+// HasLabelSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasLabelSize() bool {
+	if o != nil && !IsNil(o.LabelSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetLabelSize gets a reference to the given int32 and assigns it to the LabelSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetLabelSize(v int32) {
+	o.LabelSize = &v
+}
+
 func (o PagesThemeRequestThemeResponsiveMobileComponentsInputs) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -643,6 +779,18 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsInputs) ToMap() (map[str
 	if !IsNil(o.Scheme) {
 		toSerialize["scheme"] = o.Scheme
 	}
+	if !IsNil(o.FontSize) {
+		toSerialize["fontSize"] = o.FontSize
+	}
+	if !IsNil(o.HoverBorderColor) {
+		toSerialize["hoverBorderColor"] = o.HoverBorderColor
+	}
+	if !IsNil(o.LabelColor) {
+		toSerialize["labelColor"] = o.LabelColor
+	}
+	if !IsNil(o.LabelSize) {
+		toSerialize["labelSize"] = o.LabelSize
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -681,6 +829,10 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) UnmarshalJSON(d
 		delete(additionalProperties, "blur")
 		delete(additionalProperties, "errorColor")
 		delete(additionalProperties, "scheme")
+		delete(additionalProperties, "fontSize")
+		delete(additionalProperties, "hoverBorderColor")
+		delete(additionalProperties, "labelColor")
+		delete(additionalProperties, "labelSize")
 		o.AdditionalProperties = additionalProperties
 	}
 

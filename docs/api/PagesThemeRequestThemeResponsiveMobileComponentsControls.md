@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 **Mark** | Pointer to **string** | Check mark / knob | [optional] 
 **Border** | Pointer to **string** | Border | [optional] 
 **Bg** | Pointer to **string** | Unchecked fill | [optional] 
-**Size** | Pointer to **int32** | Size (px) | [optional] 
-**CheckboxRadius** | Pointer to **int32** | Checkbox radius (px) | [optional] 
+**Size** | Pointer to **int32** | Size (px, 12 to 32) | [optional] 
+**CheckboxRadius** | Pointer to **int32** | Checkbox radius (px, 0 to 16) | [optional] 
 **CheckStyle** | Pointer to **string** | Check style | [optional] 
-**SwitchRadius** | Pointer to **int32** | Switch radius (px) | [optional] 
+**SwitchRadius** | Pointer to **int32** | Switch radius (px, 0 to 16) | [optional] 
 
 ## Methods
 

@@ -20,11 +20,16 @@ var _ MappedNullable = &PagesThemeRequestTheme{}
 
 // PagesThemeRequestTheme struct for PagesThemeRequestTheme
 type PagesThemeRequestTheme struct {
-	BackgroundColor string `json:"backgroundColor"`
-	TextColor string `json:"textColor"`
-	ButtonColor string `json:"buttonColor"`
-	AccentColor string `json:"accentColor"`
-	SecondaryColor string `json:"secondaryColor"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	BackgroundColor NullableString `json:"backgroundColor" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	TextColor NullableString `json:"textColor" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	ButtonColor NullableString `json:"buttonColor" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	AccentColor NullableString `json:"accentColor" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	SecondaryColor NullableString `json:"secondaryColor" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	FontFamily string `json:"fontFamily"`
 	FontSource string `json:"fontSource"`
 	Typography *PagesThemeRequestThemeTypography `json:"typography,omitempty"`
@@ -47,7 +52,7 @@ type _PagesThemeRequestTheme PagesThemeRequestTheme
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPagesThemeRequestTheme(backgroundColor string, textColor string, buttonColor string, accentColor string, secondaryColor string, fontFamily string, fontSource string, layout string, buttonStyle string, buttonRadius int32, backgroundType string) *PagesThemeRequestTheme {
+func NewPagesThemeRequestTheme(backgroundColor NullableString, textColor NullableString, buttonColor NullableString, accentColor NullableString, secondaryColor NullableString, fontFamily string, fontSource string, layout string, buttonStyle string, buttonRadius int32, backgroundType string) *PagesThemeRequestTheme {
 	this := PagesThemeRequestTheme{}
 	this.BackgroundColor = backgroundColor
 	this.TextColor = textColor
@@ -72,123 +77,133 @@ func NewPagesThemeRequestThemeWithDefaults() *PagesThemeRequestTheme {
 }
 
 // GetBackgroundColor returns the BackgroundColor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *PagesThemeRequestTheme) GetBackgroundColor() string {
-	if o == nil {
+	if o == nil || o.BackgroundColor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.BackgroundColor
+	return *o.BackgroundColor.Get()
 }
 
 // GetBackgroundColorOk returns a tuple with the BackgroundColor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesThemeRequestTheme) GetBackgroundColorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.BackgroundColor, true
+	return o.BackgroundColor.Get(), o.BackgroundColor.IsSet()
 }
 
 // SetBackgroundColor sets field value
 func (o *PagesThemeRequestTheme) SetBackgroundColor(v string) {
-	o.BackgroundColor = v
+	o.BackgroundColor.Set(&v)
 }
 
 // GetTextColor returns the TextColor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *PagesThemeRequestTheme) GetTextColor() string {
-	if o == nil {
+	if o == nil || o.TextColor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.TextColor
+	return *o.TextColor.Get()
 }
 
 // GetTextColorOk returns a tuple with the TextColor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesThemeRequestTheme) GetTextColorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.TextColor, true
+	return o.TextColor.Get(), o.TextColor.IsSet()
 }
 
 // SetTextColor sets field value
 func (o *PagesThemeRequestTheme) SetTextColor(v string) {
-	o.TextColor = v
+	o.TextColor.Set(&v)
 }
 
 // GetButtonColor returns the ButtonColor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *PagesThemeRequestTheme) GetButtonColor() string {
-	if o == nil {
+	if o == nil || o.ButtonColor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ButtonColor
+	return *o.ButtonColor.Get()
 }
 
 // GetButtonColorOk returns a tuple with the ButtonColor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesThemeRequestTheme) GetButtonColorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ButtonColor, true
+	return o.ButtonColor.Get(), o.ButtonColor.IsSet()
 }
 
 // SetButtonColor sets field value
 func (o *PagesThemeRequestTheme) SetButtonColor(v string) {
-	o.ButtonColor = v
+	o.ButtonColor.Set(&v)
 }
 
 // GetAccentColor returns the AccentColor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *PagesThemeRequestTheme) GetAccentColor() string {
-	if o == nil {
+	if o == nil || o.AccentColor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.AccentColor
+	return *o.AccentColor.Get()
 }
 
 // GetAccentColorOk returns a tuple with the AccentColor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesThemeRequestTheme) GetAccentColorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.AccentColor, true
+	return o.AccentColor.Get(), o.AccentColor.IsSet()
 }
 
 // SetAccentColor sets field value
 func (o *PagesThemeRequestTheme) SetAccentColor(v string) {
-	o.AccentColor = v
+	o.AccentColor.Set(&v)
 }
 
 // GetSecondaryColor returns the SecondaryColor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *PagesThemeRequestTheme) GetSecondaryColor() string {
-	if o == nil {
+	if o == nil || o.SecondaryColor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.SecondaryColor
+	return *o.SecondaryColor.Get()
 }
 
 // GetSecondaryColorOk returns a tuple with the SecondaryColor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesThemeRequestTheme) GetSecondaryColorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.SecondaryColor, true
+	return o.SecondaryColor.Get(), o.SecondaryColor.IsSet()
 }
 
 // SetSecondaryColor sets field value
 func (o *PagesThemeRequestTheme) SetSecondaryColor(v string) {
-	o.SecondaryColor = v
+	o.SecondaryColor.Set(&v)
 }
 
 // GetFontFamily returns the FontFamily field value
@@ -589,11 +604,11 @@ func (o PagesThemeRequestTheme) MarshalJSON() ([]byte, error) {
 
 func (o PagesThemeRequestTheme) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["backgroundColor"] = o.BackgroundColor
-	toSerialize["textColor"] = o.TextColor
-	toSerialize["buttonColor"] = o.ButtonColor
-	toSerialize["accentColor"] = o.AccentColor
-	toSerialize["secondaryColor"] = o.SecondaryColor
+	toSerialize["backgroundColor"] = o.BackgroundColor.Get()
+	toSerialize["textColor"] = o.TextColor.Get()
+	toSerialize["buttonColor"] = o.ButtonColor.Get()
+	toSerialize["accentColor"] = o.AccentColor.Get()
+	toSerialize["secondaryColor"] = o.SecondaryColor.Get()
 	toSerialize["fontFamily"] = o.FontFamily
 	toSerialize["fontSource"] = o.FontSource
 	if !IsNil(o.Typography) {

@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## QrGet
 
-> map[string]interface{} QrGet(ctx).Foreground(foreground).Background(background).Size(size).Logo(logo).Margin(margin).Execute()
+> map[string]interface{} QrGet(ctx).Foreground(foreground).Background(background).Size(size).Logo(logo).Margin(margin).Track(track).UtmMedium(utmMedium).ShortLinkId(shortLinkId).Execute()
 
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
 
@@ -32,10 +32,13 @@ func main() {
 	size := int32(56) // int32 |  (optional)
 	logo := true // bool |  (optional)
 	margin := int32(56) // int32 |  (optional)
+	track := true // bool |  (optional)
+	utmMedium := "utmMedium_example" // string |  (optional)
+	shortLinkId := "shortLinkId_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.QrAPI.QrGet(context.Background()).Foreground(foreground).Background(background).Size(size).Logo(logo).Margin(margin).Execute()
+	resp, r, err := apiClient.QrAPI.QrGet(context.Background()).Foreground(foreground).Background(background).Size(size).Logo(logo).Margin(margin).Track(track).UtmMedium(utmMedium).ShortLinkId(shortLinkId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `QrAPI.QrGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,6 +64,9 @@ Name | Type | Description  | Notes
  **size** | **int32** |  | 
  **logo** | **bool** |  | 
  **margin** | **int32** |  | 
+ **track** | **bool** |  | 
+ **utmMedium** | **string** |  | 
+ **shortLinkId** | **string** |  | 
 
 ### Return type
 

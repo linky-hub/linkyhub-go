@@ -8,18 +8,22 @@ Name | Type | Description | Notes
 **Text** | Pointer to **string** | Text | [optional] 
 **Placeholder** | Pointer to **string** | Placeholder | [optional] 
 **BorderColor** | Pointer to **string** | Border colour | [optional] 
-**BorderWidth** | Pointer to **int32** | Border width (px) | [optional] 
+**BorderWidth** | Pointer to **int32** | Border width (px, 0 to 8) | [optional] 
 **BorderStyle** | Pointer to **string** | Border style | [optional] 
-**Radius** | Pointer to **int32** | Radius (px) | [optional] 
-**PaddingY** | Pointer to **int32** | Padding (vertical) (px) | [optional] 
-**PaddingX** | Pointer to **int32** | Padding (horizontal) (px) | [optional] 
+**Radius** | Pointer to **int32** | Radius (px, 0 to 40) | [optional] 
+**PaddingY** | Pointer to **int32** | Padding (vertical) (px, 0 to 32) | [optional] 
+**PaddingX** | Pointer to **int32** | Padding (horizontal) (px, 0 to 40) | [optional] 
 **FocusColor** | Pointer to **string** | Focus ring colour | [optional] 
-**FocusWidth** | Pointer to **int32** | Focus ring width (px) | [optional] 
-**FocusOffset** | Pointer to **int32** | Focus ring offset (px) | [optional] 
+**FocusWidth** | Pointer to **int32** | Focus ring width (px, 0 to 8) | [optional] 
+**FocusOffset** | Pointer to **int32** | Focus ring offset (px, -4 to 8) | [optional] 
 **Shadow** | Pointer to **string** | Shadow | [optional] 
-**Blur** | Pointer to **int32** | Glass blur (px) | [optional] 
+**Blur** | Pointer to **int32** | Glass blur (px, 0 to 40) | [optional] 
 **ErrorColor** | Pointer to **string** | Error colour | [optional] 
 **Scheme** | Pointer to **string** | Date/time picker scheme | [optional] 
+**FontSize** | Pointer to **int32** | Text size (px, 12 to 20) | [optional] 
+**HoverBorderColor** | Pointer to **string** | Border colour on hover | [optional] 
+**LabelColor** | Pointer to **string** | Label colour | [optional] 
+**LabelSize** | Pointer to **int32** | Label size (px, 10 to 18) | [optional] 
 
 ## Methods
 
@@ -439,6 +443,106 @@ SetScheme sets Scheme field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasScheme() bool`
 
 HasScheme returns a boolean if a field has been set.
+
+### GetFontSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetFontSize() int32`
+
+GetFontSize returns the FontSize field if non-nil, zero value otherwise.
+
+### GetFontSizeOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetFontSizeOk() (*int32, bool)`
+
+GetFontSizeOk returns a tuple with the FontSize field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFontSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetFontSize(v int32)`
+
+SetFontSize sets FontSize field to given value.
+
+### HasFontSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasFontSize() bool`
+
+HasFontSize returns a boolean if a field has been set.
+
+### GetHoverBorderColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetHoverBorderColor() string`
+
+GetHoverBorderColor returns the HoverBorderColor field if non-nil, zero value otherwise.
+
+### GetHoverBorderColorOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetHoverBorderColorOk() (*string, bool)`
+
+GetHoverBorderColorOk returns a tuple with the HoverBorderColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHoverBorderColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetHoverBorderColor(v string)`
+
+SetHoverBorderColor sets HoverBorderColor field to given value.
+
+### HasHoverBorderColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasHoverBorderColor() bool`
+
+HasHoverBorderColor returns a boolean if a field has been set.
+
+### GetLabelColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelColor() string`
+
+GetLabelColor returns the LabelColor field if non-nil, zero value otherwise.
+
+### GetLabelColorOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelColorOk() (*string, bool)`
+
+GetLabelColorOk returns a tuple with the LabelColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabelColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetLabelColor(v string)`
+
+SetLabelColor sets LabelColor field to given value.
+
+### HasLabelColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasLabelColor() bool`
+
+HasLabelColor returns a boolean if a field has been set.
+
+### GetLabelSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelSize() int32`
+
+GetLabelSize returns the LabelSize field if non-nil, zero value otherwise.
+
+### GetLabelSizeOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) GetLabelSizeOk() (*int32, bool)`
+
+GetLabelSizeOk returns a tuple with the LabelSize field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabelSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) SetLabelSize(v int32)`
+
+SetLabelSize sets LabelSize field to given value.
+
+### HasLabelSize
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsInputs) HasLabelSize() bool`
+
+HasLabelSize returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

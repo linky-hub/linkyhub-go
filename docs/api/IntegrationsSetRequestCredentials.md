@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **PublicationId** | Pointer to **string** |  | [optional] 
 **WebhookUrl** | Pointer to **string** |  | [optional] 
 **WebhookSecret** | Pointer to **string** |  | [optional] 
+**TagApiKey** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -179,6 +180,31 @@ SetWebhookSecret sets WebhookSecret field to given value.
 `func (o *IntegrationsSetRequestCredentials) HasWebhookSecret() bool`
 
 HasWebhookSecret returns a boolean if a field has been set.
+
+### GetTagApiKey
+
+`func (o *IntegrationsSetRequestCredentials) GetTagApiKey() string`
+
+GetTagApiKey returns the TagApiKey field if non-nil, zero value otherwise.
+
+### GetTagApiKeyOk
+
+`func (o *IntegrationsSetRequestCredentials) GetTagApiKeyOk() (*string, bool)`
+
+GetTagApiKeyOk returns a tuple with the TagApiKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTagApiKey
+
+`func (o *IntegrationsSetRequestCredentials) SetTagApiKey(v string)`
+
+SetTagApiKey sets TagApiKey field to given value.
+
+### HasTagApiKey
+
+`func (o *IntegrationsSetRequestCredentials) HasTagApiKey() bool`
+
+HasTagApiKey returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

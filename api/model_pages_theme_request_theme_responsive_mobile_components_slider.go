@@ -20,16 +20,16 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsSlider{}
 // PagesThemeRequestThemeResponsiveMobileComponentsSlider struct for PagesThemeRequestThemeResponsiveMobileComponentsSlider
 type PagesThemeRequestThemeResponsiveMobileComponentsSlider struct {
 	// Track
-	Track *string `json:"track,omitempty"`
+	Track *string `json:"track,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Fill
-	Fill *string `json:"fill,omitempty"`
+	Fill *string `json:"fill,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Thumb
-	Thumb *string `json:"thumb,omitempty"`
-	// Track height (px)
+	Thumb *string `json:"thumb,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Track height (px, 2 to 16)
 	TrackHeight *int32 `json:"trackHeight,omitempty"`
-	// Thumb size (px)
+	// Thumb size (px, 8 to 32)
 	ThumbSize *int32 `json:"thumbSize,omitempty"`
-	// Thumb radius (px)
+	// Thumb radius (px, 0 to 16)
 	ThumbRadius *int32 `json:"thumbRadius,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

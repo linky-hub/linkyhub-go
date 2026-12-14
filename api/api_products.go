@@ -299,7 +299,7 @@ func (r ApiProductsFilesAddRequest) Execute() (map[string]interface{}, *http.Res
 }
 
 /*
-ProductsFilesAdd Attach a file buyers receive after paying (multipart, part \"file\").
+ProductsFilesAdd Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param productId

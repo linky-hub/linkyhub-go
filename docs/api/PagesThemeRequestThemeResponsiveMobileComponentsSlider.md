@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **Track** | Pointer to **string** | Track | [optional] 
 **Fill** | Pointer to **string** | Fill | [optional] 
 **Thumb** | Pointer to **string** | Thumb | [optional] 
-**TrackHeight** | Pointer to **int32** | Track height (px) | [optional] 
-**ThumbSize** | Pointer to **int32** | Thumb size (px) | [optional] 
-**ThumbRadius** | Pointer to **int32** | Thumb radius (px) | [optional] 
+**TrackHeight** | Pointer to **int32** | Track height (px, 2 to 16) | [optional] 
+**ThumbSize** | Pointer to **int32** | Thumb size (px, 8 to 32) | [optional] 
+**ThumbRadius** | Pointer to **int32** | Thumb radius (px, 0 to 16) | [optional] 
 
 ## Methods
 
