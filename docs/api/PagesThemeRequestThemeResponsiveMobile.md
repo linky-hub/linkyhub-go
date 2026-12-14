@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BackgroundType** | Pointer to **string** |  | [optional] 
-**BackgroundColor** | Pointer to **string** |  | [optional] 
+**BackgroundColor** | Pointer to **NullableString** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. | [optional] 
 **BackgroundImageUrl** | Pointer to **NullableString** |  | [optional] 
 **BackgroundVideoUrl** | Pointer to **NullableString** |  | [optional] 
 **BackgroundConfig** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -82,6 +82,16 @@ SetBackgroundColor sets BackgroundColor field to given value.
 
 HasBackgroundColor returns a boolean if a field has been set.
 
+### SetBackgroundColorNil
+
+`func (o *PagesThemeRequestThemeResponsiveMobile) SetBackgroundColorNil(b bool)`
+
+ SetBackgroundColorNil sets the value for BackgroundColor to be an explicit nil
+
+### UnsetBackgroundColor
+`func (o *PagesThemeRequestThemeResponsiveMobile) UnsetBackgroundColor()`
+
+UnsetBackgroundColor ensures that no value is present for BackgroundColor, not even an explicit nil
 ### GetBackgroundImageUrl
 
 `func (o *PagesThemeRequestThemeResponsiveMobile) GetBackgroundImageUrl() string`

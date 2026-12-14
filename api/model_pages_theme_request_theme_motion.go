@@ -21,10 +21,10 @@ var _ MappedNullable = &PagesThemeRequestThemeMotion{}
 type PagesThemeRequestThemeMotion struct {
 	// none turns every effect off; visitors who prefer reduced motion always get none.
 	Level *string `json:"level,omitempty"`
-	// Blocks fade in as they scroll into view.
-	Reveal *bool `json:"reveal,omitempty"`
+	Reveal *PagesThemeRequestThemeMotionReveal `json:"reveal,omitempty"`
 	// A thin bar at the top that fills as the visitor scrolls.
 	ProgressBar *bool `json:"progressBar,omitempty"`
+	Progress *PagesThemeRequestThemeMotionProgress `json:"progress,omitempty"`
 	// A skippable opening: the avatar (logo) or the display name, once per visit.
 	Intro *string `json:"intro,omitempty"`
 	// The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
@@ -35,13 +35,26 @@ type PagesThemeRequestThemeMotion struct {
 	IntroDurationMs *int32 `json:"introDurationMs,omitempty"`
 	// session: once per visit; always: on every page load.
 	IntroRepeat *string `json:"introRepeat,omitempty"`
+	IntroStyle *PagesThemeRequestThemeMotionIntroStyle `json:"introStyle,omitempty"`
 	// Desktop only; the system cursor stays usable.
 	Cursor *string `json:"cursor,omitempty"`
 	CursorEmoji *string `json:"cursorEmoji,omitempty"`
+	CursorStyle *PagesThemeRequestThemeMotionCursorStyle `json:"cursorStyle,omitempty"`
 	// Fading dots behind the pointer; full level only.
 	CursorTrail *bool `json:"cursorTrail,omitempty"`
-	// Shows a light/dark switch that sets data-lh-scheme on the page.
+	Trail *PagesThemeRequestThemeMotionTrail `json:"trail,omitempty"`
+	// Global switch for effects (page defaults and every block style.effects); false turns them all off.
+	Effects *bool `json:"effects,omitempty"`
+	// A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+	EffectsPreset *string `json:"effectsPreset,omitempty"`
+	EffectsDefaults *PagesThemeRequestThemeMotionEffectsDefaults `json:"effectsDefaults,omitempty"`
+	// Multiplies every effect's intensity; 0 turns them off.
+	EffectsIntensity *float32 `json:"effectsIntensity,omitempty"`
+	// Speeds every effect up (2 = twice as fast) or down (0.5 = half speed).
+	EffectsSpeed *float32 `json:"effectsSpeed,omitempty"`
+	// Legacy: same as scheme.toggle.enabled.
 	ColorSchemeToggle *bool `json:"colorSchemeToggle,omitempty"`
+	Scheme *PagesThemeRequestThemeMotionScheme `json:"scheme,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,9 +110,9 @@ func (o *PagesThemeRequestThemeMotion) SetLevel(v string) {
 }
 
 // GetReveal returns the Reveal field value if set, zero value otherwise.
-func (o *PagesThemeRequestThemeMotion) GetReveal() bool {
+func (o *PagesThemeRequestThemeMotion) GetReveal() PagesThemeRequestThemeMotionReveal {
 	if o == nil || IsNil(o.Reveal) {
-		var ret bool
+		var ret PagesThemeRequestThemeMotionReveal
 		return ret
 	}
 	return *o.Reveal
@@ -107,7 +120,7 @@ func (o *PagesThemeRequestThemeMotion) GetReveal() bool {
 
 // GetRevealOk returns a tuple with the Reveal field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PagesThemeRequestThemeMotion) GetRevealOk() (*bool, bool) {
+func (o *PagesThemeRequestThemeMotion) GetRevealOk() (*PagesThemeRequestThemeMotionReveal, bool) {
 	if o == nil || IsNil(o.Reveal) {
 		return nil, false
 	}
@@ -123,8 +136,8 @@ func (o *PagesThemeRequestThemeMotion) HasReveal() bool {
 	return false
 }
 
-// SetReveal gets a reference to the given bool and assigns it to the Reveal field.
-func (o *PagesThemeRequestThemeMotion) SetReveal(v bool) {
+// SetReveal gets a reference to the given PagesThemeRequestThemeMotionReveal and assigns it to the Reveal field.
+func (o *PagesThemeRequestThemeMotion) SetReveal(v PagesThemeRequestThemeMotionReveal) {
 	o.Reveal = &v
 }
 
@@ -158,6 +171,38 @@ func (o *PagesThemeRequestThemeMotion) HasProgressBar() bool {
 // SetProgressBar gets a reference to the given bool and assigns it to the ProgressBar field.
 func (o *PagesThemeRequestThemeMotion) SetProgressBar(v bool) {
 	o.ProgressBar = &v
+}
+
+// GetProgress returns the Progress field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetProgress() PagesThemeRequestThemeMotionProgress {
+	if o == nil || IsNil(o.Progress) {
+		var ret PagesThemeRequestThemeMotionProgress
+		return ret
+	}
+	return *o.Progress
+}
+
+// GetProgressOk returns a tuple with the Progress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetProgressOk() (*PagesThemeRequestThemeMotionProgress, bool) {
+	if o == nil || IsNil(o.Progress) {
+		return nil, false
+	}
+	return o.Progress, true
+}
+
+// HasProgress returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasProgress() bool {
+	if o != nil && !IsNil(o.Progress) {
+		return true
+	}
+
+	return false
+}
+
+// SetProgress gets a reference to the given PagesThemeRequestThemeMotionProgress and assigns it to the Progress field.
+func (o *PagesThemeRequestThemeMotion) SetProgress(v PagesThemeRequestThemeMotionProgress) {
+	o.Progress = &v
 }
 
 // GetIntro returns the Intro field value if set, zero value otherwise.
@@ -352,6 +397,38 @@ func (o *PagesThemeRequestThemeMotion) SetIntroRepeat(v string) {
 	o.IntroRepeat = &v
 }
 
+// GetIntroStyle returns the IntroStyle field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetIntroStyle() PagesThemeRequestThemeMotionIntroStyle {
+	if o == nil || IsNil(o.IntroStyle) {
+		var ret PagesThemeRequestThemeMotionIntroStyle
+		return ret
+	}
+	return *o.IntroStyle
+}
+
+// GetIntroStyleOk returns a tuple with the IntroStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetIntroStyleOk() (*PagesThemeRequestThemeMotionIntroStyle, bool) {
+	if o == nil || IsNil(o.IntroStyle) {
+		return nil, false
+	}
+	return o.IntroStyle, true
+}
+
+// HasIntroStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasIntroStyle() bool {
+	if o != nil && !IsNil(o.IntroStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetIntroStyle gets a reference to the given PagesThemeRequestThemeMotionIntroStyle and assigns it to the IntroStyle field.
+func (o *PagesThemeRequestThemeMotion) SetIntroStyle(v PagesThemeRequestThemeMotionIntroStyle) {
+	o.IntroStyle = &v
+}
+
 // GetCursor returns the Cursor field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeMotion) GetCursor() string {
 	if o == nil || IsNil(o.Cursor) {
@@ -416,6 +493,38 @@ func (o *PagesThemeRequestThemeMotion) SetCursorEmoji(v string) {
 	o.CursorEmoji = &v
 }
 
+// GetCursorStyle returns the CursorStyle field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetCursorStyle() PagesThemeRequestThemeMotionCursorStyle {
+	if o == nil || IsNil(o.CursorStyle) {
+		var ret PagesThemeRequestThemeMotionCursorStyle
+		return ret
+	}
+	return *o.CursorStyle
+}
+
+// GetCursorStyleOk returns a tuple with the CursorStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetCursorStyleOk() (*PagesThemeRequestThemeMotionCursorStyle, bool) {
+	if o == nil || IsNil(o.CursorStyle) {
+		return nil, false
+	}
+	return o.CursorStyle, true
+}
+
+// HasCursorStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasCursorStyle() bool {
+	if o != nil && !IsNil(o.CursorStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetCursorStyle gets a reference to the given PagesThemeRequestThemeMotionCursorStyle and assigns it to the CursorStyle field.
+func (o *PagesThemeRequestThemeMotion) SetCursorStyle(v PagesThemeRequestThemeMotionCursorStyle) {
+	o.CursorStyle = &v
+}
+
 // GetCursorTrail returns the CursorTrail field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeMotion) GetCursorTrail() bool {
 	if o == nil || IsNil(o.CursorTrail) {
@@ -446,6 +555,198 @@ func (o *PagesThemeRequestThemeMotion) HasCursorTrail() bool {
 // SetCursorTrail gets a reference to the given bool and assigns it to the CursorTrail field.
 func (o *PagesThemeRequestThemeMotion) SetCursorTrail(v bool) {
 	o.CursorTrail = &v
+}
+
+// GetTrail returns the Trail field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetTrail() PagesThemeRequestThemeMotionTrail {
+	if o == nil || IsNil(o.Trail) {
+		var ret PagesThemeRequestThemeMotionTrail
+		return ret
+	}
+	return *o.Trail
+}
+
+// GetTrailOk returns a tuple with the Trail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetTrailOk() (*PagesThemeRequestThemeMotionTrail, bool) {
+	if o == nil || IsNil(o.Trail) {
+		return nil, false
+	}
+	return o.Trail, true
+}
+
+// HasTrail returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasTrail() bool {
+	if o != nil && !IsNil(o.Trail) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrail gets a reference to the given PagesThemeRequestThemeMotionTrail and assigns it to the Trail field.
+func (o *PagesThemeRequestThemeMotion) SetTrail(v PagesThemeRequestThemeMotionTrail) {
+	o.Trail = &v
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetEffects() bool {
+	if o == nil || IsNil(o.Effects) {
+		var ret bool
+		return ret
+	}
+	return *o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetEffectsOk() (*bool, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given bool and assigns it to the Effects field.
+func (o *PagesThemeRequestThemeMotion) SetEffects(v bool) {
+	o.Effects = &v
+}
+
+// GetEffectsPreset returns the EffectsPreset field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetEffectsPreset() string {
+	if o == nil || IsNil(o.EffectsPreset) {
+		var ret string
+		return ret
+	}
+	return *o.EffectsPreset
+}
+
+// GetEffectsPresetOk returns a tuple with the EffectsPreset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetEffectsPresetOk() (*string, bool) {
+	if o == nil || IsNil(o.EffectsPreset) {
+		return nil, false
+	}
+	return o.EffectsPreset, true
+}
+
+// HasEffectsPreset returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasEffectsPreset() bool {
+	if o != nil && !IsNil(o.EffectsPreset) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectsPreset gets a reference to the given string and assigns it to the EffectsPreset field.
+func (o *PagesThemeRequestThemeMotion) SetEffectsPreset(v string) {
+	o.EffectsPreset = &v
+}
+
+// GetEffectsDefaults returns the EffectsDefaults field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetEffectsDefaults() PagesThemeRequestThemeMotionEffectsDefaults {
+	if o == nil || IsNil(o.EffectsDefaults) {
+		var ret PagesThemeRequestThemeMotionEffectsDefaults
+		return ret
+	}
+	return *o.EffectsDefaults
+}
+
+// GetEffectsDefaultsOk returns a tuple with the EffectsDefaults field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetEffectsDefaultsOk() (*PagesThemeRequestThemeMotionEffectsDefaults, bool) {
+	if o == nil || IsNil(o.EffectsDefaults) {
+		return nil, false
+	}
+	return o.EffectsDefaults, true
+}
+
+// HasEffectsDefaults returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasEffectsDefaults() bool {
+	if o != nil && !IsNil(o.EffectsDefaults) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectsDefaults gets a reference to the given PagesThemeRequestThemeMotionEffectsDefaults and assigns it to the EffectsDefaults field.
+func (o *PagesThemeRequestThemeMotion) SetEffectsDefaults(v PagesThemeRequestThemeMotionEffectsDefaults) {
+	o.EffectsDefaults = &v
+}
+
+// GetEffectsIntensity returns the EffectsIntensity field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetEffectsIntensity() float32 {
+	if o == nil || IsNil(o.EffectsIntensity) {
+		var ret float32
+		return ret
+	}
+	return *o.EffectsIntensity
+}
+
+// GetEffectsIntensityOk returns a tuple with the EffectsIntensity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetEffectsIntensityOk() (*float32, bool) {
+	if o == nil || IsNil(o.EffectsIntensity) {
+		return nil, false
+	}
+	return o.EffectsIntensity, true
+}
+
+// HasEffectsIntensity returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasEffectsIntensity() bool {
+	if o != nil && !IsNil(o.EffectsIntensity) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectsIntensity gets a reference to the given float32 and assigns it to the EffectsIntensity field.
+func (o *PagesThemeRequestThemeMotion) SetEffectsIntensity(v float32) {
+	o.EffectsIntensity = &v
+}
+
+// GetEffectsSpeed returns the EffectsSpeed field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetEffectsSpeed() float32 {
+	if o == nil || IsNil(o.EffectsSpeed) {
+		var ret float32
+		return ret
+	}
+	return *o.EffectsSpeed
+}
+
+// GetEffectsSpeedOk returns a tuple with the EffectsSpeed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetEffectsSpeedOk() (*float32, bool) {
+	if o == nil || IsNil(o.EffectsSpeed) {
+		return nil, false
+	}
+	return o.EffectsSpeed, true
+}
+
+// HasEffectsSpeed returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasEffectsSpeed() bool {
+	if o != nil && !IsNil(o.EffectsSpeed) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectsSpeed gets a reference to the given float32 and assigns it to the EffectsSpeed field.
+func (o *PagesThemeRequestThemeMotion) SetEffectsSpeed(v float32) {
+	o.EffectsSpeed = &v
 }
 
 // GetColorSchemeToggle returns the ColorSchemeToggle field value if set, zero value otherwise.
@@ -480,6 +781,38 @@ func (o *PagesThemeRequestThemeMotion) SetColorSchemeToggle(v bool) {
 	o.ColorSchemeToggle = &v
 }
 
+// GetScheme returns the Scheme field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeMotion) GetScheme() PagesThemeRequestThemeMotionScheme {
+	if o == nil || IsNil(o.Scheme) {
+		var ret PagesThemeRequestThemeMotionScheme
+		return ret
+	}
+	return *o.Scheme
+}
+
+// GetSchemeOk returns a tuple with the Scheme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeMotion) GetSchemeOk() (*PagesThemeRequestThemeMotionScheme, bool) {
+	if o == nil || IsNil(o.Scheme) {
+		return nil, false
+	}
+	return o.Scheme, true
+}
+
+// HasScheme returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeMotion) HasScheme() bool {
+	if o != nil && !IsNil(o.Scheme) {
+		return true
+	}
+
+	return false
+}
+
+// SetScheme gets a reference to the given PagesThemeRequestThemeMotionScheme and assigns it to the Scheme field.
+func (o *PagesThemeRequestThemeMotion) SetScheme(v PagesThemeRequestThemeMotionScheme) {
+	o.Scheme = &v
+}
+
 func (o PagesThemeRequestThemeMotion) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -499,6 +832,9 @@ func (o PagesThemeRequestThemeMotion) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProgressBar) {
 		toSerialize["progressBar"] = o.ProgressBar
 	}
+	if !IsNil(o.Progress) {
+		toSerialize["progress"] = o.Progress
+	}
 	if !IsNil(o.Intro) {
 		toSerialize["intro"] = o.Intro
 	}
@@ -517,17 +853,44 @@ func (o PagesThemeRequestThemeMotion) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IntroRepeat) {
 		toSerialize["introRepeat"] = o.IntroRepeat
 	}
+	if !IsNil(o.IntroStyle) {
+		toSerialize["introStyle"] = o.IntroStyle
+	}
 	if !IsNil(o.Cursor) {
 		toSerialize["cursor"] = o.Cursor
 	}
 	if !IsNil(o.CursorEmoji) {
 		toSerialize["cursorEmoji"] = o.CursorEmoji
 	}
+	if !IsNil(o.CursorStyle) {
+		toSerialize["cursorStyle"] = o.CursorStyle
+	}
 	if !IsNil(o.CursorTrail) {
 		toSerialize["cursorTrail"] = o.CursorTrail
 	}
+	if !IsNil(o.Trail) {
+		toSerialize["trail"] = o.Trail
+	}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
+	}
+	if !IsNil(o.EffectsPreset) {
+		toSerialize["effectsPreset"] = o.EffectsPreset
+	}
+	if !IsNil(o.EffectsDefaults) {
+		toSerialize["effectsDefaults"] = o.EffectsDefaults
+	}
+	if !IsNil(o.EffectsIntensity) {
+		toSerialize["effectsIntensity"] = o.EffectsIntensity
+	}
+	if !IsNil(o.EffectsSpeed) {
+		toSerialize["effectsSpeed"] = o.EffectsSpeed
+	}
 	if !IsNil(o.ColorSchemeToggle) {
 		toSerialize["colorSchemeToggle"] = o.ColorSchemeToggle
+	}
+	if !IsNil(o.Scheme) {
+		toSerialize["scheme"] = o.Scheme
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -554,16 +917,26 @@ func (o *PagesThemeRequestThemeMotion) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "level")
 		delete(additionalProperties, "reveal")
 		delete(additionalProperties, "progressBar")
+		delete(additionalProperties, "progress")
 		delete(additionalProperties, "intro")
 		delete(additionalProperties, "introSkip")
 		delete(additionalProperties, "introSkipLabel")
 		delete(additionalProperties, "introSkipPosition")
 		delete(additionalProperties, "introDurationMs")
 		delete(additionalProperties, "introRepeat")
+		delete(additionalProperties, "introStyle")
 		delete(additionalProperties, "cursor")
 		delete(additionalProperties, "cursorEmoji")
+		delete(additionalProperties, "cursorStyle")
 		delete(additionalProperties, "cursorTrail")
+		delete(additionalProperties, "trail")
+		delete(additionalProperties, "effects")
+		delete(additionalProperties, "effectsPreset")
+		delete(additionalProperties, "effectsDefaults")
+		delete(additionalProperties, "effectsIntensity")
+		delete(additionalProperties, "effectsSpeed")
 		delete(additionalProperties, "colorSchemeToggle")
+		delete(additionalProperties, "scheme")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -4,34 +4,58 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Corners** | Pointer to **string** | Corners | [optional] 
+**Roundness** | Pointer to **int32** | Corner roundness (px, 0 to 48) | [optional] 
 **CardBg** | Pointer to **string** | Card background | [optional] 
 **CardBorder** | Pointer to **string** | Card border | [optional] 
-**CardBorderWidth** | Pointer to **int32** | Card border width (px) | [optional] 
-**CardRadius** | Pointer to **int32** | Card radius (px) | [optional] 
+**CardBorderWidth** | Pointer to **int32** | Card border width (px, 0 to 8) | [optional] 
+**CardRadius** | Pointer to **int32** | Card radius (px, 0 to 48) | [optional] 
 **CardShadow** | Pointer to **string** | Card shadow | [optional] 
-**CardBlur** | Pointer to **int32** | Card glass blur (px) | [optional] 
+**CardBlur** | Pointer to **int32** | Card glass blur (px, 0 to 40) | [optional] 
+**OutlineColor** | Pointer to **string** | Outline base colour (cards, tiles, chips; default the text colour) | [optional] 
+**OutlineStrength** | Pointer to **string** | Outline strength (% of built-in; keeps weak/normal/hover steps) | [optional] 
+**TintBg** | Pointer to **string** | Tint base colour (tiles, rows, placeholders; default the text colour) | [optional] 
+**TintStrength** | Pointer to **string** | Tint strength (% of built-in; keeps the steps) | [optional] 
+**FloatShadow** | Pointer to **string** | Floating element shadow (buttons, popovers) | [optional] 
+**ShadowColor** | Pointer to **string** | Shadow colour (every shadow preset) | [optional] 
+**ShadowStrength** | Pointer to **int32** | Shadow strength (%, 0 to 200) | [optional] 
+**ScrimBg** | Pointer to **string** | Scrim on media (labels, overlays) | [optional] 
+**ScrimText** | Pointer to **string** | Text on scrim | [optional] 
+**MediaBg** | Pointer to **string** | Media letterbox background | [optional] 
 **DividerColor** | Pointer to **string** | Divider colour | [optional] 
-**DividerWidth** | Pointer to **int32** | Divider width (px) | [optional] 
+**DividerWidth** | Pointer to **int32** | Divider width (px, 0 to 8) | [optional] 
 **DividerStyle** | Pointer to **string** | Divider style | [optional] 
 **ChipBg** | Pointer to **string** | Badge/chip background | [optional] 
 **ChipText** | Pointer to **string** | Badge/chip text | [optional] 
 **ChipActiveBg** | Pointer to **string** | Selected chip background | [optional] 
 **ChipActiveText** | Pointer to **string** | Selected chip text | [optional] 
-**ChipRadius** | Pointer to **int32** | Chip radius (px) | [optional] 
+**ChipRadius** | Pointer to **int32** | Chip radius (px, 0 to 40) | [optional] 
 **TooltipBg** | Pointer to **string** | Tooltip background | [optional] 
 **TooltipText** | Pointer to **string** | Tooltip text | [optional] 
-**TooltipRadius** | Pointer to **int32** | Tooltip radius (px) | [optional] 
+**TooltipRadius** | Pointer to **int32** | Tooltip radius (px, 0 to 24) | [optional] 
 **Overlay** | Pointer to **string** | Modal overlay | [optional] 
-**OverlayBlur** | Pointer to **int32** | Modal overlay blur (px) | [optional] 
+**OverlayBlur** | Pointer to **int32** | Modal overlay blur (px, 0 to 40) | [optional] 
+**LightboxBg** | Pointer to **string** | Full-screen image backdrop (unset &#x3D; modal overlay) | [optional] 
+**LightboxBlur** | Pointer to **int32** | Full-screen image backdrop blur (px, 0 to 24) | [optional] 
 **ModalBg** | Pointer to **string** | Modal background | [optional] 
-**ModalRadius** | Pointer to **int32** | Modal radius (px) | [optional] 
+**ModalText** | Pointer to **string** | Modal text | [optional] 
+**ModalRadius** | Pointer to **int32** | Modal radius (px, 0 to 48) | [optional] 
 **ModalAnimation** | Pointer to **string** | Modal entrance | [optional] 
+**ModalMs** | Pointer to **int32** | Modal entrance duration (ms, 0 to 800) | [optional] 
 **ToastBg** | Pointer to **string** | Toast background | [optional] 
 **ToastText** | Pointer to **string** | Toast text | [optional] 
-**ToastRadius** | Pointer to **int32** | Toast radius (px) | [optional] 
+**ToastRadius** | Pointer to **int32** | Toast radius (px, 0 to 32) | [optional] 
+**ToastPosition** | Pointer to **string** | Toast position | [optional] 
+**ToastOffset** | Pointer to **int32** | Toast distance from the screen edge (px, 0 to 96) | [optional] 
+**ToastDurationMs** | Pointer to **int32** | Toast shows for (ms, 1000 to 15000) | [optional] 
+**ToastErrorBg** | Pointer to **string** | Error toast background (unset &#x3D; the error colour) | [optional] 
+**ToastErrorText** | Pointer to **string** | Error toast text | [optional] 
 **SkeletonBase** | Pointer to **string** | Loading shimmer base | [optional] 
 **SkeletonShine** | Pointer to **string** | Loading shimmer shine | [optional] 
-**SkeletonRadius** | Pointer to **int32** | Loading shimmer radius (px) | [optional] 
+**SkeletonRadius** | Pointer to **int32** | Loading shimmer radius (px, 0 to 32) | [optional] 
+**SkeletonStyle** | Pointer to **string** | Loading placeholder animation | [optional] 
+**SkeletonMs** | Pointer to **int32** | Loading placeholder cycle (ms, 600 to 4000) | [optional] 
+**CardHover** | Pointer to **string** | Card hover | [optional] 
 
 ## Methods
 
@@ -51,6 +75,56 @@ will change when the set of required properties is changed
 NewPagesThemeRequestThemeResponsiveMobileComponentsSurfacesWithDefaults instantiates a new PagesThemeRequestThemeResponsiveMobileComponentsSurfaces object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCorners
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCorners() string`
+
+GetCorners returns the Corners field if non-nil, zero value otherwise.
+
+### GetCornersOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCornersOk() (*string, bool)`
+
+GetCornersOk returns a tuple with the Corners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCorners
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetCorners(v string)`
+
+SetCorners sets Corners field to given value.
+
+### HasCorners
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasCorners() bool`
+
+HasCorners returns a boolean if a field has been set.
+
+### GetRoundness
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetRoundness() int32`
+
+GetRoundness returns the Roundness field if non-nil, zero value otherwise.
+
+### GetRoundnessOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetRoundnessOk() (*int32, bool)`
+
+GetRoundnessOk returns a tuple with the Roundness field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRoundness
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetRoundness(v int32)`
+
+SetRoundness sets Roundness field to given value.
+
+### HasRoundness
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasRoundness() bool`
+
+HasRoundness returns a boolean if a field has been set.
 
 ### GetCardBg
 
@@ -201,6 +275,256 @@ SetCardBlur sets CardBlur field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasCardBlur() bool`
 
 HasCardBlur returns a boolean if a field has been set.
+
+### GetOutlineColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineColor() string`
+
+GetOutlineColor returns the OutlineColor field if non-nil, zero value otherwise.
+
+### GetOutlineColorOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineColorOk() (*string, bool)`
+
+GetOutlineColorOk returns a tuple with the OutlineColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutlineColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetOutlineColor(v string)`
+
+SetOutlineColor sets OutlineColor field to given value.
+
+### HasOutlineColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasOutlineColor() bool`
+
+HasOutlineColor returns a boolean if a field has been set.
+
+### GetOutlineStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineStrength() string`
+
+GetOutlineStrength returns the OutlineStrength field if non-nil, zero value otherwise.
+
+### GetOutlineStrengthOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineStrengthOk() (*string, bool)`
+
+GetOutlineStrengthOk returns a tuple with the OutlineStrength field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutlineStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetOutlineStrength(v string)`
+
+SetOutlineStrength sets OutlineStrength field to given value.
+
+### HasOutlineStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasOutlineStrength() bool`
+
+HasOutlineStrength returns a boolean if a field has been set.
+
+### GetTintBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintBg() string`
+
+GetTintBg returns the TintBg field if non-nil, zero value otherwise.
+
+### GetTintBgOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintBgOk() (*string, bool)`
+
+GetTintBgOk returns a tuple with the TintBg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTintBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetTintBg(v string)`
+
+SetTintBg sets TintBg field to given value.
+
+### HasTintBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasTintBg() bool`
+
+HasTintBg returns a boolean if a field has been set.
+
+### GetTintStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintStrength() string`
+
+GetTintStrength returns the TintStrength field if non-nil, zero value otherwise.
+
+### GetTintStrengthOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintStrengthOk() (*string, bool)`
+
+GetTintStrengthOk returns a tuple with the TintStrength field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTintStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetTintStrength(v string)`
+
+SetTintStrength sets TintStrength field to given value.
+
+### HasTintStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasTintStrength() bool`
+
+HasTintStrength returns a boolean if a field has been set.
+
+### GetFloatShadow
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetFloatShadow() string`
+
+GetFloatShadow returns the FloatShadow field if non-nil, zero value otherwise.
+
+### GetFloatShadowOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetFloatShadowOk() (*string, bool)`
+
+GetFloatShadowOk returns a tuple with the FloatShadow field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFloatShadow
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetFloatShadow(v string)`
+
+SetFloatShadow sets FloatShadow field to given value.
+
+### HasFloatShadow
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasFloatShadow() bool`
+
+HasFloatShadow returns a boolean if a field has been set.
+
+### GetShadowColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowColor() string`
+
+GetShadowColor returns the ShadowColor field if non-nil, zero value otherwise.
+
+### GetShadowColorOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowColorOk() (*string, bool)`
+
+GetShadowColorOk returns a tuple with the ShadowColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShadowColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetShadowColor(v string)`
+
+SetShadowColor sets ShadowColor field to given value.
+
+### HasShadowColor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasShadowColor() bool`
+
+HasShadowColor returns a boolean if a field has been set.
+
+### GetShadowStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowStrength() int32`
+
+GetShadowStrength returns the ShadowStrength field if non-nil, zero value otherwise.
+
+### GetShadowStrengthOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowStrengthOk() (*int32, bool)`
+
+GetShadowStrengthOk returns a tuple with the ShadowStrength field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShadowStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetShadowStrength(v int32)`
+
+SetShadowStrength sets ShadowStrength field to given value.
+
+### HasShadowStrength
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasShadowStrength() bool`
+
+HasShadowStrength returns a boolean if a field has been set.
+
+### GetScrimBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimBg() string`
+
+GetScrimBg returns the ScrimBg field if non-nil, zero value otherwise.
+
+### GetScrimBgOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimBgOk() (*string, bool)`
+
+GetScrimBgOk returns a tuple with the ScrimBg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScrimBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetScrimBg(v string)`
+
+SetScrimBg sets ScrimBg field to given value.
+
+### HasScrimBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasScrimBg() bool`
+
+HasScrimBg returns a boolean if a field has been set.
+
+### GetScrimText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimText() string`
+
+GetScrimText returns the ScrimText field if non-nil, zero value otherwise.
+
+### GetScrimTextOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimTextOk() (*string, bool)`
+
+GetScrimTextOk returns a tuple with the ScrimText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScrimText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetScrimText(v string)`
+
+SetScrimText sets ScrimText field to given value.
+
+### HasScrimText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasScrimText() bool`
+
+HasScrimText returns a boolean if a field has been set.
+
+### GetMediaBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetMediaBg() string`
+
+GetMediaBg returns the MediaBg field if non-nil, zero value otherwise.
+
+### GetMediaBgOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetMediaBgOk() (*string, bool)`
+
+GetMediaBgOk returns a tuple with the MediaBg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMediaBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetMediaBg(v string)`
+
+SetMediaBg sets MediaBg field to given value.
+
+### HasMediaBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasMediaBg() bool`
+
+HasMediaBg returns a boolean if a field has been set.
 
 ### GetDividerColor
 
@@ -527,6 +851,56 @@ SetOverlayBlur sets OverlayBlur field to given value.
 
 HasOverlayBlur returns a boolean if a field has been set.
 
+### GetLightboxBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBg() string`
+
+GetLightboxBg returns the LightboxBg field if non-nil, zero value otherwise.
+
+### GetLightboxBgOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBgOk() (*string, bool)`
+
+GetLightboxBgOk returns a tuple with the LightboxBg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLightboxBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetLightboxBg(v string)`
+
+SetLightboxBg sets LightboxBg field to given value.
+
+### HasLightboxBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasLightboxBg() bool`
+
+HasLightboxBg returns a boolean if a field has been set.
+
+### GetLightboxBlur
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBlur() int32`
+
+GetLightboxBlur returns the LightboxBlur field if non-nil, zero value otherwise.
+
+### GetLightboxBlurOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBlurOk() (*int32, bool)`
+
+GetLightboxBlurOk returns a tuple with the LightboxBlur field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLightboxBlur
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetLightboxBlur(v int32)`
+
+SetLightboxBlur sets LightboxBlur field to given value.
+
+### HasLightboxBlur
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasLightboxBlur() bool`
+
+HasLightboxBlur returns a boolean if a field has been set.
+
 ### GetModalBg
 
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalBg() string`
@@ -551,6 +925,31 @@ SetModalBg sets ModalBg field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalBg() bool`
 
 HasModalBg returns a boolean if a field has been set.
+
+### GetModalText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalText() string`
+
+GetModalText returns the ModalText field if non-nil, zero value otherwise.
+
+### GetModalTextOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalTextOk() (*string, bool)`
+
+GetModalTextOk returns a tuple with the ModalText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModalText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetModalText(v string)`
+
+SetModalText sets ModalText field to given value.
+
+### HasModalText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalText() bool`
+
+HasModalText returns a boolean if a field has been set.
 
 ### GetModalRadius
 
@@ -601,6 +1000,31 @@ SetModalAnimation sets ModalAnimation field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalAnimation() bool`
 
 HasModalAnimation returns a boolean if a field has been set.
+
+### GetModalMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalMs() int32`
+
+GetModalMs returns the ModalMs field if non-nil, zero value otherwise.
+
+### GetModalMsOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalMsOk() (*int32, bool)`
+
+GetModalMsOk returns a tuple with the ModalMs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModalMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetModalMs(v int32)`
+
+SetModalMs sets ModalMs field to given value.
+
+### HasModalMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalMs() bool`
+
+HasModalMs returns a boolean if a field has been set.
 
 ### GetToastBg
 
@@ -677,6 +1101,131 @@ SetToastRadius sets ToastRadius field to given value.
 
 HasToastRadius returns a boolean if a field has been set.
 
+### GetToastPosition
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastPosition() string`
+
+GetToastPosition returns the ToastPosition field if non-nil, zero value otherwise.
+
+### GetToastPositionOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastPositionOk() (*string, bool)`
+
+GetToastPositionOk returns a tuple with the ToastPosition field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetToastPosition
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastPosition(v string)`
+
+SetToastPosition sets ToastPosition field to given value.
+
+### HasToastPosition
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastPosition() bool`
+
+HasToastPosition returns a boolean if a field has been set.
+
+### GetToastOffset
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastOffset() int32`
+
+GetToastOffset returns the ToastOffset field if non-nil, zero value otherwise.
+
+### GetToastOffsetOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastOffsetOk() (*int32, bool)`
+
+GetToastOffsetOk returns a tuple with the ToastOffset field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetToastOffset
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastOffset(v int32)`
+
+SetToastOffset sets ToastOffset field to given value.
+
+### HasToastOffset
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastOffset() bool`
+
+HasToastOffset returns a boolean if a field has been set.
+
+### GetToastDurationMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastDurationMs() int32`
+
+GetToastDurationMs returns the ToastDurationMs field if non-nil, zero value otherwise.
+
+### GetToastDurationMsOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastDurationMsOk() (*int32, bool)`
+
+GetToastDurationMsOk returns a tuple with the ToastDurationMs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetToastDurationMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastDurationMs(v int32)`
+
+SetToastDurationMs sets ToastDurationMs field to given value.
+
+### HasToastDurationMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastDurationMs() bool`
+
+HasToastDurationMs returns a boolean if a field has been set.
+
+### GetToastErrorBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorBg() string`
+
+GetToastErrorBg returns the ToastErrorBg field if non-nil, zero value otherwise.
+
+### GetToastErrorBgOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorBgOk() (*string, bool)`
+
+GetToastErrorBgOk returns a tuple with the ToastErrorBg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetToastErrorBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastErrorBg(v string)`
+
+SetToastErrorBg sets ToastErrorBg field to given value.
+
+### HasToastErrorBg
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastErrorBg() bool`
+
+HasToastErrorBg returns a boolean if a field has been set.
+
+### GetToastErrorText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorText() string`
+
+GetToastErrorText returns the ToastErrorText field if non-nil, zero value otherwise.
+
+### GetToastErrorTextOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorTextOk() (*string, bool)`
+
+GetToastErrorTextOk returns a tuple with the ToastErrorText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetToastErrorText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastErrorText(v string)`
+
+SetToastErrorText sets ToastErrorText field to given value.
+
+### HasToastErrorText
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastErrorText() bool`
+
+HasToastErrorText returns a boolean if a field has been set.
+
 ### GetSkeletonBase
 
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonBase() string`
@@ -751,6 +1300,81 @@ SetSkeletonRadius sets SkeletonRadius field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasSkeletonRadius() bool`
 
 HasSkeletonRadius returns a boolean if a field has been set.
+
+### GetSkeletonStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonStyle() string`
+
+GetSkeletonStyle returns the SkeletonStyle field if non-nil, zero value otherwise.
+
+### GetSkeletonStyleOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonStyleOk() (*string, bool)`
+
+GetSkeletonStyleOk returns a tuple with the SkeletonStyle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSkeletonStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetSkeletonStyle(v string)`
+
+SetSkeletonStyle sets SkeletonStyle field to given value.
+
+### HasSkeletonStyle
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasSkeletonStyle() bool`
+
+HasSkeletonStyle returns a boolean if a field has been set.
+
+### GetSkeletonMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonMs() int32`
+
+GetSkeletonMs returns the SkeletonMs field if non-nil, zero value otherwise.
+
+### GetSkeletonMsOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonMsOk() (*int32, bool)`
+
+GetSkeletonMsOk returns a tuple with the SkeletonMs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSkeletonMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetSkeletonMs(v int32)`
+
+SetSkeletonMs sets SkeletonMs field to given value.
+
+### HasSkeletonMs
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasSkeletonMs() bool`
+
+HasSkeletonMs returns a boolean if a field has been set.
+
+### GetCardHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCardHover() string`
+
+GetCardHover returns the CardHover field if non-nil, zero value otherwise.
+
+### GetCardHoverOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCardHoverOk() (*string, bool)`
+
+GetCardHoverOk returns a tuple with the CardHover field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCardHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetCardHover(v string)`
+
+SetCardHover sets CardHover field to given value.
+
+### HasCardHover
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasCardHover() bool`
+
+HasCardHover returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

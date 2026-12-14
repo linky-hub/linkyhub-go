@@ -22,6 +22,7 @@ var _ MappedNullable = &PagesApplyTemplateRequest{}
 type PagesApplyTemplateRequest struct {
 	// The template id.
 	TemplateId string `json:"templateId"`
+	Mode *string `json:"mode,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -69,6 +70,38 @@ func (o *PagesApplyTemplateRequest) SetTemplateId(v string) {
 	o.TemplateId = v
 }
 
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *PagesApplyTemplateRequest) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesApplyTemplateRequest) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *PagesApplyTemplateRequest) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *PagesApplyTemplateRequest) SetMode(v string) {
+	o.Mode = &v
+}
+
 func (o PagesApplyTemplateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -80,6 +113,9 @@ func (o PagesApplyTemplateRequest) MarshalJSON() ([]byte, error) {
 func (o PagesApplyTemplateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["templateId"] = o.TemplateId
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -124,6 +160,7 @@ func (o *PagesApplyTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "templateId")
+		delete(additionalProperties, "mode")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -124,7 +124,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -188,7 +188,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -316,7 +316,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -380,7 +380,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 

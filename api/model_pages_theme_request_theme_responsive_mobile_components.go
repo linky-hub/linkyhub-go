@@ -19,14 +19,28 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponents{}
 
 // PagesThemeRequestThemeResponsiveMobileComponents Component look overrides for this device (same shape as Theme.components).
 type PagesThemeRequestThemeResponsiveMobileComponents struct {
+	Text *PagesThemeRequestThemeResponsiveMobileComponentsText `json:"text,omitempty"`
 	Inputs *PagesThemeRequestThemeResponsiveMobileComponentsInputs `json:"inputs,omitempty"`
 	Controls *PagesThemeRequestThemeResponsiveMobileComponentsControls `json:"controls,omitempty"`
 	Slider *PagesThemeRequestThemeResponsiveMobileComponentsSlider `json:"slider,omitempty"`
 	Buttons *PagesThemeRequestThemeResponsiveMobileComponentsButtons `json:"buttons,omitempty"`
 	Page *PagesThemeRequestThemeResponsiveMobileComponentsPage `json:"page,omitempty"`
+	Scrollers *PagesThemeRequestThemeResponsiveMobileComponentsScrollers `json:"scrollers,omitempty"`
 	Surfaces *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces `json:"surfaces,omitempty"`
 	Widgets *PagesThemeRequestThemeResponsiveMobileComponentsWidgets `json:"widgets,omitempty"`
+	Commerce *PagesThemeRequestThemeResponsiveMobileComponentsCommerce `json:"commerce,omitempty"`
+	Sheet *PagesThemeRequestThemeResponsiveMobileComponentsSheet `json:"sheet,omitempty"`
+	Behaviour *PagesThemeRequestThemeResponsiveMobileComponentsBehaviour `json:"behaviour,omitempty"`
+	Overlay *PagesThemeRequestThemeResponsiveMobileComponentsOverlay `json:"overlay,omitempty"`
+	Disclosure *PagesThemeRequestThemeResponsiveMobileComponentsDisclosure `json:"disclosure,omitempty"`
+	Motion *PagesThemeRequestThemeResponsiveMobileComponentsMotion `json:"motion,omitempty"`
+	Feedback *PagesThemeRequestThemeResponsiveMobileComponentsFeedback `json:"feedback,omitempty"`
 	Spacing *PagesThemeRequestThemeResponsiveMobileComponentsSpacing `json:"spacing,omitempty"`
+	JumpNav *PagesThemeRequestThemeResponsiveMobileComponentsJumpNav `json:"jumpNav,omitempty"`
+	Look *PagesThemeRequestThemeResponsiveMobileComponentsLook `json:"look,omitempty"`
+	Media *PagesThemeRequestThemeResponsiveMobileComponentsMedia `json:"media,omitempty"`
+	Labels *PagesThemeRequestThemeResponsiveMobileComponentsLabels `json:"labels,omitempty"`
+	PageSettings *PagesThemeRequestThemeResponsiveMobileComponentsPageSettings `json:"pageSettings,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -47,6 +61,38 @@ func NewPagesThemeRequestThemeResponsiveMobileComponents() *PagesThemeRequestThe
 func NewPagesThemeRequestThemeResponsiveMobileComponentsWithDefaults() *PagesThemeRequestThemeResponsiveMobileComponents {
 	this := PagesThemeRequestThemeResponsiveMobileComponents{}
 	return &this
+}
+
+// GetText returns the Text field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetText() PagesThemeRequestThemeResponsiveMobileComponentsText {
+	if o == nil || IsNil(o.Text) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsText
+		return ret
+	}
+	return *o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetTextOk() (*PagesThemeRequestThemeResponsiveMobileComponentsText, bool) {
+	if o == nil || IsNil(o.Text) {
+		return nil, false
+	}
+	return o.Text, true
+}
+
+// HasText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasText() bool {
+	if o != nil && !IsNil(o.Text) {
+		return true
+	}
+
+	return false
+}
+
+// SetText gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsText and assigns it to the Text field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetText(v PagesThemeRequestThemeResponsiveMobileComponentsText) {
+	o.Text = &v
 }
 
 // GetInputs returns the Inputs field value if set, zero value otherwise.
@@ -209,6 +255,38 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetPage(v PagesThemeR
 	o.Page = &v
 }
 
+// GetScrollers returns the Scrollers field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetScrollers() PagesThemeRequestThemeResponsiveMobileComponentsScrollers {
+	if o == nil || IsNil(o.Scrollers) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsScrollers
+		return ret
+	}
+	return *o.Scrollers
+}
+
+// GetScrollersOk returns a tuple with the Scrollers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetScrollersOk() (*PagesThemeRequestThemeResponsiveMobileComponentsScrollers, bool) {
+	if o == nil || IsNil(o.Scrollers) {
+		return nil, false
+	}
+	return o.Scrollers, true
+}
+
+// HasScrollers returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasScrollers() bool {
+	if o != nil && !IsNil(o.Scrollers) {
+		return true
+	}
+
+	return false
+}
+
+// SetScrollers gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsScrollers and assigns it to the Scrollers field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetScrollers(v PagesThemeRequestThemeResponsiveMobileComponentsScrollers) {
+	o.Scrollers = &v
+}
+
 // GetSurfaces returns the Surfaces field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetSurfaces() PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 	if o == nil || IsNil(o.Surfaces) {
@@ -273,6 +351,230 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetWidgets(v PagesThe
 	o.Widgets = &v
 }
 
+// GetCommerce returns the Commerce field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetCommerce() PagesThemeRequestThemeResponsiveMobileComponentsCommerce {
+	if o == nil || IsNil(o.Commerce) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsCommerce
+		return ret
+	}
+	return *o.Commerce
+}
+
+// GetCommerceOk returns a tuple with the Commerce field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetCommerceOk() (*PagesThemeRequestThemeResponsiveMobileComponentsCommerce, bool) {
+	if o == nil || IsNil(o.Commerce) {
+		return nil, false
+	}
+	return o.Commerce, true
+}
+
+// HasCommerce returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasCommerce() bool {
+	if o != nil && !IsNil(o.Commerce) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommerce gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsCommerce and assigns it to the Commerce field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetCommerce(v PagesThemeRequestThemeResponsiveMobileComponentsCommerce) {
+	o.Commerce = &v
+}
+
+// GetSheet returns the Sheet field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetSheet() PagesThemeRequestThemeResponsiveMobileComponentsSheet {
+	if o == nil || IsNil(o.Sheet) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsSheet
+		return ret
+	}
+	return *o.Sheet
+}
+
+// GetSheetOk returns a tuple with the Sheet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetSheetOk() (*PagesThemeRequestThemeResponsiveMobileComponentsSheet, bool) {
+	if o == nil || IsNil(o.Sheet) {
+		return nil, false
+	}
+	return o.Sheet, true
+}
+
+// HasSheet returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasSheet() bool {
+	if o != nil && !IsNil(o.Sheet) {
+		return true
+	}
+
+	return false
+}
+
+// SetSheet gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsSheet and assigns it to the Sheet field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetSheet(v PagesThemeRequestThemeResponsiveMobileComponentsSheet) {
+	o.Sheet = &v
+}
+
+// GetBehaviour returns the Behaviour field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetBehaviour() PagesThemeRequestThemeResponsiveMobileComponentsBehaviour {
+	if o == nil || IsNil(o.Behaviour) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsBehaviour
+		return ret
+	}
+	return *o.Behaviour
+}
+
+// GetBehaviourOk returns a tuple with the Behaviour field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetBehaviourOk() (*PagesThemeRequestThemeResponsiveMobileComponentsBehaviour, bool) {
+	if o == nil || IsNil(o.Behaviour) {
+		return nil, false
+	}
+	return o.Behaviour, true
+}
+
+// HasBehaviour returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasBehaviour() bool {
+	if o != nil && !IsNil(o.Behaviour) {
+		return true
+	}
+
+	return false
+}
+
+// SetBehaviour gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsBehaviour and assigns it to the Behaviour field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetBehaviour(v PagesThemeRequestThemeResponsiveMobileComponentsBehaviour) {
+	o.Behaviour = &v
+}
+
+// GetOverlay returns the Overlay field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetOverlay() PagesThemeRequestThemeResponsiveMobileComponentsOverlay {
+	if o == nil || IsNil(o.Overlay) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsOverlay
+		return ret
+	}
+	return *o.Overlay
+}
+
+// GetOverlayOk returns a tuple with the Overlay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetOverlayOk() (*PagesThemeRequestThemeResponsiveMobileComponentsOverlay, bool) {
+	if o == nil || IsNil(o.Overlay) {
+		return nil, false
+	}
+	return o.Overlay, true
+}
+
+// HasOverlay returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasOverlay() bool {
+	if o != nil && !IsNil(o.Overlay) {
+		return true
+	}
+
+	return false
+}
+
+// SetOverlay gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsOverlay and assigns it to the Overlay field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetOverlay(v PagesThemeRequestThemeResponsiveMobileComponentsOverlay) {
+	o.Overlay = &v
+}
+
+// GetDisclosure returns the Disclosure field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetDisclosure() PagesThemeRequestThemeResponsiveMobileComponentsDisclosure {
+	if o == nil || IsNil(o.Disclosure) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsDisclosure
+		return ret
+	}
+	return *o.Disclosure
+}
+
+// GetDisclosureOk returns a tuple with the Disclosure field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetDisclosureOk() (*PagesThemeRequestThemeResponsiveMobileComponentsDisclosure, bool) {
+	if o == nil || IsNil(o.Disclosure) {
+		return nil, false
+	}
+	return o.Disclosure, true
+}
+
+// HasDisclosure returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasDisclosure() bool {
+	if o != nil && !IsNil(o.Disclosure) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisclosure gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsDisclosure and assigns it to the Disclosure field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetDisclosure(v PagesThemeRequestThemeResponsiveMobileComponentsDisclosure) {
+	o.Disclosure = &v
+}
+
+// GetMotion returns the Motion field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetMotion() PagesThemeRequestThemeResponsiveMobileComponentsMotion {
+	if o == nil || IsNil(o.Motion) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsMotion
+		return ret
+	}
+	return *o.Motion
+}
+
+// GetMotionOk returns a tuple with the Motion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetMotionOk() (*PagesThemeRequestThemeResponsiveMobileComponentsMotion, bool) {
+	if o == nil || IsNil(o.Motion) {
+		return nil, false
+	}
+	return o.Motion, true
+}
+
+// HasMotion returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasMotion() bool {
+	if o != nil && !IsNil(o.Motion) {
+		return true
+	}
+
+	return false
+}
+
+// SetMotion gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsMotion and assigns it to the Motion field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetMotion(v PagesThemeRequestThemeResponsiveMobileComponentsMotion) {
+	o.Motion = &v
+}
+
+// GetFeedback returns the Feedback field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetFeedback() PagesThemeRequestThemeResponsiveMobileComponentsFeedback {
+	if o == nil || IsNil(o.Feedback) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsFeedback
+		return ret
+	}
+	return *o.Feedback
+}
+
+// GetFeedbackOk returns a tuple with the Feedback field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetFeedbackOk() (*PagesThemeRequestThemeResponsiveMobileComponentsFeedback, bool) {
+	if o == nil || IsNil(o.Feedback) {
+		return nil, false
+	}
+	return o.Feedback, true
+}
+
+// HasFeedback returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasFeedback() bool {
+	if o != nil && !IsNil(o.Feedback) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeedback gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsFeedback and assigns it to the Feedback field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetFeedback(v PagesThemeRequestThemeResponsiveMobileComponentsFeedback) {
+	o.Feedback = &v
+}
+
 // GetSpacing returns the Spacing field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetSpacing() PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
 	if o == nil || IsNil(o.Spacing) {
@@ -305,6 +607,166 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetSpacing(v PagesThe
 	o.Spacing = &v
 }
 
+// GetJumpNav returns the JumpNav field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetJumpNav() PagesThemeRequestThemeResponsiveMobileComponentsJumpNav {
+	if o == nil || IsNil(o.JumpNav) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsJumpNav
+		return ret
+	}
+	return *o.JumpNav
+}
+
+// GetJumpNavOk returns a tuple with the JumpNav field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetJumpNavOk() (*PagesThemeRequestThemeResponsiveMobileComponentsJumpNav, bool) {
+	if o == nil || IsNil(o.JumpNav) {
+		return nil, false
+	}
+	return o.JumpNav, true
+}
+
+// HasJumpNav returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasJumpNav() bool {
+	if o != nil && !IsNil(o.JumpNav) {
+		return true
+	}
+
+	return false
+}
+
+// SetJumpNav gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsJumpNav and assigns it to the JumpNav field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetJumpNav(v PagesThemeRequestThemeResponsiveMobileComponentsJumpNav) {
+	o.JumpNav = &v
+}
+
+// GetLook returns the Look field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetLook() PagesThemeRequestThemeResponsiveMobileComponentsLook {
+	if o == nil || IsNil(o.Look) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsLook
+		return ret
+	}
+	return *o.Look
+}
+
+// GetLookOk returns a tuple with the Look field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetLookOk() (*PagesThemeRequestThemeResponsiveMobileComponentsLook, bool) {
+	if o == nil || IsNil(o.Look) {
+		return nil, false
+	}
+	return o.Look, true
+}
+
+// HasLook returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasLook() bool {
+	if o != nil && !IsNil(o.Look) {
+		return true
+	}
+
+	return false
+}
+
+// SetLook gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsLook and assigns it to the Look field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetLook(v PagesThemeRequestThemeResponsiveMobileComponentsLook) {
+	o.Look = &v
+}
+
+// GetMedia returns the Media field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetMedia() PagesThemeRequestThemeResponsiveMobileComponentsMedia {
+	if o == nil || IsNil(o.Media) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsMedia
+		return ret
+	}
+	return *o.Media
+}
+
+// GetMediaOk returns a tuple with the Media field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetMediaOk() (*PagesThemeRequestThemeResponsiveMobileComponentsMedia, bool) {
+	if o == nil || IsNil(o.Media) {
+		return nil, false
+	}
+	return o.Media, true
+}
+
+// HasMedia returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasMedia() bool {
+	if o != nil && !IsNil(o.Media) {
+		return true
+	}
+
+	return false
+}
+
+// SetMedia gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsMedia and assigns it to the Media field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetMedia(v PagesThemeRequestThemeResponsiveMobileComponentsMedia) {
+	o.Media = &v
+}
+
+// GetLabels returns the Labels field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetLabels() PagesThemeRequestThemeResponsiveMobileComponentsLabels {
+	if o == nil || IsNil(o.Labels) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsLabels
+		return ret
+	}
+	return *o.Labels
+}
+
+// GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetLabelsOk() (*PagesThemeRequestThemeResponsiveMobileComponentsLabels, bool) {
+	if o == nil || IsNil(o.Labels) {
+		return nil, false
+	}
+	return o.Labels, true
+}
+
+// HasLabels returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasLabels() bool {
+	if o != nil && !IsNil(o.Labels) {
+		return true
+	}
+
+	return false
+}
+
+// SetLabels gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsLabels and assigns it to the Labels field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetLabels(v PagesThemeRequestThemeResponsiveMobileComponentsLabels) {
+	o.Labels = &v
+}
+
+// GetPageSettings returns the PageSettings field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetPageSettings() PagesThemeRequestThemeResponsiveMobileComponentsPageSettings {
+	if o == nil || IsNil(o.PageSettings) {
+		var ret PagesThemeRequestThemeResponsiveMobileComponentsPageSettings
+		return ret
+	}
+	return *o.PageSettings
+}
+
+// GetPageSettingsOk returns a tuple with the PageSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) GetPageSettingsOk() (*PagesThemeRequestThemeResponsiveMobileComponentsPageSettings, bool) {
+	if o == nil || IsNil(o.PageSettings) {
+		return nil, false
+	}
+	return o.PageSettings, true
+}
+
+// HasPageSettings returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) HasPageSettings() bool {
+	if o != nil && !IsNil(o.PageSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetPageSettings gets a reference to the given PagesThemeRequestThemeResponsiveMobileComponentsPageSettings and assigns it to the PageSettings field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponents) SetPageSettings(v PagesThemeRequestThemeResponsiveMobileComponentsPageSettings) {
+	o.PageSettings = &v
+}
+
 func (o PagesThemeRequestThemeResponsiveMobileComponents) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -315,6 +777,9 @@ func (o PagesThemeRequestThemeResponsiveMobileComponents) MarshalJSON() ([]byte,
 
 func (o PagesThemeRequestThemeResponsiveMobileComponents) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Text) {
+		toSerialize["text"] = o.Text
+	}
 	if !IsNil(o.Inputs) {
 		toSerialize["inputs"] = o.Inputs
 	}
@@ -330,14 +795,53 @@ func (o PagesThemeRequestThemeResponsiveMobileComponents) ToMap() (map[string]in
 	if !IsNil(o.Page) {
 		toSerialize["page"] = o.Page
 	}
+	if !IsNil(o.Scrollers) {
+		toSerialize["scrollers"] = o.Scrollers
+	}
 	if !IsNil(o.Surfaces) {
 		toSerialize["surfaces"] = o.Surfaces
 	}
 	if !IsNil(o.Widgets) {
 		toSerialize["widgets"] = o.Widgets
 	}
+	if !IsNil(o.Commerce) {
+		toSerialize["commerce"] = o.Commerce
+	}
+	if !IsNil(o.Sheet) {
+		toSerialize["sheet"] = o.Sheet
+	}
+	if !IsNil(o.Behaviour) {
+		toSerialize["behaviour"] = o.Behaviour
+	}
+	if !IsNil(o.Overlay) {
+		toSerialize["overlay"] = o.Overlay
+	}
+	if !IsNil(o.Disclosure) {
+		toSerialize["disclosure"] = o.Disclosure
+	}
+	if !IsNil(o.Motion) {
+		toSerialize["motion"] = o.Motion
+	}
+	if !IsNil(o.Feedback) {
+		toSerialize["feedback"] = o.Feedback
+	}
 	if !IsNil(o.Spacing) {
 		toSerialize["spacing"] = o.Spacing
+	}
+	if !IsNil(o.JumpNav) {
+		toSerialize["jumpNav"] = o.JumpNav
+	}
+	if !IsNil(o.Look) {
+		toSerialize["look"] = o.Look
+	}
+	if !IsNil(o.Media) {
+		toSerialize["media"] = o.Media
+	}
+	if !IsNil(o.Labels) {
+		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.PageSettings) {
+		toSerialize["pageSettings"] = o.PageSettings
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -361,14 +865,28 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponents) UnmarshalJSON(data []
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "text")
 		delete(additionalProperties, "inputs")
 		delete(additionalProperties, "controls")
 		delete(additionalProperties, "slider")
 		delete(additionalProperties, "buttons")
 		delete(additionalProperties, "page")
+		delete(additionalProperties, "scrollers")
 		delete(additionalProperties, "surfaces")
 		delete(additionalProperties, "widgets")
+		delete(additionalProperties, "commerce")
+		delete(additionalProperties, "sheet")
+		delete(additionalProperties, "behaviour")
+		delete(additionalProperties, "overlay")
+		delete(additionalProperties, "disclosure")
+		delete(additionalProperties, "motion")
+		delete(additionalProperties, "feedback")
 		delete(additionalProperties, "spacing")
+		delete(additionalProperties, "jumpNav")
+		delete(additionalProperties, "look")
+		delete(additionalProperties, "media")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "pageSettings")
 		o.AdditionalProperties = additionalProperties
 	}
 

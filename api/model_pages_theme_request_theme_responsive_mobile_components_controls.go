@@ -20,20 +20,20 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsControls
 // PagesThemeRequestThemeResponsiveMobileComponentsControls struct for PagesThemeRequestThemeResponsiveMobileComponentsControls
 type PagesThemeRequestThemeResponsiveMobileComponentsControls struct {
 	// Checked colour
-	Accent *string `json:"accent,omitempty"`
+	Accent *string `json:"accent,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Check mark / knob
-	Mark *string `json:"mark,omitempty"`
+	Mark *string `json:"mark,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Border
-	Border *string `json:"border,omitempty"`
+	Border *string `json:"border,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Unchecked fill
-	Bg *string `json:"bg,omitempty"`
-	// Size (px)
+	Bg *string `json:"bg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Size (px, 12 to 32)
 	Size *int32 `json:"size,omitempty"`
-	// Checkbox radius (px)
+	// Checkbox radius (px, 0 to 16)
 	CheckboxRadius *int32 `json:"checkboxRadius,omitempty"`
 	// Check style
 	CheckStyle *string `json:"checkStyle,omitempty"`
-	// Switch radius (px)
+	// Switch radius (px, 0 to 16)
 	SwitchRadius *int32 `json:"switchRadius,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

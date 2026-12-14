@@ -5,7 +5,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ProfileAvatarDelete**](ProfileAPI.md#ProfileAvatarDelete) | **Delete** /me/avatar | Remove the avatar.
-[**ProfileAvatarUpload**](ProfileAPI.md#ProfileAvatarUpload) | **Post** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;).
+[**ProfileAvatarUpload**](ProfileAPI.md#ProfileAvatarUpload) | **Post** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
 [**ProfileGet**](ProfileAPI.md#ProfileGet) | **Get** /me | The creator this token acts for: id, username, display name, avatar and public URL. Never their email.
 [**ProfileSettingsGet**](ProfileAPI.md#ProfileSettingsGet) | **Get** /me/settings | Everything on the settings screen except sign-in: profile, social links, timezone, language and plan.
 [**ProfileSettingsUpdate**](ProfileAPI.md#ProfileSettingsUpdate) | **Patch** /me/settings | Change the timezone or language. Name, bio and social links are PATCH /me.
@@ -83,7 +83,7 @@ Name | Type | Description  | Notes
 
 > map[string]interface{} ProfileAvatarUpload(ctx).File(file).IdempotencyKey(idempotencyKey).Execute()
 
-Replace the avatar (multipart, part \"file\").
+Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 ### Example
 

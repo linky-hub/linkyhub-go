@@ -21,13 +21,34 @@ var _ MappedNullable = &PagesThemeRequestThemeTypography{}
 type PagesThemeRequestThemeTypography struct {
 	HeadingFont *string `json:"headingFont,omitempty"`
 	ButtonFont *string `json:"buttonFont,omitempty"`
+	// Number in px, 14 to 72.
 	NameSize *int32 `json:"nameSize,omitempty"`
+	// Number in px, 12 to 22.
 	BodySize *int32 `json:"bodySize,omitempty"`
+	// Number in px, 12 to 22.
 	ButtonSize *int32 `json:"buttonSize,omitempty"`
+	// Block titles and section headings (h2, h3). Absent = each one's built-in size.
+	HeadingSize *int32 `json:"headingSize,omitempty"`
+	// Number in px, 11 to 24.
+	BioSize *int32 `json:"bioSize,omitempty"`
+	// Image and media captions.
+	CaptionSize *int32 `json:"captionSize,omitempty"`
 	HeadingWeight *string `json:"headingWeight,omitempty"`
+	BodyWeight *string `json:"bodyWeight,omitempty"`
+	NameWeight *string `json:"nameWeight,omitempty"`
+	// Link buttons.
+	ButtonWeight *string `json:"buttonWeight,omitempty"`
+	NameCase *string `json:"nameCase,omitempty"`
+	HeadingCase *string `json:"headingCase,omitempty"`
+	// balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+	TextWrap *string `json:"textWrap,omitempty"`
+	// Number in × the font size (unitless), 1 to 2.2.
 	LineHeight *float32 `json:"lineHeight,omitempty"`
+	// Number in em, -0.05 to 0.3.
 	LetterSpacing *float32 `json:"letterSpacing,omitempty"`
+	// Number in em, -0.05 to 0.3.
 	HeadingLetterSpacing *float32 `json:"headingLetterSpacing,omitempty"`
+	// Uploaded fonts; several files may share a family (one per weight/style).
 	CustomFonts []PagesThemeRequestThemeTypographyCustomFontsInner `json:"customFonts,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -211,6 +232,102 @@ func (o *PagesThemeRequestThemeTypography) SetButtonSize(v int32) {
 	o.ButtonSize = &v
 }
 
+// GetHeadingSize returns the HeadingSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetHeadingSize() int32 {
+	if o == nil || IsNil(o.HeadingSize) {
+		var ret int32
+		return ret
+	}
+	return *o.HeadingSize
+}
+
+// GetHeadingSizeOk returns a tuple with the HeadingSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetHeadingSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.HeadingSize) {
+		return nil, false
+	}
+	return o.HeadingSize, true
+}
+
+// HasHeadingSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasHeadingSize() bool {
+	if o != nil && !IsNil(o.HeadingSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadingSize gets a reference to the given int32 and assigns it to the HeadingSize field.
+func (o *PagesThemeRequestThemeTypography) SetHeadingSize(v int32) {
+	o.HeadingSize = &v
+}
+
+// GetBioSize returns the BioSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetBioSize() int32 {
+	if o == nil || IsNil(o.BioSize) {
+		var ret int32
+		return ret
+	}
+	return *o.BioSize
+}
+
+// GetBioSizeOk returns a tuple with the BioSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetBioSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.BioSize) {
+		return nil, false
+	}
+	return o.BioSize, true
+}
+
+// HasBioSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasBioSize() bool {
+	if o != nil && !IsNil(o.BioSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetBioSize gets a reference to the given int32 and assigns it to the BioSize field.
+func (o *PagesThemeRequestThemeTypography) SetBioSize(v int32) {
+	o.BioSize = &v
+}
+
+// GetCaptionSize returns the CaptionSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetCaptionSize() int32 {
+	if o == nil || IsNil(o.CaptionSize) {
+		var ret int32
+		return ret
+	}
+	return *o.CaptionSize
+}
+
+// GetCaptionSizeOk returns a tuple with the CaptionSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetCaptionSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.CaptionSize) {
+		return nil, false
+	}
+	return o.CaptionSize, true
+}
+
+// HasCaptionSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasCaptionSize() bool {
+	if o != nil && !IsNil(o.CaptionSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptionSize gets a reference to the given int32 and assigns it to the CaptionSize field.
+func (o *PagesThemeRequestThemeTypography) SetCaptionSize(v int32) {
+	o.CaptionSize = &v
+}
+
 // GetHeadingWeight returns the HeadingWeight field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeTypography) GetHeadingWeight() string {
 	if o == nil || IsNil(o.HeadingWeight) {
@@ -241,6 +358,198 @@ func (o *PagesThemeRequestThemeTypography) HasHeadingWeight() bool {
 // SetHeadingWeight gets a reference to the given string and assigns it to the HeadingWeight field.
 func (o *PagesThemeRequestThemeTypography) SetHeadingWeight(v string) {
 	o.HeadingWeight = &v
+}
+
+// GetBodyWeight returns the BodyWeight field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetBodyWeight() string {
+	if o == nil || IsNil(o.BodyWeight) {
+		var ret string
+		return ret
+	}
+	return *o.BodyWeight
+}
+
+// GetBodyWeightOk returns a tuple with the BodyWeight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetBodyWeightOk() (*string, bool) {
+	if o == nil || IsNil(o.BodyWeight) {
+		return nil, false
+	}
+	return o.BodyWeight, true
+}
+
+// HasBodyWeight returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasBodyWeight() bool {
+	if o != nil && !IsNil(o.BodyWeight) {
+		return true
+	}
+
+	return false
+}
+
+// SetBodyWeight gets a reference to the given string and assigns it to the BodyWeight field.
+func (o *PagesThemeRequestThemeTypography) SetBodyWeight(v string) {
+	o.BodyWeight = &v
+}
+
+// GetNameWeight returns the NameWeight field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetNameWeight() string {
+	if o == nil || IsNil(o.NameWeight) {
+		var ret string
+		return ret
+	}
+	return *o.NameWeight
+}
+
+// GetNameWeightOk returns a tuple with the NameWeight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetNameWeightOk() (*string, bool) {
+	if o == nil || IsNil(o.NameWeight) {
+		return nil, false
+	}
+	return o.NameWeight, true
+}
+
+// HasNameWeight returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasNameWeight() bool {
+	if o != nil && !IsNil(o.NameWeight) {
+		return true
+	}
+
+	return false
+}
+
+// SetNameWeight gets a reference to the given string and assigns it to the NameWeight field.
+func (o *PagesThemeRequestThemeTypography) SetNameWeight(v string) {
+	o.NameWeight = &v
+}
+
+// GetButtonWeight returns the ButtonWeight field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetButtonWeight() string {
+	if o == nil || IsNil(o.ButtonWeight) {
+		var ret string
+		return ret
+	}
+	return *o.ButtonWeight
+}
+
+// GetButtonWeightOk returns a tuple with the ButtonWeight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetButtonWeightOk() (*string, bool) {
+	if o == nil || IsNil(o.ButtonWeight) {
+		return nil, false
+	}
+	return o.ButtonWeight, true
+}
+
+// HasButtonWeight returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasButtonWeight() bool {
+	if o != nil && !IsNil(o.ButtonWeight) {
+		return true
+	}
+
+	return false
+}
+
+// SetButtonWeight gets a reference to the given string and assigns it to the ButtonWeight field.
+func (o *PagesThemeRequestThemeTypography) SetButtonWeight(v string) {
+	o.ButtonWeight = &v
+}
+
+// GetNameCase returns the NameCase field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetNameCase() string {
+	if o == nil || IsNil(o.NameCase) {
+		var ret string
+		return ret
+	}
+	return *o.NameCase
+}
+
+// GetNameCaseOk returns a tuple with the NameCase field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetNameCaseOk() (*string, bool) {
+	if o == nil || IsNil(o.NameCase) {
+		return nil, false
+	}
+	return o.NameCase, true
+}
+
+// HasNameCase returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasNameCase() bool {
+	if o != nil && !IsNil(o.NameCase) {
+		return true
+	}
+
+	return false
+}
+
+// SetNameCase gets a reference to the given string and assigns it to the NameCase field.
+func (o *PagesThemeRequestThemeTypography) SetNameCase(v string) {
+	o.NameCase = &v
+}
+
+// GetHeadingCase returns the HeadingCase field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetHeadingCase() string {
+	if o == nil || IsNil(o.HeadingCase) {
+		var ret string
+		return ret
+	}
+	return *o.HeadingCase
+}
+
+// GetHeadingCaseOk returns a tuple with the HeadingCase field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetHeadingCaseOk() (*string, bool) {
+	if o == nil || IsNil(o.HeadingCase) {
+		return nil, false
+	}
+	return o.HeadingCase, true
+}
+
+// HasHeadingCase returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasHeadingCase() bool {
+	if o != nil && !IsNil(o.HeadingCase) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadingCase gets a reference to the given string and assigns it to the HeadingCase field.
+func (o *PagesThemeRequestThemeTypography) SetHeadingCase(v string) {
+	o.HeadingCase = &v
+}
+
+// GetTextWrap returns the TextWrap field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeTypography) GetTextWrap() string {
+	if o == nil || IsNil(o.TextWrap) {
+		var ret string
+		return ret
+	}
+	return *o.TextWrap
+}
+
+// GetTextWrapOk returns a tuple with the TextWrap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeTypography) GetTextWrapOk() (*string, bool) {
+	if o == nil || IsNil(o.TextWrap) {
+		return nil, false
+	}
+	return o.TextWrap, true
+}
+
+// HasTextWrap returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeTypography) HasTextWrap() bool {
+	if o != nil && !IsNil(o.TextWrap) {
+		return true
+	}
+
+	return false
+}
+
+// SetTextWrap gets a reference to the given string and assigns it to the TextWrap field.
+func (o *PagesThemeRequestThemeTypography) SetTextWrap(v string) {
+	o.TextWrap = &v
 }
 
 // GetLineHeight returns the LineHeight field value if set, zero value otherwise.
@@ -396,8 +705,35 @@ func (o PagesThemeRequestThemeTypography) ToMap() (map[string]interface{}, error
 	if !IsNil(o.ButtonSize) {
 		toSerialize["buttonSize"] = o.ButtonSize
 	}
+	if !IsNil(o.HeadingSize) {
+		toSerialize["headingSize"] = o.HeadingSize
+	}
+	if !IsNil(o.BioSize) {
+		toSerialize["bioSize"] = o.BioSize
+	}
+	if !IsNil(o.CaptionSize) {
+		toSerialize["captionSize"] = o.CaptionSize
+	}
 	if !IsNil(o.HeadingWeight) {
 		toSerialize["headingWeight"] = o.HeadingWeight
+	}
+	if !IsNil(o.BodyWeight) {
+		toSerialize["bodyWeight"] = o.BodyWeight
+	}
+	if !IsNil(o.NameWeight) {
+		toSerialize["nameWeight"] = o.NameWeight
+	}
+	if !IsNil(o.ButtonWeight) {
+		toSerialize["buttonWeight"] = o.ButtonWeight
+	}
+	if !IsNil(o.NameCase) {
+		toSerialize["nameCase"] = o.NameCase
+	}
+	if !IsNil(o.HeadingCase) {
+		toSerialize["headingCase"] = o.HeadingCase
+	}
+	if !IsNil(o.TextWrap) {
+		toSerialize["textWrap"] = o.TextWrap
 	}
 	if !IsNil(o.LineHeight) {
 		toSerialize["lineHeight"] = o.LineHeight
@@ -438,7 +774,16 @@ func (o *PagesThemeRequestThemeTypography) UnmarshalJSON(data []byte) (err error
 		delete(additionalProperties, "nameSize")
 		delete(additionalProperties, "bodySize")
 		delete(additionalProperties, "buttonSize")
+		delete(additionalProperties, "headingSize")
+		delete(additionalProperties, "bioSize")
+		delete(additionalProperties, "captionSize")
 		delete(additionalProperties, "headingWeight")
+		delete(additionalProperties, "bodyWeight")
+		delete(additionalProperties, "nameWeight")
+		delete(additionalProperties, "buttonWeight")
+		delete(additionalProperties, "nameCase")
+		delete(additionalProperties, "headingCase")
+		delete(additionalProperties, "textWrap")
 		delete(additionalProperties, "lineHeight")
 		delete(additionalProperties, "letterSpacing")
 		delete(additionalProperties, "headingLetterSpacing")

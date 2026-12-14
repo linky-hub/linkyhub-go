@@ -4,12 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BlockGap** | Pointer to **int32** | Gap between blocks (px) | [optional] 
-**SectionPadding** | Pointer to **int32** | Section padding (px) | [optional] 
-**CardPadding** | Pointer to **int32** | Card padding (px) | [optional] 
-**InnerGap** | Pointer to **int32** | Gap inside blocks (px) | [optional] 
-**MaxWidth** | Pointer to **int32** | Content max width (px) | [optional] 
+**BlockGap** | Pointer to **int32** | Gap between blocks (px, 0 to 96) | [optional] 
+**SectionPadding** | Pointer to **int32** | Section padding (px, 0 to 128) | [optional] 
+**CardPadding** | Pointer to **int32** | Card padding (px, 0 to 64) | [optional] 
+**InnerGap** | Pointer to **int32** | Gap inside blocks (px, 0 to 48) | [optional] 
+**MaxWidth** | Pointer to **int32** | Content max width (px, 320 to 1600) | [optional] 
 **Align** | Pointer to **string** | Default alignment | [optional] 
+**PagePaddingX** | Pointer to **int32** | Page side padding (px, 0 to 64) | [optional] 
+**PagePaddingTop** | Pointer to **int32** | Page top padding (px, 0 to 200) | [optional] 
+**PagePaddingBottom** | Pointer to **int32** | Page bottom padding (px, 0 to 200) | [optional] 
+**ContentAlignV** | Pointer to **string** | Short pages sit | [optional] 
+**BottomZoneGap** | Pointer to **int32** | Space above the bottom blocks (px, 0 to 160) | [optional] 
+**BottomZoneItemGap** | Pointer to **int32** | Gap between the bottom blocks (px, 0 to 48) | [optional] 
+**CornerInset** | Pointer to **int32** | Corner blocks: distance from the edge (px, 0 to 48) | [optional] 
+**CornerGap** | Pointer to **int32** | Corner blocks: gap between them (px, 0 to 24) | [optional] 
+**CornerAnchor** | Pointer to **string** | Corner blocks line up with | [optional] 
 
 ## Methods
 
@@ -179,6 +188,231 @@ SetAlign sets Align field to given value.
 `func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasAlign() bool`
 
 HasAlign returns a boolean if a field has been set.
+
+### GetPagePaddingX
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingX() int32`
+
+GetPagePaddingX returns the PagePaddingX field if non-nil, zero value otherwise.
+
+### GetPagePaddingXOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingXOk() (*int32, bool)`
+
+GetPagePaddingXOk returns a tuple with the PagePaddingX field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPagePaddingX
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetPagePaddingX(v int32)`
+
+SetPagePaddingX sets PagePaddingX field to given value.
+
+### HasPagePaddingX
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasPagePaddingX() bool`
+
+HasPagePaddingX returns a boolean if a field has been set.
+
+### GetPagePaddingTop
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingTop() int32`
+
+GetPagePaddingTop returns the PagePaddingTop field if non-nil, zero value otherwise.
+
+### GetPagePaddingTopOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingTopOk() (*int32, bool)`
+
+GetPagePaddingTopOk returns a tuple with the PagePaddingTop field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPagePaddingTop
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetPagePaddingTop(v int32)`
+
+SetPagePaddingTop sets PagePaddingTop field to given value.
+
+### HasPagePaddingTop
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasPagePaddingTop() bool`
+
+HasPagePaddingTop returns a boolean if a field has been set.
+
+### GetPagePaddingBottom
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingBottom() int32`
+
+GetPagePaddingBottom returns the PagePaddingBottom field if non-nil, zero value otherwise.
+
+### GetPagePaddingBottomOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingBottomOk() (*int32, bool)`
+
+GetPagePaddingBottomOk returns a tuple with the PagePaddingBottom field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPagePaddingBottom
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetPagePaddingBottom(v int32)`
+
+SetPagePaddingBottom sets PagePaddingBottom field to given value.
+
+### HasPagePaddingBottom
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasPagePaddingBottom() bool`
+
+HasPagePaddingBottom returns a boolean if a field has been set.
+
+### GetContentAlignV
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetContentAlignV() string`
+
+GetContentAlignV returns the ContentAlignV field if non-nil, zero value otherwise.
+
+### GetContentAlignVOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetContentAlignVOk() (*string, bool)`
+
+GetContentAlignVOk returns a tuple with the ContentAlignV field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContentAlignV
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetContentAlignV(v string)`
+
+SetContentAlignV sets ContentAlignV field to given value.
+
+### HasContentAlignV
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasContentAlignV() bool`
+
+HasContentAlignV returns a boolean if a field has been set.
+
+### GetBottomZoneGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneGap() int32`
+
+GetBottomZoneGap returns the BottomZoneGap field if non-nil, zero value otherwise.
+
+### GetBottomZoneGapOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneGapOk() (*int32, bool)`
+
+GetBottomZoneGapOk returns a tuple with the BottomZoneGap field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBottomZoneGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetBottomZoneGap(v int32)`
+
+SetBottomZoneGap sets BottomZoneGap field to given value.
+
+### HasBottomZoneGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasBottomZoneGap() bool`
+
+HasBottomZoneGap returns a boolean if a field has been set.
+
+### GetBottomZoneItemGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneItemGap() int32`
+
+GetBottomZoneItemGap returns the BottomZoneItemGap field if non-nil, zero value otherwise.
+
+### GetBottomZoneItemGapOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneItemGapOk() (*int32, bool)`
+
+GetBottomZoneItemGapOk returns a tuple with the BottomZoneItemGap field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBottomZoneItemGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetBottomZoneItemGap(v int32)`
+
+SetBottomZoneItemGap sets BottomZoneItemGap field to given value.
+
+### HasBottomZoneItemGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasBottomZoneItemGap() bool`
+
+HasBottomZoneItemGap returns a boolean if a field has been set.
+
+### GetCornerInset
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerInset() int32`
+
+GetCornerInset returns the CornerInset field if non-nil, zero value otherwise.
+
+### GetCornerInsetOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerInsetOk() (*int32, bool)`
+
+GetCornerInsetOk returns a tuple with the CornerInset field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCornerInset
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetCornerInset(v int32)`
+
+SetCornerInset sets CornerInset field to given value.
+
+### HasCornerInset
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasCornerInset() bool`
+
+HasCornerInset returns a boolean if a field has been set.
+
+### GetCornerGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerGap() int32`
+
+GetCornerGap returns the CornerGap field if non-nil, zero value otherwise.
+
+### GetCornerGapOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerGapOk() (*int32, bool)`
+
+GetCornerGapOk returns a tuple with the CornerGap field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCornerGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetCornerGap(v int32)`
+
+SetCornerGap sets CornerGap field to given value.
+
+### HasCornerGap
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasCornerGap() bool`
+
+HasCornerGap returns a boolean if a field has been set.
+
+### GetCornerAnchor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerAnchor() string`
+
+GetCornerAnchor returns the CornerAnchor field if non-nil, zero value otherwise.
+
+### GetCornerAnchorOk
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerAnchorOk() (*string, bool)`
+
+GetCornerAnchorOk returns a tuple with the CornerAnchor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCornerAnchor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetCornerAnchor(v string)`
+
+SetCornerAnchor sets CornerAnchor field to given value.
+
+### HasCornerAnchor
+
+`func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasCornerAnchor() bool`
+
+HasCornerAnchor returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

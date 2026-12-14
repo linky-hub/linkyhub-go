@@ -19,62 +19,110 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsSurfaces
 
 // PagesThemeRequestThemeResponsiveMobileComponentsSurfaces struct for PagesThemeRequestThemeResponsiveMobileComponentsSurfaces
 type PagesThemeRequestThemeResponsiveMobileComponentsSurfaces struct {
+	// Corners
+	Corners *string `json:"corners,omitempty"`
+	// Corner roundness (px, 0 to 48)
+	Roundness *int32 `json:"roundness,omitempty"`
 	// Card background
-	CardBg *string `json:"cardBg,omitempty"`
+	CardBg *string `json:"cardBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Card border
-	CardBorder *string `json:"cardBorder,omitempty"`
-	// Card border width (px)
+	CardBorder *string `json:"cardBorder,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Card border width (px, 0 to 8)
 	CardBorderWidth *int32 `json:"cardBorderWidth,omitempty"`
-	// Card radius (px)
+	// Card radius (px, 0 to 48)
 	CardRadius *int32 `json:"cardRadius,omitempty"`
 	// Card shadow
 	CardShadow *string `json:"cardShadow,omitempty"`
-	// Card glass blur (px)
+	// Card glass blur (px, 0 to 40)
 	CardBlur *int32 `json:"cardBlur,omitempty"`
+	// Outline base colour (cards, tiles, chips; default the text colour)
+	OutlineColor *string `json:"outlineColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Outline strength (% of built-in; keeps weak/normal/hover steps)
+	OutlineStrength *string `json:"outlineStrength,omitempty"`
+	// Tint base colour (tiles, rows, placeholders; default the text colour)
+	TintBg *string `json:"tintBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Tint strength (% of built-in; keeps the steps)
+	TintStrength *string `json:"tintStrength,omitempty"`
+	// Floating element shadow (buttons, popovers)
+	FloatShadow *string `json:"floatShadow,omitempty"`
+	// Shadow colour (every shadow preset)
+	ShadowColor *string `json:"shadowColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Shadow strength (%, 0 to 200)
+	ShadowStrength *int32 `json:"shadowStrength,omitempty"`
+	// Scrim on media (labels, overlays)
+	ScrimBg *string `json:"scrimBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Text on scrim
+	ScrimText *string `json:"scrimText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Media letterbox background
+	MediaBg *string `json:"mediaBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Divider colour
-	DividerColor *string `json:"dividerColor,omitempty"`
-	// Divider width (px)
+	DividerColor *string `json:"dividerColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Divider width (px, 0 to 8)
 	DividerWidth *int32 `json:"dividerWidth,omitempty"`
 	// Divider style
 	DividerStyle *string `json:"dividerStyle,omitempty"`
 	// Badge/chip background
-	ChipBg *string `json:"chipBg,omitempty"`
+	ChipBg *string `json:"chipBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Badge/chip text
-	ChipText *string `json:"chipText,omitempty"`
+	ChipText *string `json:"chipText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Selected chip background
-	ChipActiveBg *string `json:"chipActiveBg,omitempty"`
+	ChipActiveBg *string `json:"chipActiveBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Selected chip text
-	ChipActiveText *string `json:"chipActiveText,omitempty"`
-	// Chip radius (px)
+	ChipActiveText *string `json:"chipActiveText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Chip radius (px, 0 to 40)
 	ChipRadius *int32 `json:"chipRadius,omitempty"`
 	// Tooltip background
-	TooltipBg *string `json:"tooltipBg,omitempty"`
+	TooltipBg *string `json:"tooltipBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Tooltip text
-	TooltipText *string `json:"tooltipText,omitempty"`
-	// Tooltip radius (px)
+	TooltipText *string `json:"tooltipText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Tooltip radius (px, 0 to 24)
 	TooltipRadius *int32 `json:"tooltipRadius,omitempty"`
 	// Modal overlay
-	Overlay *string `json:"overlay,omitempty"`
-	// Modal overlay blur (px)
+	Overlay *string `json:"overlay,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Modal overlay blur (px, 0 to 40)
 	OverlayBlur *int32 `json:"overlayBlur,omitempty"`
+	// Full-screen image backdrop (unset = modal overlay)
+	LightboxBg *string `json:"lightboxBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Full-screen image backdrop blur (px, 0 to 24)
+	LightboxBlur *int32 `json:"lightboxBlur,omitempty"`
 	// Modal background
-	ModalBg *string `json:"modalBg,omitempty"`
-	// Modal radius (px)
+	ModalBg *string `json:"modalBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Modal text
+	ModalText *string `json:"modalText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Modal radius (px, 0 to 48)
 	ModalRadius *int32 `json:"modalRadius,omitempty"`
 	// Modal entrance
 	ModalAnimation *string `json:"modalAnimation,omitempty"`
+	// Modal entrance duration (ms, 0 to 800)
+	ModalMs *int32 `json:"modalMs,omitempty"`
 	// Toast background
-	ToastBg *string `json:"toastBg,omitempty"`
+	ToastBg *string `json:"toastBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Toast text
-	ToastText *string `json:"toastText,omitempty"`
-	// Toast radius (px)
+	ToastText *string `json:"toastText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Toast radius (px, 0 to 32)
 	ToastRadius *int32 `json:"toastRadius,omitempty"`
+	// Toast position
+	ToastPosition *string `json:"toastPosition,omitempty"`
+	// Toast distance from the screen edge (px, 0 to 96)
+	ToastOffset *int32 `json:"toastOffset,omitempty"`
+	// Toast shows for (ms, 1000 to 15000)
+	ToastDurationMs *int32 `json:"toastDurationMs,omitempty"`
+	// Error toast background (unset = the error colour)
+	ToastErrorBg *string `json:"toastErrorBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Error toast text
+	ToastErrorText *string `json:"toastErrorText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Loading shimmer base
-	SkeletonBase *string `json:"skeletonBase,omitempty"`
+	SkeletonBase *string `json:"skeletonBase,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Loading shimmer shine
-	SkeletonShine *string `json:"skeletonShine,omitempty"`
-	// Loading shimmer radius (px)
+	SkeletonShine *string `json:"skeletonShine,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Loading shimmer radius (px, 0 to 32)
 	SkeletonRadius *int32 `json:"skeletonRadius,omitempty"`
+	// Loading placeholder animation
+	SkeletonStyle *string `json:"skeletonStyle,omitempty"`
+	// Loading placeholder cycle (ms, 600 to 4000)
+	SkeletonMs *int32 `json:"skeletonMs,omitempty"`
+	// Card hover
+	CardHover *string `json:"cardHover,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -95,6 +143,70 @@ func NewPagesThemeRequestThemeResponsiveMobileComponentsSurfaces() *PagesThemeRe
 func NewPagesThemeRequestThemeResponsiveMobileComponentsSurfacesWithDefaults() *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 	this := PagesThemeRequestThemeResponsiveMobileComponentsSurfaces{}
 	return &this
+}
+
+// GetCorners returns the Corners field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCorners() string {
+	if o == nil || IsNil(o.Corners) {
+		var ret string
+		return ret
+	}
+	return *o.Corners
+}
+
+// GetCornersOk returns a tuple with the Corners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCornersOk() (*string, bool) {
+	if o == nil || IsNil(o.Corners) {
+		return nil, false
+	}
+	return o.Corners, true
+}
+
+// HasCorners returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasCorners() bool {
+	if o != nil && !IsNil(o.Corners) {
+		return true
+	}
+
+	return false
+}
+
+// SetCorners gets a reference to the given string and assigns it to the Corners field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetCorners(v string) {
+	o.Corners = &v
+}
+
+// GetRoundness returns the Roundness field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetRoundness() int32 {
+	if o == nil || IsNil(o.Roundness) {
+		var ret int32
+		return ret
+	}
+	return *o.Roundness
+}
+
+// GetRoundnessOk returns a tuple with the Roundness field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetRoundnessOk() (*int32, bool) {
+	if o == nil || IsNil(o.Roundness) {
+		return nil, false
+	}
+	return o.Roundness, true
+}
+
+// HasRoundness returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasRoundness() bool {
+	if o != nil && !IsNil(o.Roundness) {
+		return true
+	}
+
+	return false
+}
+
+// SetRoundness gets a reference to the given int32 and assigns it to the Roundness field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetRoundness(v int32) {
+	o.Roundness = &v
 }
 
 // GetCardBg returns the CardBg field value if set, zero value otherwise.
@@ -287,6 +399,326 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasCardBlur()
 // SetCardBlur gets a reference to the given int32 and assigns it to the CardBlur field.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetCardBlur(v int32) {
 	o.CardBlur = &v
+}
+
+// GetOutlineColor returns the OutlineColor field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineColor() string {
+	if o == nil || IsNil(o.OutlineColor) {
+		var ret string
+		return ret
+	}
+	return *o.OutlineColor
+}
+
+// GetOutlineColorOk returns a tuple with the OutlineColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineColorOk() (*string, bool) {
+	if o == nil || IsNil(o.OutlineColor) {
+		return nil, false
+	}
+	return o.OutlineColor, true
+}
+
+// HasOutlineColor returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasOutlineColor() bool {
+	if o != nil && !IsNil(o.OutlineColor) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutlineColor gets a reference to the given string and assigns it to the OutlineColor field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetOutlineColor(v string) {
+	o.OutlineColor = &v
+}
+
+// GetOutlineStrength returns the OutlineStrength field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineStrength() string {
+	if o == nil || IsNil(o.OutlineStrength) {
+		var ret string
+		return ret
+	}
+	return *o.OutlineStrength
+}
+
+// GetOutlineStrengthOk returns a tuple with the OutlineStrength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetOutlineStrengthOk() (*string, bool) {
+	if o == nil || IsNil(o.OutlineStrength) {
+		return nil, false
+	}
+	return o.OutlineStrength, true
+}
+
+// HasOutlineStrength returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasOutlineStrength() bool {
+	if o != nil && !IsNil(o.OutlineStrength) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutlineStrength gets a reference to the given string and assigns it to the OutlineStrength field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetOutlineStrength(v string) {
+	o.OutlineStrength = &v
+}
+
+// GetTintBg returns the TintBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintBg() string {
+	if o == nil || IsNil(o.TintBg) {
+		var ret string
+		return ret
+	}
+	return *o.TintBg
+}
+
+// GetTintBgOk returns a tuple with the TintBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintBgOk() (*string, bool) {
+	if o == nil || IsNil(o.TintBg) {
+		return nil, false
+	}
+	return o.TintBg, true
+}
+
+// HasTintBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasTintBg() bool {
+	if o != nil && !IsNil(o.TintBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetTintBg gets a reference to the given string and assigns it to the TintBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetTintBg(v string) {
+	o.TintBg = &v
+}
+
+// GetTintStrength returns the TintStrength field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintStrength() string {
+	if o == nil || IsNil(o.TintStrength) {
+		var ret string
+		return ret
+	}
+	return *o.TintStrength
+}
+
+// GetTintStrengthOk returns a tuple with the TintStrength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetTintStrengthOk() (*string, bool) {
+	if o == nil || IsNil(o.TintStrength) {
+		return nil, false
+	}
+	return o.TintStrength, true
+}
+
+// HasTintStrength returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasTintStrength() bool {
+	if o != nil && !IsNil(o.TintStrength) {
+		return true
+	}
+
+	return false
+}
+
+// SetTintStrength gets a reference to the given string and assigns it to the TintStrength field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetTintStrength(v string) {
+	o.TintStrength = &v
+}
+
+// GetFloatShadow returns the FloatShadow field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetFloatShadow() string {
+	if o == nil || IsNil(o.FloatShadow) {
+		var ret string
+		return ret
+	}
+	return *o.FloatShadow
+}
+
+// GetFloatShadowOk returns a tuple with the FloatShadow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetFloatShadowOk() (*string, bool) {
+	if o == nil || IsNil(o.FloatShadow) {
+		return nil, false
+	}
+	return o.FloatShadow, true
+}
+
+// HasFloatShadow returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasFloatShadow() bool {
+	if o != nil && !IsNil(o.FloatShadow) {
+		return true
+	}
+
+	return false
+}
+
+// SetFloatShadow gets a reference to the given string and assigns it to the FloatShadow field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetFloatShadow(v string) {
+	o.FloatShadow = &v
+}
+
+// GetShadowColor returns the ShadowColor field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowColor() string {
+	if o == nil || IsNil(o.ShadowColor) {
+		var ret string
+		return ret
+	}
+	return *o.ShadowColor
+}
+
+// GetShadowColorOk returns a tuple with the ShadowColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowColorOk() (*string, bool) {
+	if o == nil || IsNil(o.ShadowColor) {
+		return nil, false
+	}
+	return o.ShadowColor, true
+}
+
+// HasShadowColor returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasShadowColor() bool {
+	if o != nil && !IsNil(o.ShadowColor) {
+		return true
+	}
+
+	return false
+}
+
+// SetShadowColor gets a reference to the given string and assigns it to the ShadowColor field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetShadowColor(v string) {
+	o.ShadowColor = &v
+}
+
+// GetShadowStrength returns the ShadowStrength field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowStrength() int32 {
+	if o == nil || IsNil(o.ShadowStrength) {
+		var ret int32
+		return ret
+	}
+	return *o.ShadowStrength
+}
+
+// GetShadowStrengthOk returns a tuple with the ShadowStrength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetShadowStrengthOk() (*int32, bool) {
+	if o == nil || IsNil(o.ShadowStrength) {
+		return nil, false
+	}
+	return o.ShadowStrength, true
+}
+
+// HasShadowStrength returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasShadowStrength() bool {
+	if o != nil && !IsNil(o.ShadowStrength) {
+		return true
+	}
+
+	return false
+}
+
+// SetShadowStrength gets a reference to the given int32 and assigns it to the ShadowStrength field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetShadowStrength(v int32) {
+	o.ShadowStrength = &v
+}
+
+// GetScrimBg returns the ScrimBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimBg() string {
+	if o == nil || IsNil(o.ScrimBg) {
+		var ret string
+		return ret
+	}
+	return *o.ScrimBg
+}
+
+// GetScrimBgOk returns a tuple with the ScrimBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimBgOk() (*string, bool) {
+	if o == nil || IsNil(o.ScrimBg) {
+		return nil, false
+	}
+	return o.ScrimBg, true
+}
+
+// HasScrimBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasScrimBg() bool {
+	if o != nil && !IsNil(o.ScrimBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetScrimBg gets a reference to the given string and assigns it to the ScrimBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetScrimBg(v string) {
+	o.ScrimBg = &v
+}
+
+// GetScrimText returns the ScrimText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimText() string {
+	if o == nil || IsNil(o.ScrimText) {
+		var ret string
+		return ret
+	}
+	return *o.ScrimText
+}
+
+// GetScrimTextOk returns a tuple with the ScrimText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetScrimTextOk() (*string, bool) {
+	if o == nil || IsNil(o.ScrimText) {
+		return nil, false
+	}
+	return o.ScrimText, true
+}
+
+// HasScrimText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasScrimText() bool {
+	if o != nil && !IsNil(o.ScrimText) {
+		return true
+	}
+
+	return false
+}
+
+// SetScrimText gets a reference to the given string and assigns it to the ScrimText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetScrimText(v string) {
+	o.ScrimText = &v
+}
+
+// GetMediaBg returns the MediaBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetMediaBg() string {
+	if o == nil || IsNil(o.MediaBg) {
+		var ret string
+		return ret
+	}
+	return *o.MediaBg
+}
+
+// GetMediaBgOk returns a tuple with the MediaBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetMediaBgOk() (*string, bool) {
+	if o == nil || IsNil(o.MediaBg) {
+		return nil, false
+	}
+	return o.MediaBg, true
+}
+
+// HasMediaBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasMediaBg() bool {
+	if o != nil && !IsNil(o.MediaBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetMediaBg gets a reference to the given string and assigns it to the MediaBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetMediaBg(v string) {
+	o.MediaBg = &v
 }
 
 // GetDividerColor returns the DividerColor field value if set, zero value otherwise.
@@ -705,6 +1137,70 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetOverlayBlu
 	o.OverlayBlur = &v
 }
 
+// GetLightboxBg returns the LightboxBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBg() string {
+	if o == nil || IsNil(o.LightboxBg) {
+		var ret string
+		return ret
+	}
+	return *o.LightboxBg
+}
+
+// GetLightboxBgOk returns a tuple with the LightboxBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBgOk() (*string, bool) {
+	if o == nil || IsNil(o.LightboxBg) {
+		return nil, false
+	}
+	return o.LightboxBg, true
+}
+
+// HasLightboxBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasLightboxBg() bool {
+	if o != nil && !IsNil(o.LightboxBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetLightboxBg gets a reference to the given string and assigns it to the LightboxBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetLightboxBg(v string) {
+	o.LightboxBg = &v
+}
+
+// GetLightboxBlur returns the LightboxBlur field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBlur() int32 {
+	if o == nil || IsNil(o.LightboxBlur) {
+		var ret int32
+		return ret
+	}
+	return *o.LightboxBlur
+}
+
+// GetLightboxBlurOk returns a tuple with the LightboxBlur field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetLightboxBlurOk() (*int32, bool) {
+	if o == nil || IsNil(o.LightboxBlur) {
+		return nil, false
+	}
+	return o.LightboxBlur, true
+}
+
+// HasLightboxBlur returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasLightboxBlur() bool {
+	if o != nil && !IsNil(o.LightboxBlur) {
+		return true
+	}
+
+	return false
+}
+
+// SetLightboxBlur gets a reference to the given int32 and assigns it to the LightboxBlur field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetLightboxBlur(v int32) {
+	o.LightboxBlur = &v
+}
+
 // GetModalBg returns the ModalBg field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalBg() string {
 	if o == nil || IsNil(o.ModalBg) {
@@ -735,6 +1231,38 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalBg() 
 // SetModalBg gets a reference to the given string and assigns it to the ModalBg field.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetModalBg(v string) {
 	o.ModalBg = &v
+}
+
+// GetModalText returns the ModalText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalText() string {
+	if o == nil || IsNil(o.ModalText) {
+		var ret string
+		return ret
+	}
+	return *o.ModalText
+}
+
+// GetModalTextOk returns a tuple with the ModalText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalTextOk() (*string, bool) {
+	if o == nil || IsNil(o.ModalText) {
+		return nil, false
+	}
+	return o.ModalText, true
+}
+
+// HasModalText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalText() bool {
+	if o != nil && !IsNil(o.ModalText) {
+		return true
+	}
+
+	return false
+}
+
+// SetModalText gets a reference to the given string and assigns it to the ModalText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetModalText(v string) {
+	o.ModalText = &v
 }
 
 // GetModalRadius returns the ModalRadius field value if set, zero value otherwise.
@@ -799,6 +1327,38 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalAnima
 // SetModalAnimation gets a reference to the given string and assigns it to the ModalAnimation field.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetModalAnimation(v string) {
 	o.ModalAnimation = &v
+}
+
+// GetModalMs returns the ModalMs field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalMs() int32 {
+	if o == nil || IsNil(o.ModalMs) {
+		var ret int32
+		return ret
+	}
+	return *o.ModalMs
+}
+
+// GetModalMsOk returns a tuple with the ModalMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetModalMsOk() (*int32, bool) {
+	if o == nil || IsNil(o.ModalMs) {
+		return nil, false
+	}
+	return o.ModalMs, true
+}
+
+// HasModalMs returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasModalMs() bool {
+	if o != nil && !IsNil(o.ModalMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetModalMs gets a reference to the given int32 and assigns it to the ModalMs field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetModalMs(v int32) {
+	o.ModalMs = &v
 }
 
 // GetToastBg returns the ToastBg field value if set, zero value otherwise.
@@ -897,6 +1457,166 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastRadiu
 	o.ToastRadius = &v
 }
 
+// GetToastPosition returns the ToastPosition field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastPosition() string {
+	if o == nil || IsNil(o.ToastPosition) {
+		var ret string
+		return ret
+	}
+	return *o.ToastPosition
+}
+
+// GetToastPositionOk returns a tuple with the ToastPosition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastPositionOk() (*string, bool) {
+	if o == nil || IsNil(o.ToastPosition) {
+		return nil, false
+	}
+	return o.ToastPosition, true
+}
+
+// HasToastPosition returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastPosition() bool {
+	if o != nil && !IsNil(o.ToastPosition) {
+		return true
+	}
+
+	return false
+}
+
+// SetToastPosition gets a reference to the given string and assigns it to the ToastPosition field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastPosition(v string) {
+	o.ToastPosition = &v
+}
+
+// GetToastOffset returns the ToastOffset field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastOffset() int32 {
+	if o == nil || IsNil(o.ToastOffset) {
+		var ret int32
+		return ret
+	}
+	return *o.ToastOffset
+}
+
+// GetToastOffsetOk returns a tuple with the ToastOffset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastOffsetOk() (*int32, bool) {
+	if o == nil || IsNil(o.ToastOffset) {
+		return nil, false
+	}
+	return o.ToastOffset, true
+}
+
+// HasToastOffset returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastOffset() bool {
+	if o != nil && !IsNil(o.ToastOffset) {
+		return true
+	}
+
+	return false
+}
+
+// SetToastOffset gets a reference to the given int32 and assigns it to the ToastOffset field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastOffset(v int32) {
+	o.ToastOffset = &v
+}
+
+// GetToastDurationMs returns the ToastDurationMs field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastDurationMs() int32 {
+	if o == nil || IsNil(o.ToastDurationMs) {
+		var ret int32
+		return ret
+	}
+	return *o.ToastDurationMs
+}
+
+// GetToastDurationMsOk returns a tuple with the ToastDurationMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastDurationMsOk() (*int32, bool) {
+	if o == nil || IsNil(o.ToastDurationMs) {
+		return nil, false
+	}
+	return o.ToastDurationMs, true
+}
+
+// HasToastDurationMs returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastDurationMs() bool {
+	if o != nil && !IsNil(o.ToastDurationMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetToastDurationMs gets a reference to the given int32 and assigns it to the ToastDurationMs field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastDurationMs(v int32) {
+	o.ToastDurationMs = &v
+}
+
+// GetToastErrorBg returns the ToastErrorBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorBg() string {
+	if o == nil || IsNil(o.ToastErrorBg) {
+		var ret string
+		return ret
+	}
+	return *o.ToastErrorBg
+}
+
+// GetToastErrorBgOk returns a tuple with the ToastErrorBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorBgOk() (*string, bool) {
+	if o == nil || IsNil(o.ToastErrorBg) {
+		return nil, false
+	}
+	return o.ToastErrorBg, true
+}
+
+// HasToastErrorBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastErrorBg() bool {
+	if o != nil && !IsNil(o.ToastErrorBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetToastErrorBg gets a reference to the given string and assigns it to the ToastErrorBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastErrorBg(v string) {
+	o.ToastErrorBg = &v
+}
+
+// GetToastErrorText returns the ToastErrorText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorText() string {
+	if o == nil || IsNil(o.ToastErrorText) {
+		var ret string
+		return ret
+	}
+	return *o.ToastErrorText
+}
+
+// GetToastErrorTextOk returns a tuple with the ToastErrorText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetToastErrorTextOk() (*string, bool) {
+	if o == nil || IsNil(o.ToastErrorText) {
+		return nil, false
+	}
+	return o.ToastErrorText, true
+}
+
+// HasToastErrorText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasToastErrorText() bool {
+	if o != nil && !IsNil(o.ToastErrorText) {
+		return true
+	}
+
+	return false
+}
+
+// SetToastErrorText gets a reference to the given string and assigns it to the ToastErrorText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetToastErrorText(v string) {
+	o.ToastErrorText = &v
+}
+
 // GetSkeletonBase returns the SkeletonBase field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonBase() string {
 	if o == nil || IsNil(o.SkeletonBase) {
@@ -993,6 +1713,102 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetSkeletonRa
 	o.SkeletonRadius = &v
 }
 
+// GetSkeletonStyle returns the SkeletonStyle field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonStyle() string {
+	if o == nil || IsNil(o.SkeletonStyle) {
+		var ret string
+		return ret
+	}
+	return *o.SkeletonStyle
+}
+
+// GetSkeletonStyleOk returns a tuple with the SkeletonStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonStyleOk() (*string, bool) {
+	if o == nil || IsNil(o.SkeletonStyle) {
+		return nil, false
+	}
+	return o.SkeletonStyle, true
+}
+
+// HasSkeletonStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasSkeletonStyle() bool {
+	if o != nil && !IsNil(o.SkeletonStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkeletonStyle gets a reference to the given string and assigns it to the SkeletonStyle field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetSkeletonStyle(v string) {
+	o.SkeletonStyle = &v
+}
+
+// GetSkeletonMs returns the SkeletonMs field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonMs() int32 {
+	if o == nil || IsNil(o.SkeletonMs) {
+		var ret int32
+		return ret
+	}
+	return *o.SkeletonMs
+}
+
+// GetSkeletonMsOk returns a tuple with the SkeletonMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetSkeletonMsOk() (*int32, bool) {
+	if o == nil || IsNil(o.SkeletonMs) {
+		return nil, false
+	}
+	return o.SkeletonMs, true
+}
+
+// HasSkeletonMs returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasSkeletonMs() bool {
+	if o != nil && !IsNil(o.SkeletonMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkeletonMs gets a reference to the given int32 and assigns it to the SkeletonMs field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetSkeletonMs(v int32) {
+	o.SkeletonMs = &v
+}
+
+// GetCardHover returns the CardHover field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCardHover() string {
+	if o == nil || IsNil(o.CardHover) {
+		var ret string
+		return ret
+	}
+	return *o.CardHover
+}
+
+// GetCardHoverOk returns a tuple with the CardHover field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) GetCardHoverOk() (*string, bool) {
+	if o == nil || IsNil(o.CardHover) {
+		return nil, false
+	}
+	return o.CardHover, true
+}
+
+// HasCardHover returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) HasCardHover() bool {
+	if o != nil && !IsNil(o.CardHover) {
+		return true
+	}
+
+	return false
+}
+
+// SetCardHover gets a reference to the given string and assigns it to the CardHover field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) SetCardHover(v string) {
+	o.CardHover = &v
+}
+
 func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1003,6 +1819,12 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) MarshalJSON() 
 
 func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Corners) {
+		toSerialize["corners"] = o.Corners
+	}
+	if !IsNil(o.Roundness) {
+		toSerialize["roundness"] = o.Roundness
+	}
 	if !IsNil(o.CardBg) {
 		toSerialize["cardBg"] = o.CardBg
 	}
@@ -1020,6 +1842,36 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) ToMap() (map[s
 	}
 	if !IsNil(o.CardBlur) {
 		toSerialize["cardBlur"] = o.CardBlur
+	}
+	if !IsNil(o.OutlineColor) {
+		toSerialize["outlineColor"] = o.OutlineColor
+	}
+	if !IsNil(o.OutlineStrength) {
+		toSerialize["outlineStrength"] = o.OutlineStrength
+	}
+	if !IsNil(o.TintBg) {
+		toSerialize["tintBg"] = o.TintBg
+	}
+	if !IsNil(o.TintStrength) {
+		toSerialize["tintStrength"] = o.TintStrength
+	}
+	if !IsNil(o.FloatShadow) {
+		toSerialize["floatShadow"] = o.FloatShadow
+	}
+	if !IsNil(o.ShadowColor) {
+		toSerialize["shadowColor"] = o.ShadowColor
+	}
+	if !IsNil(o.ShadowStrength) {
+		toSerialize["shadowStrength"] = o.ShadowStrength
+	}
+	if !IsNil(o.ScrimBg) {
+		toSerialize["scrimBg"] = o.ScrimBg
+	}
+	if !IsNil(o.ScrimText) {
+		toSerialize["scrimText"] = o.ScrimText
+	}
+	if !IsNil(o.MediaBg) {
+		toSerialize["mediaBg"] = o.MediaBg
 	}
 	if !IsNil(o.DividerColor) {
 		toSerialize["dividerColor"] = o.DividerColor
@@ -1060,14 +1912,26 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) ToMap() (map[s
 	if !IsNil(o.OverlayBlur) {
 		toSerialize["overlayBlur"] = o.OverlayBlur
 	}
+	if !IsNil(o.LightboxBg) {
+		toSerialize["lightboxBg"] = o.LightboxBg
+	}
+	if !IsNil(o.LightboxBlur) {
+		toSerialize["lightboxBlur"] = o.LightboxBlur
+	}
 	if !IsNil(o.ModalBg) {
 		toSerialize["modalBg"] = o.ModalBg
+	}
+	if !IsNil(o.ModalText) {
+		toSerialize["modalText"] = o.ModalText
 	}
 	if !IsNil(o.ModalRadius) {
 		toSerialize["modalRadius"] = o.ModalRadius
 	}
 	if !IsNil(o.ModalAnimation) {
 		toSerialize["modalAnimation"] = o.ModalAnimation
+	}
+	if !IsNil(o.ModalMs) {
+		toSerialize["modalMs"] = o.ModalMs
 	}
 	if !IsNil(o.ToastBg) {
 		toSerialize["toastBg"] = o.ToastBg
@@ -1078,6 +1942,21 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) ToMap() (map[s
 	if !IsNil(o.ToastRadius) {
 		toSerialize["toastRadius"] = o.ToastRadius
 	}
+	if !IsNil(o.ToastPosition) {
+		toSerialize["toastPosition"] = o.ToastPosition
+	}
+	if !IsNil(o.ToastOffset) {
+		toSerialize["toastOffset"] = o.ToastOffset
+	}
+	if !IsNil(o.ToastDurationMs) {
+		toSerialize["toastDurationMs"] = o.ToastDurationMs
+	}
+	if !IsNil(o.ToastErrorBg) {
+		toSerialize["toastErrorBg"] = o.ToastErrorBg
+	}
+	if !IsNil(o.ToastErrorText) {
+		toSerialize["toastErrorText"] = o.ToastErrorText
+	}
 	if !IsNil(o.SkeletonBase) {
 		toSerialize["skeletonBase"] = o.SkeletonBase
 	}
@@ -1086,6 +1965,15 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) ToMap() (map[s
 	}
 	if !IsNil(o.SkeletonRadius) {
 		toSerialize["skeletonRadius"] = o.SkeletonRadius
+	}
+	if !IsNil(o.SkeletonStyle) {
+		toSerialize["skeletonStyle"] = o.SkeletonStyle
+	}
+	if !IsNil(o.SkeletonMs) {
+		toSerialize["skeletonMs"] = o.SkeletonMs
+	}
+	if !IsNil(o.CardHover) {
+		toSerialize["cardHover"] = o.CardHover
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1109,12 +1997,24 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) UnmarshalJSON
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "corners")
+		delete(additionalProperties, "roundness")
 		delete(additionalProperties, "cardBg")
 		delete(additionalProperties, "cardBorder")
 		delete(additionalProperties, "cardBorderWidth")
 		delete(additionalProperties, "cardRadius")
 		delete(additionalProperties, "cardShadow")
 		delete(additionalProperties, "cardBlur")
+		delete(additionalProperties, "outlineColor")
+		delete(additionalProperties, "outlineStrength")
+		delete(additionalProperties, "tintBg")
+		delete(additionalProperties, "tintStrength")
+		delete(additionalProperties, "floatShadow")
+		delete(additionalProperties, "shadowColor")
+		delete(additionalProperties, "shadowStrength")
+		delete(additionalProperties, "scrimBg")
+		delete(additionalProperties, "scrimText")
+		delete(additionalProperties, "mediaBg")
 		delete(additionalProperties, "dividerColor")
 		delete(additionalProperties, "dividerWidth")
 		delete(additionalProperties, "dividerStyle")
@@ -1128,15 +2028,27 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) UnmarshalJSON
 		delete(additionalProperties, "tooltipRadius")
 		delete(additionalProperties, "overlay")
 		delete(additionalProperties, "overlayBlur")
+		delete(additionalProperties, "lightboxBg")
+		delete(additionalProperties, "lightboxBlur")
 		delete(additionalProperties, "modalBg")
+		delete(additionalProperties, "modalText")
 		delete(additionalProperties, "modalRadius")
 		delete(additionalProperties, "modalAnimation")
+		delete(additionalProperties, "modalMs")
 		delete(additionalProperties, "toastBg")
 		delete(additionalProperties, "toastText")
 		delete(additionalProperties, "toastRadius")
+		delete(additionalProperties, "toastPosition")
+		delete(additionalProperties, "toastOffset")
+		delete(additionalProperties, "toastDurationMs")
+		delete(additionalProperties, "toastErrorBg")
+		delete(additionalProperties, "toastErrorText")
 		delete(additionalProperties, "skeletonBase")
 		delete(additionalProperties, "skeletonShine")
 		delete(additionalProperties, "skeletonRadius")
+		delete(additionalProperties, "skeletonStyle")
+		delete(additionalProperties, "skeletonMs")
+		delete(additionalProperties, "cardHover")
 		o.AdditionalProperties = additionalProperties
 	}
 

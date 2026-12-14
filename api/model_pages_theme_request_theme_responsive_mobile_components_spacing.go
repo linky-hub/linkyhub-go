@@ -19,18 +19,36 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsSpacing{
 
 // PagesThemeRequestThemeResponsiveMobileComponentsSpacing struct for PagesThemeRequestThemeResponsiveMobileComponentsSpacing
 type PagesThemeRequestThemeResponsiveMobileComponentsSpacing struct {
-	// Gap between blocks (px)
+	// Gap between blocks (px, 0 to 96)
 	BlockGap *int32 `json:"blockGap,omitempty"`
-	// Section padding (px)
+	// Section padding (px, 0 to 128)
 	SectionPadding *int32 `json:"sectionPadding,omitempty"`
-	// Card padding (px)
+	// Card padding (px, 0 to 64)
 	CardPadding *int32 `json:"cardPadding,omitempty"`
-	// Gap inside blocks (px)
+	// Gap inside blocks (px, 0 to 48)
 	InnerGap *int32 `json:"innerGap,omitempty"`
-	// Content max width (px)
+	// Content max width (px, 320 to 1600)
 	MaxWidth *int32 `json:"maxWidth,omitempty"`
 	// Default alignment
 	Align *string `json:"align,omitempty"`
+	// Page side padding (px, 0 to 64)
+	PagePaddingX *int32 `json:"pagePaddingX,omitempty"`
+	// Page top padding (px, 0 to 200)
+	PagePaddingTop *int32 `json:"pagePaddingTop,omitempty"`
+	// Page bottom padding (px, 0 to 200)
+	PagePaddingBottom *int32 `json:"pagePaddingBottom,omitempty"`
+	// Short pages sit
+	ContentAlignV *string `json:"contentAlignV,omitempty"`
+	// Space above the bottom blocks (px, 0 to 160)
+	BottomZoneGap *int32 `json:"bottomZoneGap,omitempty"`
+	// Gap between the bottom blocks (px, 0 to 48)
+	BottomZoneItemGap *int32 `json:"bottomZoneItemGap,omitempty"`
+	// Corner blocks: distance from the edge (px, 0 to 48)
+	CornerInset *int32 `json:"cornerInset,omitempty"`
+	// Corner blocks: gap between them (px, 0 to 24)
+	CornerGap *int32 `json:"cornerGap,omitempty"`
+	// Corner blocks line up with
+	CornerAnchor *string `json:"cornerAnchor,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -245,6 +263,294 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetAlign(v str
 	o.Align = &v
 }
 
+// GetPagePaddingX returns the PagePaddingX field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingX() int32 {
+	if o == nil || IsNil(o.PagePaddingX) {
+		var ret int32
+		return ret
+	}
+	return *o.PagePaddingX
+}
+
+// GetPagePaddingXOk returns a tuple with the PagePaddingX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingXOk() (*int32, bool) {
+	if o == nil || IsNil(o.PagePaddingX) {
+		return nil, false
+	}
+	return o.PagePaddingX, true
+}
+
+// HasPagePaddingX returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasPagePaddingX() bool {
+	if o != nil && !IsNil(o.PagePaddingX) {
+		return true
+	}
+
+	return false
+}
+
+// SetPagePaddingX gets a reference to the given int32 and assigns it to the PagePaddingX field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetPagePaddingX(v int32) {
+	o.PagePaddingX = &v
+}
+
+// GetPagePaddingTop returns the PagePaddingTop field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingTop() int32 {
+	if o == nil || IsNil(o.PagePaddingTop) {
+		var ret int32
+		return ret
+	}
+	return *o.PagePaddingTop
+}
+
+// GetPagePaddingTopOk returns a tuple with the PagePaddingTop field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingTopOk() (*int32, bool) {
+	if o == nil || IsNil(o.PagePaddingTop) {
+		return nil, false
+	}
+	return o.PagePaddingTop, true
+}
+
+// HasPagePaddingTop returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasPagePaddingTop() bool {
+	if o != nil && !IsNil(o.PagePaddingTop) {
+		return true
+	}
+
+	return false
+}
+
+// SetPagePaddingTop gets a reference to the given int32 and assigns it to the PagePaddingTop field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetPagePaddingTop(v int32) {
+	o.PagePaddingTop = &v
+}
+
+// GetPagePaddingBottom returns the PagePaddingBottom field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingBottom() int32 {
+	if o == nil || IsNil(o.PagePaddingBottom) {
+		var ret int32
+		return ret
+	}
+	return *o.PagePaddingBottom
+}
+
+// GetPagePaddingBottomOk returns a tuple with the PagePaddingBottom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetPagePaddingBottomOk() (*int32, bool) {
+	if o == nil || IsNil(o.PagePaddingBottom) {
+		return nil, false
+	}
+	return o.PagePaddingBottom, true
+}
+
+// HasPagePaddingBottom returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasPagePaddingBottom() bool {
+	if o != nil && !IsNil(o.PagePaddingBottom) {
+		return true
+	}
+
+	return false
+}
+
+// SetPagePaddingBottom gets a reference to the given int32 and assigns it to the PagePaddingBottom field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetPagePaddingBottom(v int32) {
+	o.PagePaddingBottom = &v
+}
+
+// GetContentAlignV returns the ContentAlignV field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetContentAlignV() string {
+	if o == nil || IsNil(o.ContentAlignV) {
+		var ret string
+		return ret
+	}
+	return *o.ContentAlignV
+}
+
+// GetContentAlignVOk returns a tuple with the ContentAlignV field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetContentAlignVOk() (*string, bool) {
+	if o == nil || IsNil(o.ContentAlignV) {
+		return nil, false
+	}
+	return o.ContentAlignV, true
+}
+
+// HasContentAlignV returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasContentAlignV() bool {
+	if o != nil && !IsNil(o.ContentAlignV) {
+		return true
+	}
+
+	return false
+}
+
+// SetContentAlignV gets a reference to the given string and assigns it to the ContentAlignV field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetContentAlignV(v string) {
+	o.ContentAlignV = &v
+}
+
+// GetBottomZoneGap returns the BottomZoneGap field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneGap() int32 {
+	if o == nil || IsNil(o.BottomZoneGap) {
+		var ret int32
+		return ret
+	}
+	return *o.BottomZoneGap
+}
+
+// GetBottomZoneGapOk returns a tuple with the BottomZoneGap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneGapOk() (*int32, bool) {
+	if o == nil || IsNil(o.BottomZoneGap) {
+		return nil, false
+	}
+	return o.BottomZoneGap, true
+}
+
+// HasBottomZoneGap returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasBottomZoneGap() bool {
+	if o != nil && !IsNil(o.BottomZoneGap) {
+		return true
+	}
+
+	return false
+}
+
+// SetBottomZoneGap gets a reference to the given int32 and assigns it to the BottomZoneGap field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetBottomZoneGap(v int32) {
+	o.BottomZoneGap = &v
+}
+
+// GetBottomZoneItemGap returns the BottomZoneItemGap field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneItemGap() int32 {
+	if o == nil || IsNil(o.BottomZoneItemGap) {
+		var ret int32
+		return ret
+	}
+	return *o.BottomZoneItemGap
+}
+
+// GetBottomZoneItemGapOk returns a tuple with the BottomZoneItemGap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetBottomZoneItemGapOk() (*int32, bool) {
+	if o == nil || IsNil(o.BottomZoneItemGap) {
+		return nil, false
+	}
+	return o.BottomZoneItemGap, true
+}
+
+// HasBottomZoneItemGap returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasBottomZoneItemGap() bool {
+	if o != nil && !IsNil(o.BottomZoneItemGap) {
+		return true
+	}
+
+	return false
+}
+
+// SetBottomZoneItemGap gets a reference to the given int32 and assigns it to the BottomZoneItemGap field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetBottomZoneItemGap(v int32) {
+	o.BottomZoneItemGap = &v
+}
+
+// GetCornerInset returns the CornerInset field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerInset() int32 {
+	if o == nil || IsNil(o.CornerInset) {
+		var ret int32
+		return ret
+	}
+	return *o.CornerInset
+}
+
+// GetCornerInsetOk returns a tuple with the CornerInset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerInsetOk() (*int32, bool) {
+	if o == nil || IsNil(o.CornerInset) {
+		return nil, false
+	}
+	return o.CornerInset, true
+}
+
+// HasCornerInset returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasCornerInset() bool {
+	if o != nil && !IsNil(o.CornerInset) {
+		return true
+	}
+
+	return false
+}
+
+// SetCornerInset gets a reference to the given int32 and assigns it to the CornerInset field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetCornerInset(v int32) {
+	o.CornerInset = &v
+}
+
+// GetCornerGap returns the CornerGap field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerGap() int32 {
+	if o == nil || IsNil(o.CornerGap) {
+		var ret int32
+		return ret
+	}
+	return *o.CornerGap
+}
+
+// GetCornerGapOk returns a tuple with the CornerGap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerGapOk() (*int32, bool) {
+	if o == nil || IsNil(o.CornerGap) {
+		return nil, false
+	}
+	return o.CornerGap, true
+}
+
+// HasCornerGap returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasCornerGap() bool {
+	if o != nil && !IsNil(o.CornerGap) {
+		return true
+	}
+
+	return false
+}
+
+// SetCornerGap gets a reference to the given int32 and assigns it to the CornerGap field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetCornerGap(v int32) {
+	o.CornerGap = &v
+}
+
+// GetCornerAnchor returns the CornerAnchor field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerAnchor() string {
+	if o == nil || IsNil(o.CornerAnchor) {
+		var ret string
+		return ret
+	}
+	return *o.CornerAnchor
+}
+
+// GetCornerAnchorOk returns a tuple with the CornerAnchor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) GetCornerAnchorOk() (*string, bool) {
+	if o == nil || IsNil(o.CornerAnchor) {
+		return nil, false
+	}
+	return o.CornerAnchor, true
+}
+
+// HasCornerAnchor returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) HasCornerAnchor() bool {
+	if o != nil && !IsNil(o.CornerAnchor) {
+		return true
+	}
+
+	return false
+}
+
+// SetCornerAnchor gets a reference to the given string and assigns it to the CornerAnchor field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) SetCornerAnchor(v string) {
+	o.CornerAnchor = &v
+}
+
 func (o PagesThemeRequestThemeResponsiveMobileComponentsSpacing) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -272,6 +578,33 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsSpacing) ToMap() (map[st
 	}
 	if !IsNil(o.Align) {
 		toSerialize["align"] = o.Align
+	}
+	if !IsNil(o.PagePaddingX) {
+		toSerialize["pagePaddingX"] = o.PagePaddingX
+	}
+	if !IsNil(o.PagePaddingTop) {
+		toSerialize["pagePaddingTop"] = o.PagePaddingTop
+	}
+	if !IsNil(o.PagePaddingBottom) {
+		toSerialize["pagePaddingBottom"] = o.PagePaddingBottom
+	}
+	if !IsNil(o.ContentAlignV) {
+		toSerialize["contentAlignV"] = o.ContentAlignV
+	}
+	if !IsNil(o.BottomZoneGap) {
+		toSerialize["bottomZoneGap"] = o.BottomZoneGap
+	}
+	if !IsNil(o.BottomZoneItemGap) {
+		toSerialize["bottomZoneItemGap"] = o.BottomZoneItemGap
+	}
+	if !IsNil(o.CornerInset) {
+		toSerialize["cornerInset"] = o.CornerInset
+	}
+	if !IsNil(o.CornerGap) {
+		toSerialize["cornerGap"] = o.CornerGap
+	}
+	if !IsNil(o.CornerAnchor) {
+		toSerialize["cornerAnchor"] = o.CornerAnchor
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -301,6 +634,15 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsSpacing) UnmarshalJSON(
 		delete(additionalProperties, "innerGap")
 		delete(additionalProperties, "maxWidth")
 		delete(additionalProperties, "align")
+		delete(additionalProperties, "pagePaddingX")
+		delete(additionalProperties, "pagePaddingTop")
+		delete(additionalProperties, "pagePaddingBottom")
+		delete(additionalProperties, "contentAlignV")
+		delete(additionalProperties, "bottomZoneGap")
+		delete(additionalProperties, "bottomZoneItemGap")
+		delete(additionalProperties, "cornerInset")
+		delete(additionalProperties, "cornerGap")
+		delete(additionalProperties, "cornerAnchor")
 		o.AdditionalProperties = additionalProperties
 	}
 

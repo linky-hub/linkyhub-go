@@ -21,6 +21,11 @@ var _ MappedNullable = &TranslationsSaveRequestProfileOverrides{}
 type TranslationsSaveRequestProfileOverrides struct {
 	DisplayName *string `json:"displayName,omitempty"`
 	Bio *string `json:"bio,omitempty"`
+	Labels *TranslationsSaveRequestProfileOverridesLabels `json:"labels,omitempty"`
+	// This language’s own share image (http(s)). Unset = the page’s.
+	OgImageUrl *string `json:"ogImageUrl,omitempty"`
+	// This language’s share image alt text.
+	OgImageAlt *string `json:"ogImageAlt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -107,6 +112,102 @@ func (o *TranslationsSaveRequestProfileOverrides) SetBio(v string) {
 	o.Bio = &v
 }
 
+// GetLabels returns the Labels field value if set, zero value otherwise.
+func (o *TranslationsSaveRequestProfileOverrides) GetLabels() TranslationsSaveRequestProfileOverridesLabels {
+	if o == nil || IsNil(o.Labels) {
+		var ret TranslationsSaveRequestProfileOverridesLabels
+		return ret
+	}
+	return *o.Labels
+}
+
+// GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TranslationsSaveRequestProfileOverrides) GetLabelsOk() (*TranslationsSaveRequestProfileOverridesLabels, bool) {
+	if o == nil || IsNil(o.Labels) {
+		return nil, false
+	}
+	return o.Labels, true
+}
+
+// HasLabels returns a boolean if a field has been set.
+func (o *TranslationsSaveRequestProfileOverrides) HasLabels() bool {
+	if o != nil && !IsNil(o.Labels) {
+		return true
+	}
+
+	return false
+}
+
+// SetLabels gets a reference to the given TranslationsSaveRequestProfileOverridesLabels and assigns it to the Labels field.
+func (o *TranslationsSaveRequestProfileOverrides) SetLabels(v TranslationsSaveRequestProfileOverridesLabels) {
+	o.Labels = &v
+}
+
+// GetOgImageUrl returns the OgImageUrl field value if set, zero value otherwise.
+func (o *TranslationsSaveRequestProfileOverrides) GetOgImageUrl() string {
+	if o == nil || IsNil(o.OgImageUrl) {
+		var ret string
+		return ret
+	}
+	return *o.OgImageUrl
+}
+
+// GetOgImageUrlOk returns a tuple with the OgImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TranslationsSaveRequestProfileOverrides) GetOgImageUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.OgImageUrl) {
+		return nil, false
+	}
+	return o.OgImageUrl, true
+}
+
+// HasOgImageUrl returns a boolean if a field has been set.
+func (o *TranslationsSaveRequestProfileOverrides) HasOgImageUrl() bool {
+	if o != nil && !IsNil(o.OgImageUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetOgImageUrl gets a reference to the given string and assigns it to the OgImageUrl field.
+func (o *TranslationsSaveRequestProfileOverrides) SetOgImageUrl(v string) {
+	o.OgImageUrl = &v
+}
+
+// GetOgImageAlt returns the OgImageAlt field value if set, zero value otherwise.
+func (o *TranslationsSaveRequestProfileOverrides) GetOgImageAlt() string {
+	if o == nil || IsNil(o.OgImageAlt) {
+		var ret string
+		return ret
+	}
+	return *o.OgImageAlt
+}
+
+// GetOgImageAltOk returns a tuple with the OgImageAlt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TranslationsSaveRequestProfileOverrides) GetOgImageAltOk() (*string, bool) {
+	if o == nil || IsNil(o.OgImageAlt) {
+		return nil, false
+	}
+	return o.OgImageAlt, true
+}
+
+// HasOgImageAlt returns a boolean if a field has been set.
+func (o *TranslationsSaveRequestProfileOverrides) HasOgImageAlt() bool {
+	if o != nil && !IsNil(o.OgImageAlt) {
+		return true
+	}
+
+	return false
+}
+
+// SetOgImageAlt gets a reference to the given string and assigns it to the OgImageAlt field.
+func (o *TranslationsSaveRequestProfileOverrides) SetOgImageAlt(v string) {
+	o.OgImageAlt = &v
+}
+
 func (o TranslationsSaveRequestProfileOverrides) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -122,6 +223,15 @@ func (o TranslationsSaveRequestProfileOverrides) ToMap() (map[string]interface{}
 	}
 	if !IsNil(o.Bio) {
 		toSerialize["bio"] = o.Bio
+	}
+	if !IsNil(o.Labels) {
+		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.OgImageUrl) {
+		toSerialize["ogImageUrl"] = o.OgImageUrl
+	}
+	if !IsNil(o.OgImageAlt) {
+		toSerialize["ogImageAlt"] = o.OgImageAlt
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -147,6 +257,9 @@ func (o *TranslationsSaveRequestProfileOverrides) UnmarshalJSON(data []byte) (er
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "displayName")
 		delete(additionalProperties, "bio")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "ogImageUrl")
+		delete(additionalProperties, "ogImageAlt")
 		o.AdditionalProperties = additionalProperties
 	}
 

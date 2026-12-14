@@ -19,11 +19,25 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileTypography{}
 
 // PagesThemeRequestThemeResponsiveMobileTypography struct for PagesThemeRequestThemeResponsiveMobileTypography
 type PagesThemeRequestThemeResponsiveMobileTypography struct {
+	// Number in px, 14 to 72.
 	NameSize *int32 `json:"nameSize,omitempty"`
+	// Number in px, 12 to 22.
 	BodySize *int32 `json:"bodySize,omitempty"`
+	// Number in px, 12 to 22.
 	ButtonSize *int32 `json:"buttonSize,omitempty"`
+	// Number in × the font size (unitless), 1 to 2.2.
 	LineHeight *float32 `json:"lineHeight,omitempty"`
+	// Number in em, -0.05 to 0.3.
 	LetterSpacing *float32 `json:"letterSpacing,omitempty"`
+	// Block titles and section headings (h2, h3). Absent = each one's built-in size.
+	HeadingSize *int32 `json:"headingSize,omitempty"`
+	// Number in px, 11 to 24.
+	BioSize *int32 `json:"bioSize,omitempty"`
+	// Image and media captions.
+	CaptionSize *int32 `json:"captionSize,omitempty"`
+	HeadingWeight *string `json:"headingWeight,omitempty"`
+	// Number in em, -0.05 to 0.3.
+	HeadingLetterSpacing *float32 `json:"headingLetterSpacing,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -206,6 +220,166 @@ func (o *PagesThemeRequestThemeResponsiveMobileTypography) SetLetterSpacing(v fl
 	o.LetterSpacing = &v
 }
 
+// GetHeadingSize returns the HeadingSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetHeadingSize() int32 {
+	if o == nil || IsNil(o.HeadingSize) {
+		var ret int32
+		return ret
+	}
+	return *o.HeadingSize
+}
+
+// GetHeadingSizeOk returns a tuple with the HeadingSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetHeadingSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.HeadingSize) {
+		return nil, false
+	}
+	return o.HeadingSize, true
+}
+
+// HasHeadingSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) HasHeadingSize() bool {
+	if o != nil && !IsNil(o.HeadingSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadingSize gets a reference to the given int32 and assigns it to the HeadingSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) SetHeadingSize(v int32) {
+	o.HeadingSize = &v
+}
+
+// GetBioSize returns the BioSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetBioSize() int32 {
+	if o == nil || IsNil(o.BioSize) {
+		var ret int32
+		return ret
+	}
+	return *o.BioSize
+}
+
+// GetBioSizeOk returns a tuple with the BioSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetBioSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.BioSize) {
+		return nil, false
+	}
+	return o.BioSize, true
+}
+
+// HasBioSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) HasBioSize() bool {
+	if o != nil && !IsNil(o.BioSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetBioSize gets a reference to the given int32 and assigns it to the BioSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) SetBioSize(v int32) {
+	o.BioSize = &v
+}
+
+// GetCaptionSize returns the CaptionSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetCaptionSize() int32 {
+	if o == nil || IsNil(o.CaptionSize) {
+		var ret int32
+		return ret
+	}
+	return *o.CaptionSize
+}
+
+// GetCaptionSizeOk returns a tuple with the CaptionSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetCaptionSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.CaptionSize) {
+		return nil, false
+	}
+	return o.CaptionSize, true
+}
+
+// HasCaptionSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) HasCaptionSize() bool {
+	if o != nil && !IsNil(o.CaptionSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptionSize gets a reference to the given int32 and assigns it to the CaptionSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) SetCaptionSize(v int32) {
+	o.CaptionSize = &v
+}
+
+// GetHeadingWeight returns the HeadingWeight field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetHeadingWeight() string {
+	if o == nil || IsNil(o.HeadingWeight) {
+		var ret string
+		return ret
+	}
+	return *o.HeadingWeight
+}
+
+// GetHeadingWeightOk returns a tuple with the HeadingWeight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetHeadingWeightOk() (*string, bool) {
+	if o == nil || IsNil(o.HeadingWeight) {
+		return nil, false
+	}
+	return o.HeadingWeight, true
+}
+
+// HasHeadingWeight returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) HasHeadingWeight() bool {
+	if o != nil && !IsNil(o.HeadingWeight) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadingWeight gets a reference to the given string and assigns it to the HeadingWeight field.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) SetHeadingWeight(v string) {
+	o.HeadingWeight = &v
+}
+
+// GetHeadingLetterSpacing returns the HeadingLetterSpacing field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetHeadingLetterSpacing() float32 {
+	if o == nil || IsNil(o.HeadingLetterSpacing) {
+		var ret float32
+		return ret
+	}
+	return *o.HeadingLetterSpacing
+}
+
+// GetHeadingLetterSpacingOk returns a tuple with the HeadingLetterSpacing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) GetHeadingLetterSpacingOk() (*float32, bool) {
+	if o == nil || IsNil(o.HeadingLetterSpacing) {
+		return nil, false
+	}
+	return o.HeadingLetterSpacing, true
+}
+
+// HasHeadingLetterSpacing returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) HasHeadingLetterSpacing() bool {
+	if o != nil && !IsNil(o.HeadingLetterSpacing) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadingLetterSpacing gets a reference to the given float32 and assigns it to the HeadingLetterSpacing field.
+func (o *PagesThemeRequestThemeResponsiveMobileTypography) SetHeadingLetterSpacing(v float32) {
+	o.HeadingLetterSpacing = &v
+}
+
 func (o PagesThemeRequestThemeResponsiveMobileTypography) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -230,6 +404,21 @@ func (o PagesThemeRequestThemeResponsiveMobileTypography) ToMap() (map[string]in
 	}
 	if !IsNil(o.LetterSpacing) {
 		toSerialize["letterSpacing"] = o.LetterSpacing
+	}
+	if !IsNil(o.HeadingSize) {
+		toSerialize["headingSize"] = o.HeadingSize
+	}
+	if !IsNil(o.BioSize) {
+		toSerialize["bioSize"] = o.BioSize
+	}
+	if !IsNil(o.CaptionSize) {
+		toSerialize["captionSize"] = o.CaptionSize
+	}
+	if !IsNil(o.HeadingWeight) {
+		toSerialize["headingWeight"] = o.HeadingWeight
+	}
+	if !IsNil(o.HeadingLetterSpacing) {
+		toSerialize["headingLetterSpacing"] = o.HeadingLetterSpacing
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -258,6 +447,11 @@ func (o *PagesThemeRequestThemeResponsiveMobileTypography) UnmarshalJSON(data []
 		delete(additionalProperties, "buttonSize")
 		delete(additionalProperties, "lineHeight")
 		delete(additionalProperties, "letterSpacing")
+		delete(additionalProperties, "headingSize")
+		delete(additionalProperties, "bioSize")
+		delete(additionalProperties, "captionSize")
+		delete(additionalProperties, "headingWeight")
+		delete(additionalProperties, "headingLetterSpacing")
 		o.AdditionalProperties = additionalProperties
 	}
 

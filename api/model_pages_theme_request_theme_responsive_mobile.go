@@ -20,7 +20,8 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobile{}
 // PagesThemeRequestThemeResponsiveMobile struct for PagesThemeRequestThemeResponsiveMobile
 type PagesThemeRequestThemeResponsiveMobile struct {
 	BackgroundType *string `json:"backgroundType,omitempty"`
-	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+	BackgroundColor NullableString `json:"backgroundColor,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	BackgroundImageUrl NullableString `json:"backgroundImageUrl,omitempty"`
 	BackgroundVideoUrl NullableString `json:"backgroundVideoUrl,omitempty"`
 	BackgroundConfig map[string]interface{} `json:"backgroundConfig,omitempty"`
@@ -82,36 +83,46 @@ func (o *PagesThemeRequestThemeResponsiveMobile) SetBackgroundType(v string) {
 	o.BackgroundType = &v
 }
 
-// GetBackgroundColor returns the BackgroundColor field value if set, zero value otherwise.
+// GetBackgroundColor returns the BackgroundColor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PagesThemeRequestThemeResponsiveMobile) GetBackgroundColor() string {
-	if o == nil || IsNil(o.BackgroundColor) {
+	if o == nil || IsNil(o.BackgroundColor.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.BackgroundColor
+	return *o.BackgroundColor.Get()
 }
 
 // GetBackgroundColorOk returns a tuple with the BackgroundColor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagesThemeRequestThemeResponsiveMobile) GetBackgroundColorOk() (*string, bool) {
-	if o == nil || IsNil(o.BackgroundColor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.BackgroundColor, true
+	return o.BackgroundColor.Get(), o.BackgroundColor.IsSet()
 }
 
 // HasBackgroundColor returns a boolean if a field has been set.
 func (o *PagesThemeRequestThemeResponsiveMobile) HasBackgroundColor() bool {
-	if o != nil && !IsNil(o.BackgroundColor) {
+	if o != nil && o.BackgroundColor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetBackgroundColor gets a reference to the given string and assigns it to the BackgroundColor field.
+// SetBackgroundColor gets a reference to the given NullableString and assigns it to the BackgroundColor field.
 func (o *PagesThemeRequestThemeResponsiveMobile) SetBackgroundColor(v string) {
-	o.BackgroundColor = &v
+	o.BackgroundColor.Set(&v)
+}
+// SetBackgroundColorNil sets the value for BackgroundColor to be an explicit nil
+func (o *PagesThemeRequestThemeResponsiveMobile) SetBackgroundColorNil() {
+	o.BackgroundColor.Set(nil)
+}
+
+// UnsetBackgroundColor ensures that no value is present for BackgroundColor, not even an explicit nil
+func (o *PagesThemeRequestThemeResponsiveMobile) UnsetBackgroundColor() {
+	o.BackgroundColor.Unset()
 }
 
 // GetBackgroundImageUrl returns the BackgroundImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -339,8 +350,8 @@ func (o PagesThemeRequestThemeResponsiveMobile) ToMap() (map[string]interface{},
 	if !IsNil(o.BackgroundType) {
 		toSerialize["backgroundType"] = o.BackgroundType
 	}
-	if !IsNil(o.BackgroundColor) {
-		toSerialize["backgroundColor"] = o.BackgroundColor
+	if o.BackgroundColor.IsSet() {
+		toSerialize["backgroundColor"] = o.BackgroundColor.Get()
 	}
 	if o.BackgroundImageUrl.IsSet() {
 		toSerialize["backgroundImageUrl"] = o.BackgroundImageUrl.Get()

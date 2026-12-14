@@ -29,6 +29,10 @@ type PagesPlanRequestLinkSettings struct {
 	SponsoredDomains []string `json:"sponsoredDomains,omitempty"`
 	FollowDomains []string `json:"followDomains,omitempty"`
 	NofollowDomains []string `json:"nofollowDomains,omitempty"`
+	// Mark every link on the page as sensitive or age-restricted (links can override).
+	DefaultGate *string `json:"defaultGate,omitempty"`
+	// Credit a sale to the last link clicked within this many days (0 = off).
+	AttributionDays *int32 `json:"attributionDays,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -371,6 +375,70 @@ func (o *PagesPlanRequestLinkSettings) SetNofollowDomains(v []string) {
 	o.NofollowDomains = v
 }
 
+// GetDefaultGate returns the DefaultGate field value if set, zero value otherwise.
+func (o *PagesPlanRequestLinkSettings) GetDefaultGate() string {
+	if o == nil || IsNil(o.DefaultGate) {
+		var ret string
+		return ret
+	}
+	return *o.DefaultGate
+}
+
+// GetDefaultGateOk returns a tuple with the DefaultGate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestLinkSettings) GetDefaultGateOk() (*string, bool) {
+	if o == nil || IsNil(o.DefaultGate) {
+		return nil, false
+	}
+	return o.DefaultGate, true
+}
+
+// HasDefaultGate returns a boolean if a field has been set.
+func (o *PagesPlanRequestLinkSettings) HasDefaultGate() bool {
+	if o != nil && !IsNil(o.DefaultGate) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultGate gets a reference to the given string and assigns it to the DefaultGate field.
+func (o *PagesPlanRequestLinkSettings) SetDefaultGate(v string) {
+	o.DefaultGate = &v
+}
+
+// GetAttributionDays returns the AttributionDays field value if set, zero value otherwise.
+func (o *PagesPlanRequestLinkSettings) GetAttributionDays() int32 {
+	if o == nil || IsNil(o.AttributionDays) {
+		var ret int32
+		return ret
+	}
+	return *o.AttributionDays
+}
+
+// GetAttributionDaysOk returns a tuple with the AttributionDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesPlanRequestLinkSettings) GetAttributionDaysOk() (*int32, bool) {
+	if o == nil || IsNil(o.AttributionDays) {
+		return nil, false
+	}
+	return o.AttributionDays, true
+}
+
+// HasAttributionDays returns a boolean if a field has been set.
+func (o *PagesPlanRequestLinkSettings) HasAttributionDays() bool {
+	if o != nil && !IsNil(o.AttributionDays) {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributionDays gets a reference to the given int32 and assigns it to the AttributionDays field.
+func (o *PagesPlanRequestLinkSettings) SetAttributionDays(v int32) {
+	o.AttributionDays = &v
+}
+
 func (o PagesPlanRequestLinkSettings) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -411,6 +479,12 @@ func (o PagesPlanRequestLinkSettings) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NofollowDomains) {
 		toSerialize["nofollowDomains"] = o.NofollowDomains
 	}
+	if !IsNil(o.DefaultGate) {
+		toSerialize["defaultGate"] = o.DefaultGate
+	}
+	if !IsNil(o.AttributionDays) {
+		toSerialize["attributionDays"] = o.AttributionDays
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -443,6 +517,8 @@ func (o *PagesPlanRequestLinkSettings) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "sponsoredDomains")
 		delete(additionalProperties, "followDomains")
 		delete(additionalProperties, "nofollowDomains")
+		delete(additionalProperties, "defaultGate")
+		delete(additionalProperties, "attributionDays")
 		o.AdditionalProperties = additionalProperties
 	}
 

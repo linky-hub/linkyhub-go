@@ -77,7 +77,7 @@ Name | Type | Description  | Notes
 
 ## SiteGet
 
-> map[string]interface{} SiteGet(ctx).Path(path).Execute()
+> map[string]interface{} SiteGet(ctx).Path(path).Subpages(subpages).Execute()
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
 
@@ -95,10 +95,11 @@ import (
 
 func main() {
 	path := "path_example" // string |  (optional)
+	subpages := true // bool |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.SiteGet(context.Background()).Path(path).Execute()
+	resp, r, err := apiClient.SiteAPI.SiteGet(context.Background()).Path(path).Subpages(subpages).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.SiteGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -120,6 +121,7 @@ Other parameters are passed through a pointer to a apiSiteGetRequest struct via 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **path** | **string** |  | 
+ **subpages** | **bool** |  | 
 
 ### Return type
 
@@ -141,7 +143,7 @@ Name | Type | Description  | Notes
 
 ## SiteProxySnippet
 
-> map[string]interface{} SiteProxySnippet(ctx).Platform(platform).Path(path).Host(host).Execute()
+> map[string]interface{} SiteProxySnippet(ctx).Platform(platform).Path(path).Host(host).Subpages(subpages).Execute()
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
 
@@ -161,10 +163,11 @@ func main() {
 	platform := "platform_example" // string | 
 	path := "path_example" // string |  (optional)
 	host := "host_example" // string |  (optional)
+	subpages := true // bool |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.SiteProxySnippet(context.Background()).Platform(platform).Path(path).Host(host).Execute()
+	resp, r, err := apiClient.SiteAPI.SiteProxySnippet(context.Background()).Platform(platform).Path(path).Host(host).Subpages(subpages).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.SiteProxySnippet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -188,6 +191,7 @@ Name | Type | Description  | Notes
  **platform** | **string** |  | 
  **path** | **string** |  | 
  **host** | **string** |  | 
+ **subpages** | **bool** |  | 
 
 ### Return type
 

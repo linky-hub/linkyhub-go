@@ -160,7 +160,7 @@ func (r ApiProfileAvatarUploadRequest) Execute() (map[string]interface{}, *http.
 }
 
 /*
-ProfileAvatarUpload Replace the avatar (multipart, part \"file\").
+ProfileAvatarUpload Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiProfileAvatarUploadRequest

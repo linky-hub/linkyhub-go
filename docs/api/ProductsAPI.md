@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ProductsCreate**](ProductsAPI.md#ProductsCreate) | **Post** /products | Create a product, and the block that sells it, with optional images and variants. Live immediately. An optional Idempotency-Key header makes a retry return the first product (kept 24 hours).
 [**ProductsDelete**](ProductsAPI.md#ProductsDelete) | **Delete** /products/{productId} | Delete a product that has never sold, and its block. Sold products can only be deactivated.
-[**ProductsFilesAdd**](ProductsAPI.md#ProductsFilesAdd) | **Post** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+[**ProductsFilesAdd**](ProductsAPI.md#ProductsFilesAdd) | **Post** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
 [**ProductsFilesDelete**](ProductsAPI.md#ProductsFilesDelete) | **Delete** /products/{productId}/files/{assetId} | Remove a delivered file. Buyers who already downloaded it keep their copy.
 [**ProductsGet**](ProductsAPI.md#ProductsGet) | **Get** /products/{productId} | One product in full, with its images and variants.
 [**ProductsList**](ProductsAPI.md#ProductsList) | **Get** /products | Products, newest first, with prices, images, variants, stock and sales. Paginated.
@@ -155,7 +155,7 @@ Name | Type | Description  | Notes
 
 > map[string]interface{} ProductsFilesAdd(ctx, productId).File(file).IdempotencyKey(idempotencyKey).Execute()
 
-Attach a file buyers receive after paying (multipart, part \"file\").
+Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 ### Example
 

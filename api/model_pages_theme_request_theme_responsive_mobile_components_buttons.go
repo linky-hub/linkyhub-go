@@ -20,19 +20,21 @@ var _ MappedNullable = &PagesThemeRequestThemeResponsiveMobileComponentsButtons{
 // PagesThemeRequestThemeResponsiveMobileComponentsButtons struct for PagesThemeRequestThemeResponsiveMobileComponentsButtons
 type PagesThemeRequestThemeResponsiveMobileComponentsButtons struct {
 	// Primary background
-	PrimaryBg *string `json:"primaryBg,omitempty"`
+	PrimaryBg *string `json:"primaryBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Primary text
-	PrimaryText *string `json:"primaryText,omitempty"`
+	PrimaryText *string `json:"primaryText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Primary border
-	PrimaryBorder *string `json:"primaryBorder,omitempty"`
-	// Border width (px)
+	PrimaryBorder *string `json:"primaryBorder,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Border width (px, 0 to 6)
 	BorderWidth *int32 `json:"borderWidth,omitempty"`
-	// Radius (px)
+	// Radius (px, 0 to 40)
 	Radius *int32 `json:"radius,omitempty"`
-	// Padding (vertical) (px)
+	// Padding (vertical) (px, 0 to 32)
 	PaddingY *int32 `json:"paddingY,omitempty"`
-	// Padding (horizontal) (px)
+	// Padding (horizontal) (px, 0 to 48)
 	PaddingX *int32 `json:"paddingX,omitempty"`
+	// Link blocks use this padding
+	LinkPadding *string `json:"linkPadding,omitempty"`
 	// Shadow
 	Shadow *string `json:"shadow,omitempty"`
 	// Weight
@@ -40,13 +42,43 @@ type PagesThemeRequestThemeResponsiveMobileComponentsButtons struct {
 	// Text case
 	TextCase *string `json:"textCase,omitempty"`
 	// Secondary background
-	SecondaryBg *string `json:"secondaryBg,omitempty"`
+	SecondaryBg *string `json:"secondaryBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Secondary text
-	SecondaryText *string `json:"secondaryText,omitempty"`
+	SecondaryText *string `json:"secondaryText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Secondary border
-	SecondaryBorder *string `json:"secondaryBorder,omitempty"`
+	SecondaryBorder *string `json:"secondaryBorder,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
 	// Ghost text
-	GhostText *string `json:"ghostText,omitempty"`
+	GhostText *string `json:"ghostText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+	AutoText *string `json:"autoText,omitempty"`
+	// Hover
+	Hover *string `json:"hover,omitempty"`
+	// Hover amount (%, 0 to 30)
+	HoverAmount *int32 `json:"hoverAmount,omitempty"`
+	// Primary background on hover
+	HoverBg *string `json:"hoverBg,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Primary text on hover
+	HoverText *string `json:"hoverText,omitempty" validate:"regexp=^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\\\([0-9a-zA-Z.%+\\\\-\\/,\\\\s]*\\\\))?)$"`
+	// Link blocks use this hover/press too
+	LinkHover *string `json:"linkHover,omitempty"`
+	// Link \"Copied\" feedback
+	FeedbackStyle *string `json:"feedbackStyle,omitempty"`
+	// Size while pressed (%, 90 to 100)
+	PressScale *int32 `json:"pressScale,omitempty"`
+	// Hover/press transition (ms, 0 to 600)
+	TransitionMs *int32 `json:"transitionMs,omitempty"`
+	// Hover/press easing
+	TransitionEase *string `json:"transitionEase,omitempty"`
+	// While submitting
+	LoadingStyle *string `json:"loadingStyle,omitempty"`
+	// Text size (px, 11 to 22)
+	FontSize *int32 `json:"fontSize,omitempty"`
+	// Gap between icon and text (px, 0 to 24)
+	Gap *int32 `json:"gap,omitempty"`
+	// Secondary border width (px, 0 to 6)
+	SecondaryBorderWidth *int32 `json:"secondaryBorderWidth,omitempty"`
+	// Ghost hover tint (%, 0 to 30)
+	GhostHoverTint *int32 `json:"ghostHoverTint,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -293,6 +325,38 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetPaddingX(v 
 	o.PaddingX = &v
 }
 
+// GetLinkPadding returns the LinkPadding field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkPadding() string {
+	if o == nil || IsNil(o.LinkPadding) {
+		var ret string
+		return ret
+	}
+	return *o.LinkPadding
+}
+
+// GetLinkPaddingOk returns a tuple with the LinkPadding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkPaddingOk() (*string, bool) {
+	if o == nil || IsNil(o.LinkPadding) {
+		return nil, false
+	}
+	return o.LinkPadding, true
+}
+
+// HasLinkPadding returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasLinkPadding() bool {
+	if o != nil && !IsNil(o.LinkPadding) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkPadding gets a reference to the given string and assigns it to the LinkPadding field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetLinkPadding(v string) {
+	o.LinkPadding = &v
+}
+
 // GetShadow returns the Shadow field value if set, zero value otherwise.
 func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetShadow() string {
 	if o == nil || IsNil(o.Shadow) {
@@ -517,6 +581,486 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetGhostText(v
 	o.GhostText = &v
 }
 
+// GetAutoText returns the AutoText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetAutoText() string {
+	if o == nil || IsNil(o.AutoText) {
+		var ret string
+		return ret
+	}
+	return *o.AutoText
+}
+
+// GetAutoTextOk returns a tuple with the AutoText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetAutoTextOk() (*string, bool) {
+	if o == nil || IsNil(o.AutoText) {
+		return nil, false
+	}
+	return o.AutoText, true
+}
+
+// HasAutoText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasAutoText() bool {
+	if o != nil && !IsNil(o.AutoText) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoText gets a reference to the given string and assigns it to the AutoText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetAutoText(v string) {
+	o.AutoText = &v
+}
+
+// GetHover returns the Hover field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHover() string {
+	if o == nil || IsNil(o.Hover) {
+		var ret string
+		return ret
+	}
+	return *o.Hover
+}
+
+// GetHoverOk returns a tuple with the Hover field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverOk() (*string, bool) {
+	if o == nil || IsNil(o.Hover) {
+		return nil, false
+	}
+	return o.Hover, true
+}
+
+// HasHover returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHover() bool {
+	if o != nil && !IsNil(o.Hover) {
+		return true
+	}
+
+	return false
+}
+
+// SetHover gets a reference to the given string and assigns it to the Hover field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHover(v string) {
+	o.Hover = &v
+}
+
+// GetHoverAmount returns the HoverAmount field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverAmount() int32 {
+	if o == nil || IsNil(o.HoverAmount) {
+		var ret int32
+		return ret
+	}
+	return *o.HoverAmount
+}
+
+// GetHoverAmountOk returns a tuple with the HoverAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverAmountOk() (*int32, bool) {
+	if o == nil || IsNil(o.HoverAmount) {
+		return nil, false
+	}
+	return o.HoverAmount, true
+}
+
+// HasHoverAmount returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHoverAmount() bool {
+	if o != nil && !IsNil(o.HoverAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetHoverAmount gets a reference to the given int32 and assigns it to the HoverAmount field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHoverAmount(v int32) {
+	o.HoverAmount = &v
+}
+
+// GetHoverBg returns the HoverBg field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverBg() string {
+	if o == nil || IsNil(o.HoverBg) {
+		var ret string
+		return ret
+	}
+	return *o.HoverBg
+}
+
+// GetHoverBgOk returns a tuple with the HoverBg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverBgOk() (*string, bool) {
+	if o == nil || IsNil(o.HoverBg) {
+		return nil, false
+	}
+	return o.HoverBg, true
+}
+
+// HasHoverBg returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHoverBg() bool {
+	if o != nil && !IsNil(o.HoverBg) {
+		return true
+	}
+
+	return false
+}
+
+// SetHoverBg gets a reference to the given string and assigns it to the HoverBg field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHoverBg(v string) {
+	o.HoverBg = &v
+}
+
+// GetHoverText returns the HoverText field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverText() string {
+	if o == nil || IsNil(o.HoverText) {
+		var ret string
+		return ret
+	}
+	return *o.HoverText
+}
+
+// GetHoverTextOk returns a tuple with the HoverText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetHoverTextOk() (*string, bool) {
+	if o == nil || IsNil(o.HoverText) {
+		return nil, false
+	}
+	return o.HoverText, true
+}
+
+// HasHoverText returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasHoverText() bool {
+	if o != nil && !IsNil(o.HoverText) {
+		return true
+	}
+
+	return false
+}
+
+// SetHoverText gets a reference to the given string and assigns it to the HoverText field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetHoverText(v string) {
+	o.HoverText = &v
+}
+
+// GetLinkHover returns the LinkHover field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkHover() string {
+	if o == nil || IsNil(o.LinkHover) {
+		var ret string
+		return ret
+	}
+	return *o.LinkHover
+}
+
+// GetLinkHoverOk returns a tuple with the LinkHover field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLinkHoverOk() (*string, bool) {
+	if o == nil || IsNil(o.LinkHover) {
+		return nil, false
+	}
+	return o.LinkHover, true
+}
+
+// HasLinkHover returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasLinkHover() bool {
+	if o != nil && !IsNil(o.LinkHover) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkHover gets a reference to the given string and assigns it to the LinkHover field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetLinkHover(v string) {
+	o.LinkHover = &v
+}
+
+// GetFeedbackStyle returns the FeedbackStyle field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFeedbackStyle() string {
+	if o == nil || IsNil(o.FeedbackStyle) {
+		var ret string
+		return ret
+	}
+	return *o.FeedbackStyle
+}
+
+// GetFeedbackStyleOk returns a tuple with the FeedbackStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFeedbackStyleOk() (*string, bool) {
+	if o == nil || IsNil(o.FeedbackStyle) {
+		return nil, false
+	}
+	return o.FeedbackStyle, true
+}
+
+// HasFeedbackStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasFeedbackStyle() bool {
+	if o != nil && !IsNil(o.FeedbackStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeedbackStyle gets a reference to the given string and assigns it to the FeedbackStyle field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetFeedbackStyle(v string) {
+	o.FeedbackStyle = &v
+}
+
+// GetPressScale returns the PressScale field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetPressScale() int32 {
+	if o == nil || IsNil(o.PressScale) {
+		var ret int32
+		return ret
+	}
+	return *o.PressScale
+}
+
+// GetPressScaleOk returns a tuple with the PressScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetPressScaleOk() (*int32, bool) {
+	if o == nil || IsNil(o.PressScale) {
+		return nil, false
+	}
+	return o.PressScale, true
+}
+
+// HasPressScale returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasPressScale() bool {
+	if o != nil && !IsNil(o.PressScale) {
+		return true
+	}
+
+	return false
+}
+
+// SetPressScale gets a reference to the given int32 and assigns it to the PressScale field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetPressScale(v int32) {
+	o.PressScale = &v
+}
+
+// GetTransitionMs returns the TransitionMs field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionMs() int32 {
+	if o == nil || IsNil(o.TransitionMs) {
+		var ret int32
+		return ret
+	}
+	return *o.TransitionMs
+}
+
+// GetTransitionMsOk returns a tuple with the TransitionMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionMsOk() (*int32, bool) {
+	if o == nil || IsNil(o.TransitionMs) {
+		return nil, false
+	}
+	return o.TransitionMs, true
+}
+
+// HasTransitionMs returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasTransitionMs() bool {
+	if o != nil && !IsNil(o.TransitionMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetTransitionMs gets a reference to the given int32 and assigns it to the TransitionMs field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetTransitionMs(v int32) {
+	o.TransitionMs = &v
+}
+
+// GetTransitionEase returns the TransitionEase field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionEase() string {
+	if o == nil || IsNil(o.TransitionEase) {
+		var ret string
+		return ret
+	}
+	return *o.TransitionEase
+}
+
+// GetTransitionEaseOk returns a tuple with the TransitionEase field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetTransitionEaseOk() (*string, bool) {
+	if o == nil || IsNil(o.TransitionEase) {
+		return nil, false
+	}
+	return o.TransitionEase, true
+}
+
+// HasTransitionEase returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasTransitionEase() bool {
+	if o != nil && !IsNil(o.TransitionEase) {
+		return true
+	}
+
+	return false
+}
+
+// SetTransitionEase gets a reference to the given string and assigns it to the TransitionEase field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetTransitionEase(v string) {
+	o.TransitionEase = &v
+}
+
+// GetLoadingStyle returns the LoadingStyle field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLoadingStyle() string {
+	if o == nil || IsNil(o.LoadingStyle) {
+		var ret string
+		return ret
+	}
+	return *o.LoadingStyle
+}
+
+// GetLoadingStyleOk returns a tuple with the LoadingStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetLoadingStyleOk() (*string, bool) {
+	if o == nil || IsNil(o.LoadingStyle) {
+		return nil, false
+	}
+	return o.LoadingStyle, true
+}
+
+// HasLoadingStyle returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasLoadingStyle() bool {
+	if o != nil && !IsNil(o.LoadingStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoadingStyle gets a reference to the given string and assigns it to the LoadingStyle field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetLoadingStyle(v string) {
+	o.LoadingStyle = &v
+}
+
+// GetFontSize returns the FontSize field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFontSize() int32 {
+	if o == nil || IsNil(o.FontSize) {
+		var ret int32
+		return ret
+	}
+	return *o.FontSize
+}
+
+// GetFontSizeOk returns a tuple with the FontSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetFontSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.FontSize) {
+		return nil, false
+	}
+	return o.FontSize, true
+}
+
+// HasFontSize returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasFontSize() bool {
+	if o != nil && !IsNil(o.FontSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetFontSize gets a reference to the given int32 and assigns it to the FontSize field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetFontSize(v int32) {
+	o.FontSize = &v
+}
+
+// GetGap returns the Gap field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGap() int32 {
+	if o == nil || IsNil(o.Gap) {
+		var ret int32
+		return ret
+	}
+	return *o.Gap
+}
+
+// GetGapOk returns a tuple with the Gap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGapOk() (*int32, bool) {
+	if o == nil || IsNil(o.Gap) {
+		return nil, false
+	}
+	return o.Gap, true
+}
+
+// HasGap returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasGap() bool {
+	if o != nil && !IsNil(o.Gap) {
+		return true
+	}
+
+	return false
+}
+
+// SetGap gets a reference to the given int32 and assigns it to the Gap field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetGap(v int32) {
+	o.Gap = &v
+}
+
+// GetSecondaryBorderWidth returns the SecondaryBorderWidth field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetSecondaryBorderWidth() int32 {
+	if o == nil || IsNil(o.SecondaryBorderWidth) {
+		var ret int32
+		return ret
+	}
+	return *o.SecondaryBorderWidth
+}
+
+// GetSecondaryBorderWidthOk returns a tuple with the SecondaryBorderWidth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetSecondaryBorderWidthOk() (*int32, bool) {
+	if o == nil || IsNil(o.SecondaryBorderWidth) {
+		return nil, false
+	}
+	return o.SecondaryBorderWidth, true
+}
+
+// HasSecondaryBorderWidth returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasSecondaryBorderWidth() bool {
+	if o != nil && !IsNil(o.SecondaryBorderWidth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecondaryBorderWidth gets a reference to the given int32 and assigns it to the SecondaryBorderWidth field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetSecondaryBorderWidth(v int32) {
+	o.SecondaryBorderWidth = &v
+}
+
+// GetGhostHoverTint returns the GhostHoverTint field value if set, zero value otherwise.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGhostHoverTint() int32 {
+	if o == nil || IsNil(o.GhostHoverTint) {
+		var ret int32
+		return ret
+	}
+	return *o.GhostHoverTint
+}
+
+// GetGhostHoverTintOk returns a tuple with the GhostHoverTint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) GetGhostHoverTintOk() (*int32, bool) {
+	if o == nil || IsNil(o.GhostHoverTint) {
+		return nil, false
+	}
+	return o.GhostHoverTint, true
+}
+
+// HasGhostHoverTint returns a boolean if a field has been set.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) HasGhostHoverTint() bool {
+	if o != nil && !IsNil(o.GhostHoverTint) {
+		return true
+	}
+
+	return false
+}
+
+// SetGhostHoverTint gets a reference to the given int32 and assigns it to the GhostHoverTint field.
+func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) SetGhostHoverTint(v int32) {
+	o.GhostHoverTint = &v
+}
+
 func (o PagesThemeRequestThemeResponsiveMobileComponentsButtons) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -548,6 +1092,9 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsButtons) ToMap() (map[st
 	if !IsNil(o.PaddingX) {
 		toSerialize["paddingX"] = o.PaddingX
 	}
+	if !IsNil(o.LinkPadding) {
+		toSerialize["linkPadding"] = o.LinkPadding
+	}
 	if !IsNil(o.Shadow) {
 		toSerialize["shadow"] = o.Shadow
 	}
@@ -568,6 +1115,51 @@ func (o PagesThemeRequestThemeResponsiveMobileComponentsButtons) ToMap() (map[st
 	}
 	if !IsNil(o.GhostText) {
 		toSerialize["ghostText"] = o.GhostText
+	}
+	if !IsNil(o.AutoText) {
+		toSerialize["autoText"] = o.AutoText
+	}
+	if !IsNil(o.Hover) {
+		toSerialize["hover"] = o.Hover
+	}
+	if !IsNil(o.HoverAmount) {
+		toSerialize["hoverAmount"] = o.HoverAmount
+	}
+	if !IsNil(o.HoverBg) {
+		toSerialize["hoverBg"] = o.HoverBg
+	}
+	if !IsNil(o.HoverText) {
+		toSerialize["hoverText"] = o.HoverText
+	}
+	if !IsNil(o.LinkHover) {
+		toSerialize["linkHover"] = o.LinkHover
+	}
+	if !IsNil(o.FeedbackStyle) {
+		toSerialize["feedbackStyle"] = o.FeedbackStyle
+	}
+	if !IsNil(o.PressScale) {
+		toSerialize["pressScale"] = o.PressScale
+	}
+	if !IsNil(o.TransitionMs) {
+		toSerialize["transitionMs"] = o.TransitionMs
+	}
+	if !IsNil(o.TransitionEase) {
+		toSerialize["transitionEase"] = o.TransitionEase
+	}
+	if !IsNil(o.LoadingStyle) {
+		toSerialize["loadingStyle"] = o.LoadingStyle
+	}
+	if !IsNil(o.FontSize) {
+		toSerialize["fontSize"] = o.FontSize
+	}
+	if !IsNil(o.Gap) {
+		toSerialize["gap"] = o.Gap
+	}
+	if !IsNil(o.SecondaryBorderWidth) {
+		toSerialize["secondaryBorderWidth"] = o.SecondaryBorderWidth
+	}
+	if !IsNil(o.GhostHoverTint) {
+		toSerialize["ghostHoverTint"] = o.GhostHoverTint
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -598,6 +1190,7 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) UnmarshalJSON(
 		delete(additionalProperties, "radius")
 		delete(additionalProperties, "paddingY")
 		delete(additionalProperties, "paddingX")
+		delete(additionalProperties, "linkPadding")
 		delete(additionalProperties, "shadow")
 		delete(additionalProperties, "weight")
 		delete(additionalProperties, "textCase")
@@ -605,6 +1198,21 @@ func (o *PagesThemeRequestThemeResponsiveMobileComponentsButtons) UnmarshalJSON(
 		delete(additionalProperties, "secondaryText")
 		delete(additionalProperties, "secondaryBorder")
 		delete(additionalProperties, "ghostText")
+		delete(additionalProperties, "autoText")
+		delete(additionalProperties, "hover")
+		delete(additionalProperties, "hoverAmount")
+		delete(additionalProperties, "hoverBg")
+		delete(additionalProperties, "hoverText")
+		delete(additionalProperties, "linkHover")
+		delete(additionalProperties, "feedbackStyle")
+		delete(additionalProperties, "pressScale")
+		delete(additionalProperties, "transitionMs")
+		delete(additionalProperties, "transitionEase")
+		delete(additionalProperties, "loadingStyle")
+		delete(additionalProperties, "fontSize")
+		delete(additionalProperties, "gap")
+		delete(additionalProperties, "secondaryBorderWidth")
+		delete(additionalProperties, "ghostHoverTint")
 		o.AdditionalProperties = additionalProperties
 	}
 
